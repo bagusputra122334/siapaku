@@ -185,34 +185,63 @@
         }
         .logo {
             font-weight: 700;
-            font-size: clamp(0.6rem, 2vw, 0.75rem);
+            font-size: clamp(0.88rem, 2.6vw, 1.05rem);
             color: var(--primary-dark);
             text-decoration: none;
             letter-spacing: clamp(0.5px, 0.2vw, 1px);
             display: inline-flex;
             align-items: center;
-            gap: clamp(4px, 1vw, 8px);
+            gap: clamp(6px, 1.4vw, 9px);
         }
         .logo img {
-            height: 1.25em;
-            width: 1.25em;
+            height: 1.45em;
+            width: 1.45em;
             display: inline-block;
             object-fit: contain;
         }
         .menu-toggle {
             display: none;
-            background: transparent;
-            border: none;
-            color: var(--primary);
-            padding: clamp(0.4rem, 1.5vw, 0.6rem) clamp(0.6rem, 2vw, 0.85rem);
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
-            transition: var(--transition);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            background: rgba(178, 34, 34, 0.07);
+            border: 1px solid rgba(178, 34, 34, 0.16);
+            border-radius: 10px;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
             cursor: pointer;
-            min-height: 40px;
         }
-        .menu-toggle:hover { background: var(--primary); color: var(--white); }
+        .menu-toggle:hover,
+        .menu-toggle.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .hamburger-bar {
+            display: block;
+            width: 20px;
+            height: 2.2px;
+            border-radius: 99px;
+            background: var(--primary);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, background 0.25s ease;
+            transform-origin: center;
+        }
+        .menu-toggle:hover .hamburger-bar,
+        .menu-toggle.active .hamburger-bar {
+            background: var(--white);
+        }
+        .menu-toggle.active .hamburger-bar:nth-child(1) {
+            transform: translateY(7.2px) rotate(45deg);
+        }
+        .menu-toggle.active .hamburger-bar:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .menu-toggle.active .hamburger-bar:nth-child(3) {
+            transform: translateY(-7.2px) rotate(-45deg);
+        }
         nav ul {
             display: flex;
             list-style: none;
@@ -603,7 +632,11 @@
     <nav>
         <div class="container">
             <a href="#" class="logo"><img src="img/br.webp" alt="Logo BR" decoding="async">By Blackrose.</a>
-            <button class="menu-toggle" aria-label="Buka menu">Menu</button>
+            <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
             <ul>
                 <li><a href="#hero">Beranda</a></li>
                 <li><a href="#about">Tentang</a></li>
@@ -972,10 +1005,27 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
     <script>
     const toggle = document.querySelector('.menu-toggle');
     const navList = document.querySelector('nav ul');
+    function closeMenu() {
+        if (!toggle || !navList) return;
+        navList.classList.remove('open');
+        toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
     if (toggle && navList) {
-        toggle.addEventListener('click', function () { navList.classList.toggle('open'); });
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = navList.classList.toggle('open');
+            toggle.classList.toggle('active', isOpen);
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
         navList.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () { navList.classList.remove('open'); });
+            link.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('click', function (e) {
+            if (navList.classList.contains('open') && !e.target.closest('nav')) closeMenu();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navList.classList.contains('open')) closeMenu();
         });
     }
     const reveals = document.querySelectorAll('.reveal');
@@ -1009,7 +1059,7 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
                 e.preventDefault();
                 const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
                 window.scrollTo({ top: y, behavior: 'smooth' });
-                if (navList) navList.classList.remove('open');
+                closeMenu();
             }
         });
     });

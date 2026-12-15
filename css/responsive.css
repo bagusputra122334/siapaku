@@ -334,7 +334,7 @@ footer {
 }
 
 .logo {
-    font-size: clamp(0.65rem, 2vw, 0.75rem);
+    font-size: clamp(0.88rem, 2.6vw, 1.05rem);
 }
 
 nav ul li a {
