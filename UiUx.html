@@ -8,6 +8,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
@@ -371,7 +373,7 @@
                 </div>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=1000&auto=format&fit=crop" alt="Design Theory and Visual Basics">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=1000&auto=format&fit=crop" alt="Design Theory and Visual Basics" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -396,7 +398,7 @@
                 </div>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=1000&auto=format&fit=crop" alt="User Interface Design with Figma">
+                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=1000&auto=format&fit=crop" alt="User Interface Design with Figma" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -422,7 +424,7 @@
                 </div>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&auto=format&fit=crop" alt="User Experience and Prototyping">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&auto=format&fit=crop" alt="User Experience and Prototyping" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -475,15 +477,17 @@
         </section>
     </div>
 
-    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
     <script>
-        (function(){
+        document.addEventListener('DOMContentLoaded', function() {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
             const container=document.getElementById('bg3d-skill');
             if(!container||!window.THREE) return;
             const scene=new THREE.Scene();
             const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,3000);
             camera.position.set(0,0,900);
-            const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+            const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             renderer.setSize(window.innerWidth,window.innerHeight);
             renderer.setClearColor(0x000000,0);
@@ -512,8 +516,10 @@
             const pos=geometry.attributes.position.array;
             const base=pos.slice();
             let t=0;
-            function animate(){
-                requestAnimationFrame(animate);
+            let rafId=null;
+  function animate(){
+    if(document.hidden){rafId=null;return;}
+    rafId=requestAnimationFrame(animate);
                 t+=0.005;
                 for(let i=0;i<pos.length;i+=3){
                     const x=base[i];
@@ -530,19 +536,25 @@
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth,window.innerHeight);
             }
-            window.addEventListener('resize',onResize);
-            animate();
-        })();
+            document.addEventListener('visibilitychange',function(){if(!document.hidden&&rafId===null)animate();});
+  window.addEventListener('resize',onResize,{passive:true});
+  animate();
+});
 
-        window.addEventListener('load', function() {
-            const preloader = document.getElementById('preloader');
-            if (preloader) {
-                setTimeout(() => {
-                    preloader.classList.add('fade-out');
-                    setTimeout(() => { preloader.remove(); }, 600);
-                }, 700);
-            }
-        });
+        (function() {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    let hidden = false;
+    function hidePreloader() {
+        if (hidden) return;
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        hidden = true;
+        preloader.classList.add('fade-out');
+        setTimeout(() => { try { preloader.remove(); } catch (e) {} }, 600);
+    }
+    window.addEventListener('load', () => setTimeout(hidePreloader, 500));
+    setTimeout(hidePreloader, 3000);
+})();
     </script>
 </body>
 </html>

@@ -8,6 +8,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
@@ -336,7 +338,7 @@ if 10 > 5:
     print("Logika dasar berjalan!")</code></pre>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&auto=format&fit=crop" alt="Python Coding Foundations">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&auto=format&fit=crop" alt="Python Coding Foundations" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -365,7 +367,7 @@ except FileNotFoundError:
     print("File tidak ditemukan!")</code></pre>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&auto=format&fit=crop" alt="Intermediate Python Programming">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1000&auto=format&fit=crop" alt="Intermediate Python Programming" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -397,7 +399,7 @@ mhs = Mahasiswa("Bagus", "24050974004")
 mhs.tampilkan_info()</code></pre>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000&auto=format&fit=crop" alt="Object Oriented Programming Python">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000&auto=format&fit=crop" alt="Object Oriented Programming Python" decoding="async" loading="lazy">
             </div>
         </section>
 
@@ -421,20 +423,22 @@ mhs.tampilkan_info()</code></pre>
                 </p>
             </div>
             <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1000&auto=format&fit=crop" alt="Advanced Python Exploration">
+                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1000&auto=format&fit=crop" alt="Advanced Python Exploration" decoding="async" loading="lazy">
             </div>
         </section>
     </div>
 
-    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
     <script>
-        (function(){
+        document.addEventListener('DOMContentLoaded', function() {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
             const container=document.getElementById('bg3d-skill');
             if(!container||!window.THREE) return;
             const scene=new THREE.Scene();
             const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,3000);
             camera.position.set(0,0,900);
-            const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+            const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             renderer.setSize(window.innerWidth,window.innerHeight);
             renderer.setClearColor(0x000000,0);
@@ -463,8 +467,10 @@ mhs.tampilkan_info()</code></pre>
             const pos=geometry.attributes.position.array;
             const base=pos.slice();
             let t=0;
-            function animate(){
-                requestAnimationFrame(animate);
+            let rafId=null;
+  function animate(){
+    if(document.hidden){rafId=null;return;}
+    rafId=requestAnimationFrame(animate);
                 t+=0.007;
                 for(let i=0;i<pos.length;i+=3){
                     const x=base[i];
@@ -481,19 +487,25 @@ mhs.tampilkan_info()</code></pre>
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth,window.innerHeight);
             }
-            window.addEventListener('resize',onResize);
-            animate();
-        })();
+            document.addEventListener('visibilitychange',function(){if(!document.hidden&&rafId===null)animate();});
+  window.addEventListener('resize',onResize,{passive:true});
+  animate();
+});
 
-        window.addEventListener('load', function() {
-            const preloader = document.getElementById('preloader');
-            if (preloader) {
-                setTimeout(() => {
-                    preloader.classList.add('fade-out');
-                    setTimeout(() => { preloader.remove(); }, 600);
-                }, 700);
-            }
-        });
+        (function() {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    let hidden = false;
+    function hidePreloader() {
+        if (hidden) return;
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        hidden = true;
+        preloader.classList.add('fade-out');
+        setTimeout(() => { try { preloader.remove(); } catch (e) {} }, 600);
+    }
+    window.addEventListener('load', () => setTimeout(hidePreloader, 500));
+    setTimeout(hidePreloader, 3000);
+})();
     </script>
 </body>
 </html>
