@@ -439,66 +439,78 @@
             align-self: flex-start;
         }
 
+        #projects { padding-bottom: clamp(2rem, 4.5vw, 3.25rem); }
+
         /* Contact */
         #contact {
             background-color: rgba(178, 34, 34, 0.06);
             color: var(--primary);
+            padding: clamp(1.25rem, 2.8vw, 1.85rem) 0;
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
         }
-        #contact .section-title { color: var(--primary); }
+        #contact .section-title {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: clamp(0.85rem, 2vw, 1.25rem);
+            font-size: clamp(1.25rem, 3.5vw, 1.9rem);
+        }
         #contact .section-title::after { background: var(--primary); }
-        .contact-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: clamp(1.2rem, 4.5vw, 4rem);
-            flex-wrap: wrap;
-            text-align: center;
-        }
-        .contact-item i {
-            font-size: clamp(1.8rem, 5.5vw, 2.5rem);
-            margin-bottom: clamp(0.5rem, 1.8vw, 1rem);
-            color: var(--primary) !important;
-        }
-        #contact .contact-item p,
-        #contact .contact-item a {
-            color: var(--primary) !important;
-            font-size: clamp(0.8rem, 2.4vw, 1rem);
-            text-decoration: none;
-            word-break: break-word;
-        }
-        .social-links {
-            margin-top: clamp(1.5rem, 5.5vw, 4rem);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: clamp(0.8rem, 3vw, 2rem);
-        }
-        .social-links a {
-            color: var(--primary) !important;
-            font-size: clamp(1.3rem, 4vw, 1.85rem);
-            transition: var(--transition);
+        .contact-bar {
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: nowrap;
+            gap: 0.9rem;
+        }
+        .contact-wrapper,
+        .social-links {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 0.6rem;
+        }
+        .contact-icon-btn,
+        .social-links a {
+            color: var(--primary);
+            font-size: 1.12rem;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             line-height: 1;
-            width: clamp(32px, 8vw, 40px);
-            height: clamp(32px, 8vw, 40px);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(178, 34, 34, 0.18);
+            box-shadow: 0 4px 12px rgba(178, 34, 34, 0.06);
             text-decoration: none;
         }
-        .social-links a:hover { color: var(--primary-light); transform: scale(1.2); }
-        .social-links a.location-small {
-            font-size: clamp(1rem, 3vw, 1.25rem);
-            opacity: 0.9;
+        .contact-icon-btn:hover,
+        .social-links a:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(178, 34, 34, 0.22);
+        }
+        .contact-divider {
+            width: 1px;
+            height: 26px;
+            background: rgba(178, 34, 34, 0.22);
+            flex-shrink: 0;
         }
 
         footer {
-            background: rgba(10, 10, 10, 0.7);
+            background: rgba(10, 10, 10, 0.78);
             color: #f0f0f0;
-            padding: clamp(1.2rem, 3.5vw, 2rem) 0;
-            padding-bottom: max(clamp(1.2rem, 3.5vw, 2rem), env(safe-area-inset-bottom));
+            padding: 0.95rem 0;
+            padding-bottom: max(0.95rem, env(safe-area-inset-bottom));
             text-align: center;
-            font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+            font-size: clamp(0.76rem, 2.1vw, 0.86rem);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
@@ -549,7 +561,6 @@
                 gap: clamp(0.7rem, 2.5vw, 1.2rem);
                 text-align: center;
             }
-            .contact-wrapper { gap: clamp(1.1rem, 4vw, 2rem); }
         }
 
         @media (max-width: 480px) {
@@ -810,38 +821,29 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
     <section id="contact" class="reveal">
         <div class="container">
             <h2 class="section-title">Mari Terkoneksi</h2>
-            <div class="contact-wrapper">
-                <div class="contact-item">
-                    <a href="https://www.linkedin.com/in/bagus-dwi-cahya-putra-304114377" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
+            <div class="contact-bar">
+                <div class="contact-wrapper">
+                    <a class="contact-icon-btn" href="https://www.linkedin.com/in/bagus-dwi-cahya-putra-304114377" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin"></i>
-                        <p style="font-weight: bold;">LinkedIn</p>
                     </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bagusdwijunior@gmail.com&su=Tanya%20Tentang%20Portofolio&body=Halo%20Bagus,%20saya%20ingin%20bertanya%20mengenai..." target="_blank" style="text-decoration: none; color: inherit; display: block;">
+                    <a class="contact-icon-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=bagusdwijunior@gmail.com&su=Tanya%20Tentang%20Portofolio&body=Halo%20Bagus,%20saya%20ingin%20bertanya%20mengenai..." target="_blank" rel="noopener noreferrer" title="Email: bagusdwijunior@gmail.com" aria-label="Email">
                         <i class="fa-solid fa-envelope"></i>
-                        <p>bagusdwijunior@gmail.com</p>
                     </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://github.com/bagusputra122334" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
+                    <a class="contact-icon-btn" href="https://github.com/bagusputra122334" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
-                        <p>GitHub</p>
                     </a>
-                </div>
-                <div class="contact-item">
-                    <a href="https://wa.me/6283149045901?text=Halo%20Bagus,%20saya%20tertarik%20untuk%20berkolaborasi!" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+                    <a class="contact-icon-btn" href="https://wa.me/6283149045901?text=Halo%20Bagus,%20saya%20tertarik%20untuk%20berkolaborasi!" target="_blank" rel="noopener noreferrer" title="WhatsApp: +62 831-4904-5901" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
-                        <p>+62 831-4904-5901</p>
                     </a>
                 </div>
-            </div>
-            <div class="social-links">
-                <a href="https://maps.app.goo.gl/gJiv3KFKU5nbncKR6?g_st=ic" target="_blank" rel="noopener noreferrer" class="location-small" title="Lokasi Saya"><i class="fa-solid fa-location-dot"></i></a>
-                <a href="https://www.tiktok.com/@gus_bagusdwi?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="https://www.facebook.com/share/1NomRkSZK9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://x.com/bagussuciptoo?s=21" target="_blank" rel="noopener noreferrer" title="X"><i class="fa-brands fa-twitter"></i></a>
-                <a href="https://www.instagram.com/bagus_suciptoo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                <span class="contact-divider" aria-hidden="true"></span>
+                <div class="social-links">
+                    <a href="https://maps.app.goo.gl/gJiv3KFKU5nbncKR6?g_st=ic" target="_blank" rel="noopener noreferrer" title="Lokasi Saya" aria-label="Lokasi"><i class="fa-solid fa-location-dot"></i></a>
+                    <a href="https://www.tiktok.com/@gus_bagusdwi?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/1NomRkSZK9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://x.com/bagussuciptoo?s=21" target="_blank" rel="noopener noreferrer" title="X" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/bagus_suciptoo" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
             </div>
         </div>
     </section>
@@ -1058,14 +1060,24 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
             video.playsInline = true;
             video.setAttribute('playsinline', '');
             video.setAttribute('webkit-playsinline', '');
+            const setFastPlayback = function () {
+                video.defaultPlaybackRate = 2.0;
+                video.playbackRate = 2.0;
+            };
+            setFastPlayback();
             if (video.dataset.src) {
                 video.src = video.dataset.src;
                 video.load();
+                setFastPlayback();
             }
+            video.addEventListener('loadedmetadata', setFastPlayback, { once: true });
+            video.addEventListener('playing', setFastPlayback, { once: true });
             video.addEventListener('ended', hidePreloader, { once: true });
             video.addEventListener('error', hidePreloader, { once: true });
             const playPromise = video.play();
-            if (playPromise !== undefined) playPromise.catch(hidePreloader);
+            if (playPromise !== undefined) {
+                playPromise.then(setFastPlayback).catch(hidePreloader);
+            }
         } else {
             if (logoContent) logoContent.style.display = 'flex';
             if (video) video.remove();

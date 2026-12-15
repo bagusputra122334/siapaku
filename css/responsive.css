@@ -240,29 +240,97 @@ section {
     align-self: flex-start;
 }
 
-.contact-wrapper {
-    gap: clamp(1.25rem, 4vw, 4rem);
+#projects {
+    padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
 }
 
-.contact-item i {
-    font-size: clamp(1.75rem, 5vw, 2.4rem);
+#contact {
+    padding: clamp(1.25rem, 2.8vw, 1.85rem) 0;
 }
 
+#contact .section-title {
+    margin-top: 0;
+    margin-bottom: clamp(0.85rem, 2vw, 1.25rem);
+    font-size: clamp(1.25rem, 3.5vw, 1.9rem);
+}
+
+.contact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.9rem;
+}
+
+.contact-wrapper,
 .social-links {
-    margin-top: clamp(1.5rem, 5vw, 4rem);
-    gap: clamp(1rem, 3vw, 2rem);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
 }
 
+.contact-icon-btn,
 .social-links a {
-    font-size: clamp(1.35rem, 4vw, 1.8rem);
-    width: clamp(32px, 8vw, 36px);
-    height: clamp(32px, 8vw, 36px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(178, 34, 34, 0.18);
+    color: var(--primary, #B22222);
+    font-size: 1.12rem;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(178, 34, 34, 0.06);
+    transition: all 0.25s ease;
+}
+
+.contact-icon-btn:hover,
+.social-links a:hover {
+    background: var(--primary, #B22222);
+    color: #fff !important;
+    border-color: var(--primary, #B22222);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(178, 34, 34, 0.22);
+}
+
+.contact-divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(178, 34, 34, 0.22);
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .contact-bar {
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+    .contact-divider {
+        width: 84px;
+        height: 1px;
+    }
+    .contact-wrapper,
+    .social-links {
+        gap: 0.6rem;
+    }
+    .contact-icon-btn,
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        font-size: 1.02rem;
+    }
 }
 
 footer {
-    padding: clamp(1.25rem, 3vw, 2rem) 0;
-    font-size: clamp(0.8rem, 2.2vw, 0.9rem);
-    padding-bottom: max(clamp(1.25rem, 3vw, 2rem), env(safe-area-inset-bottom));
+    padding: 0.95rem 0;
+    font-size: clamp(0.76rem, 2.1vw, 0.86rem);
+    padding-bottom: max(0.95rem, env(safe-area-inset-bottom));
 }
 
 .logo {
