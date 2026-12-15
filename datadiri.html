@@ -3,28 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Diri | Bagus</title>
+<title>Data Diri | Bagus Dwi Cahya Putra</title>
 <link rel="icon" type="image/png" href="img/br.png">
+<meta name="description" content="Data Diri, Prestasi Juara 1 LIDM VII 2026 MDP, Magang SIMAGANG Diskominfo SP Tuban, 4 Sertifikat HKI Kemenkumham RI, Buku Bahan Ajar QRCBN, Riwayat Organisasi & Pendidikan Bagus Dwi Cahya Putra (UNESA).">
 
-<!-- Google Fonts -->
+<!-- Preconnects & Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
 
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
 <style>
 :root{
   --primary:#8B0000;
+  --primary-bright:#B22222;
   --gray:#666;
   --radius-sm: clamp(8px, 2vw, 12px);
   --radius-md: clamp(10px, 2.5vw, 15px);
   --radius-lg: clamp(14px, 3.5vw, 20px);
-  --space-xs: clamp(0.35rem, 1.2vw, 0.5rem);
-  --space-sm: clamp(0.6rem, 2vw, 0.9rem);
-  --space-md: clamp(0.9rem, 3vw, 1.5rem);
-  --space-lg: clamp(1.4rem, 4.5vw, 2.5rem);
-  --space-xl: clamp(2rem, 7vw, 4rem);
 }
 
 *{
@@ -34,7 +37,6 @@
   font-family:'Poppins', 'Segoe UI', sans-serif;
 }
 img { max-width: 100%; height: auto; display: block; }
-
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body{
@@ -48,7 +50,9 @@ body{
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+  transition: opacity 0.25s ease;
 }
+body.page-exit { opacity: 0; }
 
 /* Preloader */
 #preloader {
@@ -116,7 +120,6 @@ body{
 }
 
 /* ===== PROFILE ===== */
-
 .profile{
   display:flex;
   gap: clamp(1.25rem, 5vw, 2.5rem);
@@ -126,13 +129,11 @@ body{
   position:relative;
   flex-wrap: wrap;
 }
-
 .profile img{
   width: clamp(140px, 42vw, 230px);
   border-radius: var(--radius-md);
   box-shadow: 0 clamp(8px, 2.5vw, 15px) clamp(18px, 4.5vw, 30px) rgba(139,0,0,0.28);
 }
-
 .profile::before{
   content:'';
   position:absolute;
@@ -145,15 +146,8 @@ body{
   box-shadow: 0 clamp(6px, 1.8vw, 12px) clamp(18px, 4.5vw, 28px) rgba(139,0,0,0.14);
   z-index:0;
 }
-
-.profile > *{
-  position:relative;
-  z-index:1;
-}
-.value{
-  flex:1;
-  word-break: break-word;
-}
+.profile > *{ position:relative; z-index:1; }
+.value{ flex:1; word-break: break-word; }
 
 .info-row{
   display:grid;
@@ -163,24 +157,17 @@ body{
   font-size: clamp(0.8rem, 2.5vw, 1rem);
   line-height: 1.5;
 }
-
 .label{
   font-weight:700;
   color: var(--primary);
   font-size: clamp(0.78rem, 2.4vw, 0.95rem);
 }
-
-.separator{
-  text-align:center;
-  display: none;
-}
-
+.separator{ text-align:center; display: none; }
 .profile-info {
   margin-left: 0;
   flex: 1 1 280px;
   min-width: min(100%, 260px);
 }
-
 .profile-info h1{
   color:#8B0000;
   margin-bottom: clamp(0.6rem, 2.5vw, 1.25rem);
@@ -189,13 +176,11 @@ body{
 }
 
 /* ===== SECTIONS ===== */
-
 .section{
   padding: clamp(2rem, 7vw, 4.375rem) clamp(5%, 6vw, 10%);
 }
-
 .section h2{
-  margin-bottom: clamp(1.25rem, 5vw, 3.125rem);
+  margin-bottom: clamp(1.25rem, 4.5vw, 2.5rem);
   color:var(--primary);
   border-left: clamp(3px, 0.8vw, 5px) solid var(--primary);
   padding-left: clamp(0.6rem, 2vw, 0.85rem);
@@ -203,29 +188,70 @@ body{
   line-height: 1.3;
 }
 
-/* Card Grid (Pengalaman, Organisasi - override inline styles) */
-.section > div[style*="grid-template-columns"] {
-  gap: clamp(0.7rem, 2.5vw, 1.4rem) !important;
+/* ===== UNIFORM CARD GRID ===== */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(0.85rem, 2.5vw, 1.35rem);
+  align-items: stretch;
 }
-.section > div[style*="grid-template-columns"] > div[style*="background:"] {
-  padding: clamp(0.85rem, 3vw, 1.1rem) !important;
-  border-radius: var(--radius-sm) !important;
+.exp-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #ececec;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.055);
+  padding: clamp(0.95rem, 2.8vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.section > div[style*="grid-template-columns"] > div[style*="background:"] div:nth-child(1) {
-  font-size: clamp(0.85rem, 2.6vw, 1rem) !important;
-  margin-bottom: clamp(0.3rem, 1vw, 0.45rem) !important;
+.exp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(139, 0, 0, 0.12);
+  border-color: rgba(178, 34, 34, 0.28);
 }
-.section > div[style*="grid-template-columns"] > div[style*="background:"] div:nth-child(2) {
-  font-size: clamp(0.72rem, 2.2vw, 0.88rem) !important;
-  margin-bottom: clamp(0.3rem, 1vw, 0.45rem) !important;
+.exp-card.highlight-gold {
+  background: linear-gradient(160deg, #fffbeb 0%, #ffffff 55%);
+  border: 1.5px solid #f59e0b;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.14);
 }
-.section > div[style*="grid-template-columns"] > div[style*="background:"] div:nth-child(3) {
-  font-size: clamp(0.78rem, 2.4vw, 0.95rem) !important;
-  line-height: 1.55 !important;
+.exp-title {
+  font-weight: 700;
+  color: #222;
+  font-size: clamp(0.88rem, 2.4vw, 0.98rem);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
 }
+.exp-card.highlight-gold .exp-title { color: #92400e; }
+.exp-meta {
+  color: #666;
+  font-size: clamp(0.74rem, 2vw, 0.83rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.exp-meta.gold { color: #b45309; }
+.exp-desc {
+  color: #444;
+  font-size: clamp(0.79rem, 2.1vw, 0.88rem);
+  line-height: 1.58;
+  margin-bottom: 0.7rem;
+}
+.exp-card:not(:has(.exp-link)) .exp-desc { margin-bottom: 0; }
+.exp-link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-bright);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.exp-link:hover { transform: translateX(3px); text-decoration: underline; }
 
 /* ===== ZIGZAG EDUCATION ===== */
-
 .education-item{
   display:flex;
   align-items:center;
@@ -234,46 +260,26 @@ body{
   position:relative;
   flex-wrap: wrap;
 }
-
-.education-item:nth-child(even){
-  flex-direction:row-reverse;
-}
-
-.education-photo {
-  flex: 0 0 auto;
-  display: flex;
-  justify-content: center;
-}
-
+.education-item:nth-child(even){ flex-direction:row-reverse; }
+.education-photo { flex: 0 0 auto; display: flex; justify-content: center; }
 .education-photo img{
   width: clamp(110px, 35vw, 180px);
   border-radius: var(--radius-md);
   box-shadow: 0 clamp(6px, 1.8vw, 10px) clamp(16px, 3.5vw, 25px) rgba(0,0,0,0.14);
   transition:0.3s;
 }
-
 .education-photo img:hover{
   transform:scale(1.05);
   box-shadow:0 clamp(10px, 2.5vw, 15px) clamp(22px, 5vw, 30px) rgba(139,0,0,0.3);
 }
-
-.education-content{
-  flex: 1 1 240px;
-  min-width: min(100%, 220px);
-}
-
-.education-item:nth-child(odd) .education-content{
-  text-align:left;
-}
-.education-item:nth-child(even) .education-content{
-  text-align:right;
-}
-
+.education-content{ flex: 1 1 240px; min-width: min(100%, 220px); }
+.education-item:nth-child(odd) .education-content{ text-align:left; }
+.education-item:nth-child(even) .education-content{ text-align:right; }
 .education-item::before{
   content:'';
   position:absolute;
-  left: clamp(-2%, -1vw, -2%);
-  right: clamp(-2%, -1vw, -2%);
+  left: -2%;
+  right: -2%;
   top: clamp(-14px, -3vw, -20px);
   bottom: clamp(-14px, -3vw, -20px);
   background:linear-gradient(90deg, rgba(139,0,0,0.09), rgba(139,0,0,0.05), rgba(139,0,0,0.09));
@@ -281,18 +287,13 @@ body{
   box-shadow: 0 clamp(6px, 1.8vw, 10px) clamp(18px, 4vw, 24px) rgba(139,0,0,0.11);
   z-index:0;
 }
-.education-item > *{
-  position:relative;
-  z-index:1;
-}
-
+.education-item > *{ position:relative; z-index:1; }
 .education-content h3{
   color:var(--primary);
   margin-bottom: clamp(0.3rem, 1vw, 0.55rem);
   font-size: clamp(0.92rem, 3vw, 1.2rem);
   line-height: 1.3;
 }
-
 .education-content span{
   display:block;
   font-weight:600;
@@ -300,88 +301,17 @@ body{
   font-size: clamp(0.78rem, 2.4vw, 0.95rem);
   color: #444;
 }
-
 .education-content p{
   color:var(--gray);
   line-height:1.65;
   font-size: clamp(0.8rem, 2.4vw, 1rem);
 }
 
-/* ===== RESPONSIVE ===== */
-
-@media(min-width: 769px) {
-  .info-row {
-    grid-template-columns: clamp(140px, 22vw, 200px) 0px 1fr;
-    gap: clamp(0.3rem, 1vw, 0.6rem);
-  }
-  .separator {
-    display: none;
-  }
-  .label::after {
-    content: " :";
-  }
-  .profile {
-    flex-wrap: nowrap;
-  }
-  .profile-info {
-    margin-left: clamp(0.6rem, 2vw, 1.5rem);
-  }
-}
-
-@media(max-width:900px){
-  .profile{
-    flex-direction:column;
-    text-align:center;
-  }
-  .education-item,
-  .education-item:nth-child(even){
-    flex-direction:column !important;
-    text-align:center !important;
-    justify-content: center;
-  }
-  .education-content,
-  .education-item:nth-child(odd) .education-content,
-  .education-item:nth-child(even) .education-content{
-    text-align:center !important;
-  }
-  .profile img {
-    width: clamp(130px, 45vw, 180px);
-  }
-  .profile::before {
-    height: clamp(130px, 45vw, 180px);
-    top: clamp(25px, 6vw, 40px);
-  }
-}
-
-@media(max-width: 560px) {
-  .section > div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-@media(max-width: 480px) {
-  .section {
-    padding: clamp(1.8rem, 9vw, 2.5rem) clamp(4%, 5%, 5%);
-  }
-  .profile {
-    padding: clamp(1.8rem, 9vw, 2.5rem) clamp(4%, 5%, 5%);
-    gap: 1rem;
-  }
-  .profile-info h1 {
-    font-size: clamp(1.2rem, 6vw, 1.55rem);
-  }
-  .education-photo img {
-    width: clamp(100px, 40vw, 140px);
-  }
-  .education-item {
-    margin-bottom: clamp(1.8rem, 8vw, 2.5rem);
-  }
-}
-
+/* ===== BACK BUTTON ===== */
 .back-btn {
     display: inline-flex;
     align-items: center;
-    gap: clamp(4px, 1vw, 8px);
+    gap: clamp(5px, 1vw, 8px);
     text-decoration: none;
     color: #fff;
     font-weight: 600;
@@ -400,6 +330,44 @@ body{
 .back-btn:hover {
     transform: translateX(-4px);
     box-shadow: 0 clamp(6px, 1.5vw, 12px) rgba(139, 0, 0, 0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width: 769px) {
+  .info-row {
+    grid-template-columns: clamp(140px, 22vw, 200px) 0px 1fr;
+    gap: clamp(0.3rem, 1vw, 0.6rem);
+  }
+  .separator { display: none; }
+  .label::after { content: " :"; }
+  .profile { flex-wrap: nowrap; }
+  .profile-info { margin-left: clamp(0.6rem, 2vw, 1.5rem); }
+}
+@media(max-width:900px){
+  .profile{ flex-direction:column; text-align:center; }
+  .education-item,
+  .education-item:nth-child(even){
+    flex-direction:column !important;
+    text-align:center !important;
+    justify-content: center;
+  }
+  .education-content,
+  .education-item:nth-child(odd) .education-content,
+  .education-item:nth-child(even) .education-content{
+    text-align:center !important;
+  }
+  .profile img { width: clamp(130px, 45vw, 180px); }
+  .profile::before { height: clamp(130px, 45vw, 180px); top: clamp(25px, 6vw, 40px); }
+}
+@media(max-width: 560px) {
+  .exp-grid { grid-template-columns: 1fr; }
+}
+@media(max-width: 480px) {
+  .section { padding: clamp(1.8rem, 9vw, 2.5rem) clamp(4%, 5%, 5%); }
+  .profile { padding: clamp(1.8rem, 9vw, 2.5rem) clamp(4%, 5%, 5%); gap: 1rem; }
+  .profile-info h1 { font-size: clamp(1.2rem, 6vw, 1.55rem); }
+  .education-photo img { width: clamp(100px, 40vw, 140px); }
+  .education-item { margin-bottom: clamp(1.8rem, 8vw, 2.5rem); }
 }
 @media(max-width: 380px) {
   .profile img { width: clamp(110px, 55vw, 130px); }
@@ -424,106 +392,161 @@ body{
 </div>
 <div id="bg3d-profile"></div>
 
-<a href="index.html" class="back-btn"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
+<a href="index.html" class="back-btn js-exit-home"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
 
 <!-- PROFILE -->
 <div class="profile">
-  <img src="img/datadiri.webp" alt="Foto Profil Bagus" decoding="async" loading="lazy">
+  <img src="img/datadiri.webp" alt="Foto Profil Bagus Dwi Cahya Putra" decoding="async" fetchpriority="high">
 
   <div class="profile-info">
     <h1>Bagus Dwi Cahya Putra</h1>
 
     <div class="info-row">
-  <span class="label">Tempat Tanggal Lahir</span>
-  <span class="separator">:</span>
-  <span class="value">Bojonegoro, 30 Oktober 2006</span>
-</div>
+      <span class="label">Tempat Tanggal Lahir</span>
+      <span class="separator">:</span>
+      <span class="value">Bojonegoro, 30 Oktober 2006</span>
+    </div>
 
     <div class="info-row">
-  <span class="label">Alamat</span>
-  <span class="separator">:</span>
-  <span class="value">Dsn. Beron RT/04 RW/05, Ds Punggulrejo, Kec. Rengel, Kab. Tuban</span>
-</div>
+      <span class="label">Alamat</span>
+      <span class="separator">:</span>
+      <span class="value">Dsn. Beron RT/04 RW/05, Ds Punggulrejo, Kec. Rengel, Kab. Tuban</span>
+    </div>
 
-<div class="info-row">
-  <span class="label">Status</span>
-  <span class="separator">:</span>
-  <span class="value">Mahasiswa</span>
-</div>
+    <div class="info-row">
+      <span class="label">Status</span>
+      <span class="separator">:</span>
+      <span class="value">Mahasiswa S1 Pendidikan Teknologi Informasi – UNESA</span>
+    </div>
 
-<div class="info-row">
-  <span class="label">Hobi</span>
-  <span class="separator">:</span>
-  <span class="value">Berenang dan Joging</span>
-</div>
+    <div class="info-row">
+      <span class="label">Hobi</span>
+      <span class="separator">:</span>
+      <span class="value">Berenang dan Joging</span>
+    </div>
 
-<div class="info-row">
-  <span class="label">Fun Fact</span>
-  <span class="separator">:</span>
-  <span class="value">Ketua kelas dari SD hingga bangku perkuliahan</span>
-</div>
-
+    <div class="info-row">
+      <span class="label">Fun Fact</span>
+      <span class="separator">:</span>
+      <span class="value">Ketua kelas dari SD hingga bangku perkuliahan</span>
+    </div>
   </div>
 </div>
 
 <!-- TRAINING & EXPERIENCE -->
 <section class="section">
-  <h2>Pelatihan & Pengalaman</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">LibMitLes – Perpustakaan Digital SMAN 14 Surabaya</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2026 • Proyek Inovasi</div>
-      <div style="color:#444;">Aplikasi perpustakaan digital 7-modul: Face Recognition (Face-api.js), OTP EmailJS, BibhoBot AI (Gemini API), Dashboard Analitik AI, Midtrans Payment Gateway, Neon DB, JWT.</div>
+  <h2>Prestasi, Pengalaman &amp; Pelatihan</h2>
+  <div class="exp-grid">
+    <div class="exp-card highlight-gold">
+      <div class="exp-title"><i class="fa-solid fa-trophy" style="color:#d97706;"></i> Juara 1 LIDM VII 2026 – Divisi MDP</div>
+      <div class="exp-meta gold">2026 • Prestasi Nasional &amp; Proyek Unggulan</div>
+      <div class="exp-desc">Meraih Juara 1 Divisi Microteaching Digital Pendidikan bersama Tim ChasisUnesa UNESA melalui Virtual MECHSIM Laboratory (Web 3D Three.js, SVG Power Flow &amp; Supabase Realtime).</div>
+      <a href="Mechsim.html" class="exp-link">Lihat Detail Karya &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Penelitian SMARTPEST-LANGKAP</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2026 • Penelitian</div>
-      <div style="color:#444;">Inovasi pengendalian hama padi berbasis energi surya, mendukung SDGs 2 Zero Hunger di Desa Langkap, Madura.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Magang Mobilitas Akademik – Diskominfo SP Tuban</div>
+      <div class="exp-meta">2026 • Magang Instansi Pemerintah (SIMAGANG)</div>
+      <div class="exp-desc">Mengembangkan Portal Magang Terpadu lintas OPD Pemkab Tuban berbasis Laravel 13.8 (pemdi.tubankab.go.id/simagang), E-Mentoring 25 MB, 260/260 uji PHPUnit, &amp; standar BSSN.</div>
+      <a href="Simagang.html" class="exp-link">Lihat Detail Proyek &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Aplikasi Marketplace (Java)</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Proyek</div>
-      <div style="color:#444;">Pengembangan marketplace berbasis Java dengan fitur transaksi dan manajemen produk.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">4 Sertifikat HKI Resmi Kementerian Hukum RI</div>
+      <div class="exp-meta">2025–2026 • Hak Kekayaan Intelektual (LPPM UNESA)</div>
+      <div class="exp-desc">Pencipta Utama HKI Program Komputer Virtual MECHSIM (EC002026201024), HKI Modul (EC002026201840), HKI Video Microteaching (EC002026180724), &amp; HKI Poster Statistika (EC002025219928).</div>
+      <a href="Hki.html" class="exp-link">Lihat 4 Sertifikat HKI &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Class Management System</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Proyek</div>
-      <div style="color:#444;">Sistem informasi berbasis VB dan C++ untuk data siswa, jadwal, dan administrasi kelas.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Publikasi Buku Bahan Ajar Ber-QRCBN</div>
+      <div class="exp-meta">2026 • Publikasi Buku (62-11090-5390-587)</div>
+      <div class="exp-desc">Penyusun buku "Bahan Ajar: Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory" Tahun Ajaran 2026 terbitan Penerbit Ponpes Jagad 'Alimussirry.</div>
+      <a href="Hki.html#bahan-ajar" class="exp-link">Lihat Detail Buku &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Aplikasi Mobile Kotlin/Java</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Proyek</div>
-      <div style="color:#444;">Aplikasi mobile dengan antarmuka XML responsif menggunakan Kotlin dan Java.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">LibMitLes – Perpustakaan Digital SMAN 14 Surabaya</div>
+      <div class="exp-meta">2026 • Proposal LIDM Divisi ITDP (Tim Nexus)</div>
+      <div class="exp-desc">Modernisasi perpustakaan digital SMAN 14 Surabaya berbasis Face Recognition TensorFlow.js, BibhoBot Gemini AI, AI Analytics Chart.js, Midtrans, dan Neon DB Serverless.</div>
+      <a href="Lidm2026.html" class="exp-link">Lihat Detail Proposal &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">HKI Poster Penelitian</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • HKI</div>
-      <div style="color:#444;">Pengaruh lingkungan belajar fisik akademik dan digital terhadap motivasi mahasiswa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Penelitian SMARTPEST-LANGKAP</div>
+      <div class="exp-meta">2026 • Penelitian &amp; Inovasi</div>
+      <div class="exp-desc">Inovasi pengendalian hama padi berbasis energi surya untuk mendukung SDGs 2 Zero Hunger dan produktivitas pertanian di Desa Langkap, Madura.</div>
+      <a href="Smartpest.html" class="exp-link">Lihat Detail Riset &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Ketua Pelaksana PKKMB FT Unesa</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Organisasi</div>
-      <div style="color:#444;">Memimpin pelaksanaan PKKMB Fakultaa Teknik Unesa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Ketua Pelaksana Semarak Ramadhan Format R</div>
+      <div class="exp-meta">2026 • Kepanitiaan Sosial</div>
+      <div class="exp-desc">Memimpin perencanaan dan pelaksanaan kegiatan bakti sosial Semarak Ramadhan Forum Mahasiswa Tuban Ronggolawe di Panti Asuhan.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">LKMM-TD HMP Ekonomi x Ekis</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Pelatihan</div>
-      <div style="color:#444;">Kegiatan LKMM-TD bersama HMP Ekonomi x Ekis Unesa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Ketua Pelaksana LKMM-TM FT UNESA</div>
+      <div class="exp-meta">2025 • Kepanitiaan &amp; Kepemimpinan</div>
+      <div class="exp-desc">Memimpin penyelenggaraan Latihan Keterampilan Manajemen Mahasiswa Tingkat Menengah (LKMM-TM) Fakultas Teknik Universitas Negeri Surabaya.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">LKMM-TM BEM Fisipol</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Pelatihan</div>
-      <div style="color:#444;">Pelatihan manajemen dan kepemimpinan bersama BEM Fisipol Unesa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Ketua Pelaksana PKKMB FT UNESA</div>
+      <div class="exp-meta">2025 • Kepanitiaan &amp; Organisasi</div>
+      <div class="exp-desc">Memimpin koordinasi dan pelaksanaan Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB) Fakultas Teknik UNESA.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Pelatihan Legislatif MPM Unesa</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Pelatihan</div>
-      <div style="color:#444;">Pembekalan legislatif dan tata kelola organisasi mahasiswa di MPM Unesa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Aplikasi Marketplace Berbasis Java</div>
+      <div class="exp-meta">2025 • Proyek Perangkat Lunak</div>
+      <div class="exp-desc">Pengembangan aplikasi marketplace desktop multi-user berorientasi objek (OOP) menggunakan Java NetBeans dan database MySQL.</div>
+      <a href="Bam.html" class="exp-link">Lihat Detail Proyek &rarr;</a>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">LKMM Pra-TD HMP Informatika</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2024 • Pelatihan</div>
-      <div style="color:#444;">Pelatihan dasar manajemen organisasi bersama HMP Informatika Unesa.</div>
+
+    <div class="exp-card">
+      <div class="exp-title">Class Management System</div>
+      <div class="exp-meta">2025 • Proyek Sistem Informasi</div>
+      <div class="exp-desc">Sistem informasi manajemen kelas berbasis Visual Basic untuk pengelolaan data siswa, guru, jadwal pelajaran, absensi, dan inventaris.</div>
+      <a href="ClassManagement.html" class="exp-link">Lihat Detail Proyek &rarr;</a>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">Aplikasi Mobile Kotlin/Java</div>
+      <div class="exp-meta">2025 • Proyek Mobile Android</div>
+      <div class="exp-desc">Pengembangan aplikasi mobile Android dengan antarmuka XML responsif dan navigasi intuitif menggunakan Kotlin dan Java.</div>
+      <a href="Mobile.html" class="exp-link">Lihat Detail Proyek &rarr;</a>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">Visualisasi 2D Gedung Rektorat UNESA</div>
+      <div class="exp-meta">2025 • Proyek Grafika Komputer (C++)</div>
+      <div class="exp-desc">Implementasi grafika komputer berbasis C++ &amp; OpenGL untuk pemodelan 2D Gedung Rektorat UNESA menggunakan transformasi geometri.</div>
+      <a href="VisualisasiRektorat.html" class="exp-link">Lihat Detail Proyek &rarr;</a>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">LKMM-TD HMP Ekonomi x Ekis</div>
+      <div class="exp-meta">2025 • Pelatihan Kepemimpinan</div>
+      <div class="exp-desc">Kegiatan Latihan Keterampilan Manajemen Mahasiswa Tingkat Dasar bersama HMP Ekonomi x Ekis UNESA.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">LKMM-TM BEM Fisipol</div>
+      <div class="exp-meta">2025 • Pelatihan Kepemimpinan</div>
+      <div class="exp-desc">Pelatihan manajemen dan kepemimpinan tingkat menengah bersama BEM Fisipol Universitas Negeri Surabaya.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">Pelatihan Legislatif MPM UNESA</div>
+      <div class="exp-meta">2025 • Pelatihan Kelembagaan</div>
+      <div class="exp-desc">Pembekalan legislatif, penyusunan produk hukum, dan tata kelola organisasi mahasiswa di MPM UNESA.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-title">LKMM Pra-TD HMP Informatika</div>
+      <div class="exp-meta">2024 • Pelatihan Dasar</div>
+      <div class="exp-desc">Pelatihan dasar manajemen organisasi, komunikasi, dan kepemimpinan bersama HMP Informatika UNESA.</div>
     </div>
   </div>
 </section>
@@ -531,34 +554,34 @@ body{
 <!-- ORGANIZATION -->
 <section class="section">
   <h2>Riwayat Organisasi</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Sekretaris Umum</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2026 • Dewan Perwakilan Mahasiswa Fakultas Teknik, Unesa</div>
-      <div style="color:#444;">Mengelola administrasi, korespondensi, dan koordinasi agenda kelembagaan DPM FT.</div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-title">Sekretaris Umum</div>
+      <div class="exp-meta">2026 • Dewan Perwakilan Mahasiswa Fakultas Teknik, UNESA</div>
+      <div class="exp-desc">Mengelola administrasi, korespondensi, dan koordinasi agenda kelembagaan DPM FT UNESA.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Departemen Dalam Negeri</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025 • Badan Eksekutif Mahasiswa Fakultas Teknik, Unesa</div>
-      <div style="color:#444;">Penguatan internal, sinergi program, dan koordinasi antar-unit di lingkungan FT.</div>
+    <div class="exp-card">
+      <div class="exp-title">Departemen Dalam Negeri</div>
+      <div class="exp-meta">2025 • Badan Eksekutif Mahasiswa Fakultas Teknik, UNESA</div>
+      <div class="exp-desc">Penguatan internal, sinergi program, dan koordinasi antar-unit di lingkungan Fakultas Teknik UNESA.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Departemen Agama</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025–2026 • Forum Mahasiswa Tuban Ronggolawe</div>
-      <div style="color:#444;">Program pembinaan rohani, kajian keagamaan, dan kegiatan sosial kemasyarakatan.</div>
+    <div class="exp-card">
+      <div class="exp-title">Departemen Agama</div>
+      <div class="exp-meta">2025–2026 • Forum Mahasiswa Tuban Ronggolawe</div>
+      <div class="exp-desc">Program pembinaan rohani, kajian keagamaan, dan kegiatan sosial kemasyarakatan.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Bendahara Umum</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2025–2026 • PAC IPNU Rengel</div>
-      <div style="color:#444;">Pengelolaan keuangan, pencatatan, dan akuntabilitas kegiatan organisasi.</div>
+    <div class="exp-card">
+      <div class="exp-title">Bendahara Umum</div>
+      <div class="exp-meta">2025–2026 • PAC IPNU Rengel</div>
+      <div class="exp-desc">Pengelolaan keuangan, pencatatan, dan akuntabilitas kegiatan organisasi.</div>
     </div>
-    <div style="background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.06);padding:16px;transition:0.3s;">
-      <div style="font-weight:700;color:#222;margin-bottom:6px;">Departemen Jaringan Sekolah & Pesantren</div>
-      <div style="color:#666;font-size:0.9rem;margin-bottom:6px;">2023–2024 • PAC IPNU Rengel</div>
-      <div style="color:#444;">Penguatan jejaring dan kolaborasi dengan sekolah serta pesantren wilayah Rengel.</div>
+    <div class="exp-card">
+      <div class="exp-title">Departemen Jaringan Sekolah &amp; Pesantren</div>
+      <div class="exp-meta">2023–2024 • PAC IPNU Rengel</div>
+      <div class="exp-desc">Penguatan jejaring dan kolaborasi dengan sekolah serta pesantren wilayah Rengel.</div>
     </div>
   </div>
-  </section>
+</section>
 
 <!-- EDUCATION -->
 <section class="section">
@@ -571,7 +594,7 @@ body{
     <div class="education-content">
       <h3>Universitas Negeri Surabaya</h3>
       <span>2024 - Sekarang</span>
-      <p>Menempuh studi Pendidikan Teknologi Informasi dengan fokus pada pengembangan sistem digital serta integrasi teknologi dalam praktik pendidikan. Fase ini menjadi ruang pendalaman intelektual sekaligus penguatan kepemimpinan melalui keterlibatan dalam organisasi dan penelitian yang berorientasi pada kebermanfaatan.</p>
+      <p>Menempuh studi Pendidikan Teknologi Informasi dengan fokus pada pengembangan sistem digital serta integrasi teknologi dalam praktik pendidikan. Fase ini menjadi ruang pendalaman intelektual sekaligus penguatan kepemimpinan melalui keterlibatan dalam organisasi, kompetisi nasional, dan penelitian yang berorientasi pada kebermanfaatan.</p>
     </div>
   </div>
 
@@ -608,7 +631,7 @@ body{
     </div>
   </div>
 
-   <div class="education-item">
+  <div class="education-item">
     <div class="education-photo">
       <img src="img/tk.webp" alt="TK PGRI Punggulrejo" decoding="async" loading="lazy">
     </div>
@@ -620,29 +643,26 @@ body{
   </div>
 </section>
 
-<script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+<script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('bg3d-profile');
-  if (!container || !window.THREE) return;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!container || !window.THREE || reducedMotion) return;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(
-    55,
-    window.innerWidth / window.innerHeight,
-    1,
-    2000
-  );
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 2000);
   camera.position.z = 650;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x020816, 0);
   container.appendChild(renderer.domElement);
 
-  const PARTICLE_COUNT = 220;
-  const MAX_DISTANCE = 140;
+  const isMobile = window.innerWidth <= 768;
+  const PARTICLE_COUNT = isMobile ? 50 : 100;
+  const MAX_DIST_SQ = 140 * 140;
   const space = 900;
   const half = space / 2;
 
@@ -655,23 +675,15 @@ body{
     positions[i3] = (Math.random() - 0.5) * space;
     positions[i3 + 1] = (Math.random() - 0.5) * space * 0.6;
     positions[i3 + 2] = (Math.random() - 0.5) * space;
-
     velocities[i3] = (Math.random() - 0.5) * 0.3;
     velocities[i3 + 1] = (Math.random() - 0.5) * 0.25;
     velocities[i3 + 2] = (Math.random() - 0.5) * 0.3;
   }
 
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
   const points = new THREE.Points(
     geometry,
-    new THREE.PointsMaterial({
-      color: 0x1E88E5,
-      size: 4,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending
-    })
+    new THREE.PointsMaterial({ color: 0x1E88E5, size: 4, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
   );
   scene.add(points);
 
@@ -679,27 +691,22 @@ body{
   const linePositions = new Float32Array(MAX_LINES * 6);
   const lineGeometry = new THREE.BufferGeometry();
   lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-
   const lines = new THREE.LineSegments(
     lineGeometry,
-    new THREE.LineBasicMaterial({
-      color: 0x80DEEA,
-      transparent: true,
-      opacity: 0.4
-    })
+    new THREE.LineBasicMaterial({ color: 0x80DEEA, transparent: true, opacity: 0.4 })
   );
   scene.add(lines);
 
+  let rafId = null;
   function animate() {
-    requestAnimationFrame(animate);
+    if (document.hidden) { rafId = null; return; }
+    rafId = requestAnimationFrame(animate);
 
     const pos = geometry.attributes.position.array;
-
     for (let i = 0; i < pos.length; i += 3) {
       pos[i] += velocities[i];
       pos[i + 1] += velocities[i + 1];
       pos[i + 2] += velocities[i + 2];
-
       for (let axis = 0; axis < 3; axis++) {
         const idx = i + axis;
         if (pos[idx] < -half || pos[idx] > half) velocities[idx] = -velocities[idx];
@@ -709,63 +716,70 @@ body{
 
     let lineIndex = 0;
     const lp = lineGeometry.attributes.position.array;
-
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const i3 = i * 3;
-      const xi = pos[i3];
-      const yi = pos[i3 + 1];
-      const zi = pos[i3 + 2];
-
+      const xi = pos[i3], yi = pos[i3 + 1], zi = pos[i3 + 2];
       for (let j = i + 1; j < PARTICLE_COUNT; j++) {
         const j3 = j * 3;
-        const dx = xi - pos[j3];
-        const dy = yi - pos[j3 + 1];
-        const dz = zi - pos[j3 + 2];
-        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-        if (dist < MAX_DISTANCE && lineIndex < MAX_LINES) {
+        const dx = xi - pos[j3], dy = yi - pos[j3 + 1], dz = zi - pos[j3 + 2];
+        if ((dx * dx + dy * dy + dz * dz) < MAX_DIST_SQ && lineIndex < MAX_LINES) {
           const li = lineIndex * 6;
-          lp[li] = xi;
-          lp[li + 1] = yi;
-          lp[li + 2] = zi;
-          lp[li + 3] = pos[j3];
-          lp[li + 4] = pos[j3 + 1];
-          lp[li + 5] = pos[j3 + 2];
+          lp[li] = xi; lp[li + 1] = yi; lp[li + 2] = zi;
+          lp[li + 3] = pos[j3]; lp[li + 4] = pos[j3 + 1]; lp[li + 5] = pos[j3 + 2];
           lineIndex++;
         }
       }
     }
-
     lineGeometry.setDrawRange(0, lineIndex * 2);
     lineGeometry.attributes.position.needsUpdate = true;
-
     scene.rotation.y += 0.0007;
     scene.rotation.x += 0.00025;
-
     renderer.render(scene, camera);
   }
 
-  function onResize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    camera.aspect = w / h;
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && rafId === null) animate();
+  });
+  window.addEventListener('resize', function () {
+    camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  }
-
-  window.addEventListener('resize', onResize);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }, { passive: true });
   animate();
+});
+
+// Preloader + Failsafe
+(function () {
+  let hidden = false;
+  function hidePreloader() {
+    if (hidden) return;
+    const preloader = document.getElementById('preloader');
+    if (!preloader) return;
+    hidden = true;
+    preloader.classList.add('fade-out');
+    setTimeout(function () { try { preloader.remove(); } catch (e) {} }, 600);
+  }
+  window.addEventListener('load', function () { setTimeout(hidePreloader, 500); });
+  setTimeout(hidePreloader, 3000);
 })();
 
-window.addEventListener('load', function() {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add('fade-out');
-            setTimeout(() => { preloader.remove(); }, 600);
-        }, 700);
-    }
-});
+// Smooth Exit kembali ke Beranda tanpa replay video intro
+(function () {
+  try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+  document.querySelectorAll('.js-exit-home').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('hasVisited', 'true'); } catch (err) {}
+      document.body.classList.add('page-exit');
+      setTimeout(function () { window.location.href = href; }, 220);
+    });
+  });
+  window.addEventListener('pageshow', function () {
+    document.body.classList.remove('page-exit');
+  });
+})();
 </script>
 
 </body>
