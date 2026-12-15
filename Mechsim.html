@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Virtual Mechsim Laboratory - Panduan Penggunaan</title>
+<title>Virtual MECHSIM Laboratory – Juara 1 LIDM MDP 2026 | Inovasi Pembelajaran Sistem Transmisi</title>
+<link rel="icon" type="image/png" href="img/br.png">
+<meta name="description" content="Virtual MECHSIM Laboratory — Juara 1 LIDM VII 2026 Divisi Microteaching Digital Pendidikan (MDP) oleh Tim ChasisUnesa UNESA. Simulator Power Flow Transmisi Manual berbasis Web 3D Three.js, SVG Dinamis, Supabase Realtime, 14/14 Black-Box Passed, dilindungi 3 HKI Kemenkumham RI dan 1 Buku Bahan Ajar QRCBN.">
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,507 +13,1478 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
 <style>
-
-/* Base & Reset */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    font-size: clamp(14px, 2.8vw, 16px);
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
-
-body {
-    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: transparent;
-    margin: 0;
-    line-height: 1.55;
-    color: #2d2d2d;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-wrap: break-word;
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Background 3D */
-.bg3d {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Container */
-.container {
-    width: min(900px, calc(100% - clamp(1rem, 4vw, 3rem)));
-    max-width: 900px;
-    margin: clamp(0.75rem, 3vw, 3rem) auto;
-    background: rgba(255, 255, 255, 0.85);
-    padding: clamp(1rem, 4vw, 2.5rem);
-    border-radius: clamp(12px, 3vw, 20px);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-    backdrop-filter: blur(15px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-/* Back Button */
-.back-btn {
-    position: fixed;
-    top: max(0.75rem, env(safe-area-inset-top));
-    left: max(0.75rem, env(safe-area-inset-left));
-    background: linear-gradient(135deg, #B22222, #d33f3f);
-    color: white;
-    padding: 0.55rem 1rem;
-    border-radius: 10px;
-    text-decoration: none;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: clamp(0.75rem, 2.5vw, 0.95rem);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    box-shadow: 0 8px 25px rgba(178, 34, 34, 0.35);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 1000;
-    backdrop-filter: blur(5px);
-}
-
-.back-btn:hover {
-    background: linear-gradient(135deg, #8B1A1A, #a82a2a);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(178, 34, 34, 0.45);
-}
-
-/* Typography */
-.page-header {
-    text-align: center;
-    padding-top: clamp(2.75rem, 9vw, 0.5rem);
-    margin-bottom: 0.25rem;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 0.5rem;
-    font-size: clamp(1.1rem, 4.2vw, 2.2rem);
-    color: #1a1a1a;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-}
-
-h1:first-of-type {
-    margin-bottom: 0.25rem;
-    font-size: clamp(0.95rem, 3.5vw, 1.8rem);
-    color: #666;
-    font-weight: 600;
-}
-
-h2 {
-    margin: clamp(1.25rem, 4vw, 2.5rem) 0 clamp(0.5rem, 2vw, 1.2rem);
-    padding-bottom: clamp(0.4rem, 1.5vw, 0.8rem);
-    border-bottom: 2px solid #eee;
-    font-size: clamp(1.05rem, 3.2vw, 1.6rem);
-    color: #333;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-h3 {
-    margin: clamp(0.85rem, 3vw, 2rem) 0 clamp(0.4rem, 1.5vw, 1rem);
-    font-size: clamp(0.9rem, 2.6vw, 1.25rem);
-    color: #444;
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-ul {
-    margin-left: clamp(1rem, 3vw, 1.5rem);
-    margin-bottom: clamp(0.5rem, 2vw, 1rem);
-    font-size: clamp(0.8125rem, 2.4vw, 1rem);
-    color: #555;
-}
-
-li {
-    margin-bottom: clamp(0.35rem, 1.5vw, 0.6rem);
-    line-height: 1.55;
-}
-
-/* Image Sections */
-.img-container {
-    text-align: center;
-    margin: clamp(0.65rem, 2.5vw, 1.5rem) 0;
-}
-
-.img-container img {
-    width: 100%;
-    max-width: 700px;
-    border-radius: clamp(8px, 2vw, 16px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    margin: 0 auto;
-}
-
-.img-container img.img-feature {
-    max-width: min(400px, 100%);
-}
-
-.img-error {
-    display: none;
-    padding: clamp(0.75rem, 2.5vw, 1.5rem);
-    background: #fff3f3;
-    border-radius: 10px;
-    color: #c0392b;
-    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
-    margin-top: 0.5rem;
-    border: 1px solid #fad0d0;
-}
-
-/* Preloader */
-#preloader {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #FDF2F2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
-}
-
-#preloader.fade-out {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.preloader-content {
-    text-align: center;
-    position: relative;
-    width: 150px;
-    height: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.preloader-logo-container {
-    position: relative;
-    width: 120px;
-    height: 120px;
-}
-
-.preloader-piece {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('img/br.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    opacity: 0;
-    filter: drop-shadow(0 0 12px rgba(178, 34, 34, 0.15));
-}
-
-.piece-tl {
-    clip-path: inset(0 50% 50% 0);
-    transform: translate(-50px, -50px);
-    animation: assemble 1s forwards ease-out 0.1s;
-}
-
-.piece-tr {
-    clip-path: inset(0 0 50% 50%);
-    transform: translate(50px, -50px);
-    animation: assemble 1s forwards ease-out 0.2s;
-}
-
-.piece-bl {
-    clip-path: inset(50% 50% 0 0);
-    transform: translate(-50px, 50px);
-    animation: assemble 1s forwards ease-out 0.3s;
-}
-
-.piece-br {
-    clip-path: inset(50% 0 0 50%);
-    transform: translate(50px, 50px);
-    animation: assemble 1s forwards ease-out 0.4s;
-}
-
-@keyframes assemble {
-    to {
-        transform: translate(0, 0);
-        opacity: 1;
+    :root {
+        --primary: #B22222;
+        --primary-dark: #8B0000;
+        --primary-light: #FF4D4D;
+        --mech-blue: #0052CC;
+        --mech-orange: #EA580C;
+        --gold: #B45309;
+        --text: #222;
+        --text-light: #444;
+        --radius-sm: clamp(8px, 2vw, 12px);
+        --radius-md: clamp(10px, 2.5vw, 18px);
+        --radius-lg: clamp(14px, 3.5vw, 24px);
     }
-}
 
-.preloader-text {
-    position: absolute;
-    bottom: -45px;
-    width: 100%;
-    font-weight: 700;
-    color: #B22222;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    font-family: 'Poppins', sans-serif;
-    opacity: 0;
-    animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
-}
-
-@keyframes preloader-fade-in {
-    to {
-        opacity: 1;
-        transform: translateY(-5px);
-    }
-}
-
-/* Responsive layout adjustments */
-@media (max-width: 768px) {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
-        line-height: 1.5;
+        font-family: 'Poppins', sans-serif;
+        background: transparent;
+        margin: 0;
+        line-height: 1.68;
+        color: #222;
+        overflow-x: hidden;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: opacity 0.25s ease;
+    }
+    body.page-exit { opacity: 0; }
+    * { box-sizing: border-box; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    #bg3d-mechsim {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 20% 10%, rgba(255,235,238,0.92) 0%, rgba(255,255,255,0.74) 42%, rgba(255,255,255,0.22) 62%),
+            linear-gradient(135deg, rgba(178,34,34,0.12), rgba(255,77,77,0.08) 60%, rgba(178,34,34,0.12));
+    }
+
+    .container {
+        max-width: 1020px;
+        margin: clamp(12px, 3vw, 40px) auto;
+        background: rgba(255, 255, 255, 0.93);
+        padding: clamp(1rem, 4vw, 2.5rem);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        width: min(1020px, calc(100% - clamp(0.7rem, 4vw, 2rem)));
+    }
+
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-bottom: clamp(1rem, 3.2vw, 1.8rem);
+    }
+    .top-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
     }
 
     .back-btn {
-        position: static;
-        margin-bottom: 0.75rem;
-        width: fit-content;
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(5px, 1vw, 8px);
+        text-decoration: none;
+        color: #B22222;
+        font-weight: 600;
+        transition: 0.3s;
+        background: rgba(178, 34, 34, 0.1);
+        padding: clamp(0.45rem, 1.8vw, 0.65rem) clamp(0.85rem, 2.8vw, 1.15rem);
+        border-radius: var(--radius-sm);
+        font-size: clamp(0.75rem, 2.3vw, 0.95rem);
         min-height: 40px;
-        box-shadow: 0 4px 15px rgba(178, 34, 34, 0.25);
+    }
+    .back-btn:hover {
+        transform: translateX(-5px);
+        background: rgba(178, 34, 34, 0.2);
     }
 
-    .page-header {
-        padding-top: 0;
+    .winner-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #92400e;
+        border: 1px solid #f59e0b;
+        padding: 0.38rem 0.9rem;
+        border-radius: 999px;
+        font-size: clamp(0.72rem, 2.1vw, 0.85rem);
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
     }
 
-    .container {
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        font-size: clamp(0.72rem, 2.1vw, 0.84rem);
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
     }
-}
+    .live-pill:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(6, 95, 70, 0.18);
+    }
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        display: inline-block;
+    }
 
-@media (max-width: 480px) {
-    .container {
-        width: calc(100% - 0.75rem);
+    h1 {
+        text-align: center;
+        margin-bottom: clamp(0.5rem, 1.8vw, 0.85rem);
+        margin-top: clamp(0.3rem, 1.5vw, 0.6rem);
+        color: #B22222;
+        font-size: clamp(1.38rem, 5.2vw, 2.35rem);
+        line-height: 1.24;
+    }
+    .subtitle {
+        text-align: center;
+        font-size: clamp(0.82rem, 2.5vw, 1rem);
+        color: #555;
+        margin-bottom: clamp(1rem, 3vw, 1.6rem);
+        line-height: 1.65;
     }
 
-    .img-container img {
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.4rem, 1.4vw, 0.65rem);
+        margin-bottom: clamp(1.1rem, 3vw, 1.7rem);
     }
-}
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #B22222;
+        color: white;
+        padding: clamp(0.25rem, 1vw, 0.38rem) clamp(0.7rem, 2vw, 1rem);
+        border-radius: 999px;
+        font-size: clamp(0.7rem, 2.1vw, 0.84rem);
+        font-weight: 600;
+    }
+    .badge.gold {
+        background: linear-gradient(135deg, #d97706, #b45309);
+        color: #fff;
+    }
+    .badge.blue {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+    }
+    .badge.secondary {
+        background: rgba(178, 34, 34, 0.1);
+        color: #8B0000;
+        border: 1px solid rgba(178, 34, 34, 0.25);
+    }
+
+    /* Quick-Jump TOC Nav */
+    .toc-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.48rem;
+        margin: 0 0 clamp(1.2rem, 3.2vw, 1.9rem);
+        padding: 0.78rem;
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-radius: var(--radius-md);
+    }
+    .toc-nav a {
+        text-decoration: none;
+        font-size: clamp(0.72rem, 2vw, 0.83rem);
+        font-weight: 600;
+        color: #555;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        padding: 0.36rem 0.76rem;
+        border-radius: 999px;
+        transition: all 0.22s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .toc-nav a:hover {
+        color: #fff;
+        background: #B22222;
+        border-color: #B22222;
+        transform: translateY(-2px);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+        gap: clamp(0.6rem, 1.8vw, 0.95rem);
+        margin-bottom: clamp(1.3rem, 3.5vw, 2rem);
+    }
+    .kpi-card {
+        background: linear-gradient(145deg, #ffffff, #fff7f7);
+        border: 1px solid rgba(178, 34, 34, 0.16);
+        border-radius: var(--radius-md);
+        padding: clamp(0.8rem, 2.4vw, 1.1rem) 0.75rem;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(178, 34, 34, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .kpi-card.gold-kpi {
+        background: linear-gradient(145deg, #fffbeb, #fef3c7);
+        border-color: #f59e0b;
+    }
+    .kpi-card.gold-kpi .kpi-value { color: #b45309; }
+    .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(178, 34, 34, 0.12);
+    }
+    .kpi-value {
+        font-size: clamp(1.2rem, 3.6vw, 1.65rem);
+        font-weight: 700;
+        color: #B22222;
+        line-height: 1.15;
+    }
+    .kpi-label {
+        font-size: clamp(0.73rem, 2vw, 0.84rem);
+        font-weight: 600;
+        color: #222;
+        margin-top: 0.25rem;
+    }
+    .kpi-sub {
+        font-size: clamp(0.66rem, 1.8vw, 0.74rem);
+        color: #666;
+        margin-top: 0.14rem;
+    }
+
+    /* Sections & Reveal */
+    .story-section {
+        margin-bottom: clamp(1.8rem, 5.5vw, 3.2rem);
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .story-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        color: #8B0000;
+        border-left: clamp(3px, 0.8vw, 5px) solid #B22222;
+        padding-left: clamp(0.65rem, 2.4vw, 1rem);
+        margin-bottom: clamp(0.85rem, 2.8vw, 1.35rem);
+        margin-top: clamp(0.5rem, 2vw, 1rem);
+        font-size: clamp(1.1rem, 3.8vw, 1.68rem);
+        line-height: 1.3;
+    }
+    h3 {
+        color: #222;
+        font-size: clamp(0.95rem, 3vw, 1.2rem);
+        line-height: 1.35;
+        margin-top: clamp(0.9rem, 2.5vw, 1.45rem);
+        margin-bottom: clamp(0.45rem, 1.5vw, 0.75rem);
+    }
+    p {
+        font-size: clamp(0.82rem, 2.4vw, 0.97rem);
+        line-height: 1.72;
+        color: #333;
+        text-align: justify;
+        margin: 0 0 0.9rem;
+    }
+    ul, ol {
+        margin: 0.35rem 0 0.95rem clamp(1.1rem, 3vw, 1.6rem);
+        padding: 0;
+        font-size: clamp(0.82rem, 2.3vw, 0.95rem);
+        color: #333;
+    }
+    li { margin-bottom: 0.38rem; line-height: 1.64; }
+    code {
+        background: #f8f1f1;
+        color: #8B0000;
+        padding: 0.1rem 0.36rem;
+        border-radius: 5px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.89em;
+        font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .action-btn-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem;
+        margin: clamp(1rem, 3vw, 1.6rem) 0;
+    }
+    .btn-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #B22222, #8B0000);
+        color: #fff;
+        font-weight: 600;
+        font-size: clamp(0.76rem, 2.2vw, 0.9rem);
+        padding: 0.65rem 1.15rem;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 10px 22px rgba(178, 34, 34, 0.24);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-live:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(178, 34, 34, 0.34);
+    }
+    .btn-live.btn-blue {
+        background: linear-gradient(135deg, #0052CC, #0b3ba8);
+        box-shadow: 0 10px 22px rgba(0, 82, 204, 0.24);
+    }
+    .btn-live.btn-blue:hover {
+        box-shadow: 0 14px 28px rgba(0, 82, 204, 0.34);
+    }
+    .btn-live.btn-secondary {
+        background: #fff;
+        color: #8B0000;
+        border: 1.5px solid rgba(178, 34, 34, 0.35);
+        box-shadow: none;
+    }
+    .btn-live.btn-secondary:hover {
+        background: #fef2f2;
+        border-color: #B22222;
+    }
+
+    /* Winner Spotlight Banner */
+    .winner-card {
+        background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #fff5f5 100%);
+        border: 2px solid #f59e0b;
+        border-radius: var(--radius-md);
+        padding: clamp(1rem, 3.2vw, 1.65rem);
+        margin-bottom: 1.35rem;
+        box-shadow: 0 12px 28px rgba(245, 158, 11, 0.12);
+    }
+    .winner-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+    .trophy-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f59e0b, #b45309);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+        box-shadow: 0 8px 18px rgba(180, 83, 9, 0.28);
+    }
+
+    .content-card {
+        background: #fff;
+        padding: clamp(0.95rem, 3.2vw, 1.55rem);
+        border-radius: var(--radius-md);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        margin-bottom: clamp(1rem, 3vw, 1.5rem);
+        border: 1px solid #eee;
+    }
+
+    /* Feature Grid Cards */
+    .cards-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: clamp(0.85rem, 2.4vw, 1.25rem);
+        margin: 1rem 0 1.4rem;
+    }
+    .cards-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: clamp(0.75rem, 2.2vw, 1.1rem);
+        margin: 1rem 0 1.4rem;
+    }
+    .info-tile {
+        background: #fff;
+        border: 1px solid #ead8d8;
+        border-radius: var(--radius-md);
+        padding: 1.05rem 1.15rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+    .info-tile h4 {
+        margin: 0 0 0.45rem;
+        color: #8B0000;
+        font-size: clamp(0.88rem, 2.4vw, 1.02rem);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .info-tile p {
+        margin: 0;
+        font-size: clamp(0.78rem, 2.1vw, 0.88rem);
+        text-align: left;
+    }
+
+    /* Video Container */
+    .video-frame-wrap {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: #0f172a;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+        border: 1px solid #e5d8d8;
+        margin: 1rem 0;
+    }
+    .video-frame-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* Figures & Lightbox Zoomables */
+    .diagram-figure {
+        margin: clamp(0.85rem, 2.5vw, 1.4rem) 0;
+        background: #fff;
+        border: 1px solid #e5d8d8;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+        cursor: zoom-in;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .diagram-figure:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 34px rgba(178, 34, 34, 0.14);
+    }
+    .diagram-figure .img-wrap {
+        background: #f8fafc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    .diagram-figure img {
+        width: 100%;
+        height: auto;
+        transition: transform 0.35s ease;
+    }
+    .diagram-figure:hover img { transform: scale(1.015); }
+    .diagram-figure figcaption {
+        padding: 0.65rem 0.95rem;
+        background: #fff9f9;
+        border-top: 1px solid #f0e2e2;
+        font-size: clamp(0.73rem, 2vw, 0.84rem);
+        color: #555;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+    .zoom-hint {
+        color: #B22222;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .ui-gallery-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+        gap: clamp(0.85rem, 2.4vw, 1.25rem);
+        margin: 0.9rem 0 1.4rem;
+    }
+    .ui-gallery-2 .diagram-figure { margin: 0; }
+    .tall-scroll-wrap {
+        max-height: 520px;
+        overflow-y: auto;
+        background: #f8fafc;
+    }
+
+    /* Tables */
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--radius-sm);
+        border: 1px solid #e5d8d8;
+        margin: 0.85rem 0 0.45rem;
+        background: #fff;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 580px;
+    }
+    th, td {
+        padding: clamp(0.48rem, 1.5vw, 0.72rem) clamp(0.58rem, 1.8vw, 0.82rem);
+        font-size: clamp(0.74rem, 2vw, 0.87rem);
+        border-bottom: 1px solid #efe4e4;
+        text-align: left;
+        vertical-align: top;
+    }
+    thead th {
+        background: linear-gradient(135deg, #B22222, #8B0000);
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #fffafa; }
+    tbody tr:hover { background: #fef2f2; }
+    td.center, th.center { text-align: center; }
+    .table-caption {
+        text-align: center;
+        font-size: clamp(0.72rem, 1.9vw, 0.82rem);
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 700;
+        white-space: nowrap;
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+    }
+    .status-pill.gold {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fcd34d;
+    }
+    .status-pill.crimson {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fca5a5;
+    }
+
+    .biblio-list {
+        list-style: none;
+        margin-left: 0;
+        padding-left: 0;
+    }
+    .biblio-list li {
+        padding-left: 1.4rem;
+        text-indent: -1.4rem;
+        margin-bottom: 0.45rem;
+        font-size: clamp(0.78rem, 2.1vw, 0.88rem);
+        color: #444;
+    }
+
+    .bottom-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: clamp(1.5rem, 4vw, 2.5rem);
+        padding-top: 1.25rem;
+        border-top: 1px solid #eee;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 10, 10, 0.9);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img {
+        max-width: min(94vw, 1180px);
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        background: #fff;
+    }
+    .lightbox-caption {
+        margin-top: 0.85rem;
+        color: #f5f5f5;
+        font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+        text-align: center;
+        max-width: 860px;
+    }
+    .lightbox-close {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.3);
+        background: rgba(178, 34, 34, 0.9);
+        color: #fff;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .lightbox-close:hover { transform: scale(1.08); background: #8B0000; }
+
+    /* Preloader */
+    #preloader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: #FDF2F2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.fade-out { opacity: 0; visibility: hidden; }
+    .preloader-content {
+        text-align: center;
+        position: relative;
+        width: clamp(110px, 32vw, 150px);
+        height: clamp(110px, 32vw, 150px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .preloader-logo-container {
+        position: relative;
+        width: clamp(90px, 26vw, 120px);
+        height: clamp(90px, 26vw, 120px);
+    }
+    .preloader-piece {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image: url('img/br.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.12));
+    }
+    .piece-tl { clip-path: inset(0 50% 50% 0); transform: translate(-50px, -50px); animation: assemble 1s forwards ease-out 0.1s; }
+    .piece-tr { clip-path: inset(0 0 50% 50%); transform: translate(50px, -50px); animation: assemble 1s forwards ease-out 0.2s; }
+    .piece-bl { clip-path: inset(50% 50% 0 0); transform: translate(-50px, 50px); animation: assemble 1s forwards ease-out 0.3s; }
+    .piece-br { clip-path: inset(50% 0 0 50%); transform: translate(50px, 50px); animation: assemble 1s forwards ease-out 0.4s; }
+    @keyframes assemble { to { transform: translate(0, 0); opacity: 1; } }
+    .preloader-text {
+        position: absolute;
+        bottom: clamp(-28px, -8vw, -40px);
+        width: 100%;
+        font-weight: 700;
+        color: #B22222;
+        letter-spacing: clamp(2px, 0.6vw, 4px);
+        text-transform: uppercase;
+        font-size: clamp(0.65rem, 2vw, 0.8rem);
+        font-family: 'Poppins', sans-serif;
+        opacity: 0;
+        animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
+    }
+    @keyframes preloader-fade-in { to { opacity: 1; transform: translateY(-5px); } }
+
+    @media (max-width: 768px) {
+        p { text-align: left; }
+        .ui-gallery-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: calc(100% - clamp(0.5rem, 3vw, 0.8rem));
+            padding: clamp(0.85rem, 4vw, 1.3rem);
+        }
+    }
 </style>
-
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 
-<body>
+<body id="top">
 <div id="preloader">
-     <div class="preloader-content">
-         <div class="preloader-logo-container">
-             <div class="preloader-piece piece-tl"></div>
-             <div class="preloader-piece piece-tr"></div>
-             <div class="preloader-piece piece-bl"></div>
-             <div class="preloader-piece piece-br"></div>
-         </div>
-         <div class="preloader-text">Blackrose.</div>
-     </div>
- </div>
+    <div class="preloader-content">
+        <div class="preloader-logo-container">
+            <div class="preloader-piece piece-tl"></div>
+            <div class="preloader-piece piece-tr"></div>
+            <div class="preloader-piece piece-bl"></div>
+            <div class="preloader-piece piece-br"></div>
+        </div>
+        <div class="preloader-text">Blackrose.</div>
+    </div>
+</div>
 
-<div class="bg3d" id="bg3d-mechsim"></div>
+<div id="bg3d-mechsim"></div>
+
 <div class="container">
-<a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+    <div class="top-bar">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek Unggulan</a>
+        <div class="top-pills">
+            <span class="winner-pill"><i class="fa-solid fa-trophy"></i> Juara 1 LIDM VII 2026 · Divisi MDP</span>
+            <a href="https://mechsim-lab.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-pill">
+                <span class="live-dot"></span> mechsim-lab.vercel.app <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </div>
 
-<header class="page-header">
-<h1>PANDUAN PENGGUNAAN</h1>
-<h1>VIRTUAL MECHSIM LABORATORY</h1>
-</header>
+    <h1>Virtual MECHSIM Laboratory – Juara 1 LIDM MDP 2026</h1>
+    <p class="subtitle">
+        <strong>Inovasi Pembelajaran Chasis dan Pemindah Tenaga Menggunakan <em>Virtual MECHSIM Laboratory</em> pada Materi Sistem Transmisi</strong> — Karya Pemenang <strong>Juara 1 Lomba Inovasi Digital Mahasiswa (LIDM) VII Tahun 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> oleh <strong>Tim ChasisUnesa</strong> (Universitas Negeri Surabaya).
+    </p>
 
-<h2>FITUR-FITUR APLIKASI</h2>
+    <div class="badge-row">
+        <span class="badge gold"><i class="fa-solid fa-trophy"></i> Juara 1 LIDM VII 2026 (MDP)</span>
+        <span class="badge"><i class="fa-solid fa-gears"></i> Web 3D Three.js &amp; SVG Power Flow</span>
+        <span class="badge blue"><i class="fa-solid fa-database"></i> Supabase Cloud Realtime</span>
+        <span class="badge secondary"><i class="fa-solid fa-certificate"></i> 3 HKI Resmi + 1 Buku QRCBN</span>
+    </div>
 
-<div class="img-container">
-  <picture><source srcset="img/mc.webp" type="image/webp"><img class="img-feature" src="img/mc.png" alt="Ikon Virtual Mechsim Laboratory" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc.png ada di folder img/</div>
+    <nav class="toc-nav" aria-label="Navigasi Cepat Virtual MECHSIM Laboratory">
+        <a href="#ringkasan"><i class="fa-solid fa-trophy"></i> Prestasi &amp; Tim</a>
+        <a href="#video"><i class="fa-brands fa-youtube"></i> Video Microteaching</a>
+        <a href="#pedagogi"><i class="fa-solid fa-chalkboard-user"></i> Pedagogi PBL &amp; TPACK</a>
+        <a href="#arsitektur"><i class="fa-solid fa-sitemap"></i> ADDIE &amp; Arsitektur</a>
+        <a href="#scan-ui"><i class="fa-solid fa-desktop"></i> Scan 8 Halaman &amp; Simulator</a>
+        <a href="#pengujian"><i class="fa-solid fa-circle-check"></i> 14/14 Black-Box &amp; Turnitin</a>
+        <a href="#hki-dampak"><i class="fa-solid fa-shield-halved"></i> 3 HKI &amp; Buku QRCBN</a>
+    </nav>
+
+    <!-- KPI Ringkasan -->
+    <div class="kpi-grid">
+        <div class="kpi-card gold-kpi">
+            <div class="kpi-value">Juara 1</div>
+            <div class="kpi-label">LIDM VII 2026</div>
+            <div class="kpi-sub">Divisi Microteaching Digital (MDP)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">8 Hal.</div>
+            <div class="kpi-label">Web Lab Interaktif</div>
+            <div class="kpi-sub">4 Modul + Simulator 6 Gigi + Guru</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">4 Tabel</div>
+            <div class="kpi-label">Supabase Realtime</div>
+            <div class="kpi-sub">WebSocket Sync + Freeze + SOS</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">14 / 14</div>
+            <div class="kpi-label">Black-Box Testing</div>
+            <div class="kpi-sub">100% LULUS (TC-01 s.d. TC-14)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">3 HKI + 1</div>
+            <div class="kpi-label">Legalitas &amp; Buku</div>
+            <div class="kpi-sub">Pencipta Utama Program + QRCBN</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">21% / 0</div>
+            <div class="kpi-label">Turnitin Similarity</div>
+            <div class="kpi-sub">0 Integrity Flags · Orisinal</div>
+        </div>
+    </div>
+
+    <!-- Hero Showcase -->
+    <figure class="diagram-figure js-zoomable" data-caption="Virtual MECHSIM Laboratory — Juara 1 LIDM VII 2026 Divisi Microteaching Digital Pendidikan (Live di https://mechsim-lab.vercel.app/)">
+        <div class="img-wrap" style="background: #092460;">
+            <img src="img/mechsim_cover.webp" alt="Virtual MECHSIM Laboratory — Juara 1 LIDM MDP 2026 Power Flow Simulator" decoding="async">
+        </div>
+        <figcaption>
+            <span>Virtual MECHSIM Laboratory — Power Flow Simulator Sistem Transmisi Manual (Juara 1 LIDM MDP 2026)</span>
+            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+        </figcaption>
+    </figure>
+
+    <div class="action-btn-wrap">
+        <a href="https://mechsim-lab.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-live btn-blue">
+            <i class="fa-solid fa-rocket"></i> Buka Aplikasi Live (mechsim-lab.vercel.app)
+        </a>
+        <a href="#video" class="btn-live">
+            <i class="fa-brands fa-youtube"></i> Tonton Video Microteaching
+        </a>
+        <a href="Hki.html" class="btn-live btn-secondary">
+            <i class="fa-solid fa-certificate"></i> Lihat 3 HKI &amp; Buku QRCBN
+        </a>
+    </div>
+
+    <!-- SECTION 1: PRESTASI & TIM -->
+    <section id="ringkasan" class="story-section">
+        <h2>1. Prestasi Juara 1 LIDM VII 2026, Identitas Tim &amp; Peran Pengembangan</h2>
+
+        <div class="winner-card">
+            <div class="winner-card-head">
+                <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div>
+                    <h3 style="margin:0; color:#92400e;">Pemenang Juara 1 Nasional — LIDM VII Tahun 2026 Divisi MDP</h3>
+                    <div style="font-size:0.84rem; color:#78350f; font-weight:600;">Divisi Microteaching Digital Pendidikan · Tim ChasisUnesa · Universitas Negeri Surabaya</div>
+                </div>
+            </div>
+            <p style="margin-bottom:0.55rem;"><strong>Virtual MECHSIM Laboratory</strong> mengantarkan Tim <strong>ChasisUnesa</strong> meraih <strong>Juara 1 LIDM VII 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> dengan menyatukan inovasi perangkat lunak laboratorium virtual 3D berbasis web, integrasi <em>cloud realtime</em> untuk kendali kelas aktif (<em>monitoring</em> akurasi, <em>Freeze Layar</em>, dan tombol bantuan <em>SOS</em>), perangkat pembelajaran lengkap (Modul Ajar, Bahan Ajar, LKM, dan Asesmen HOTS), serta validasi empiris langsung bersama unit <em>Trainer Transmisi Manual</em> di <strong>SMK Antartika Surabaya</strong>.</p>
+            <p style="margin-bottom:0;">Pada proyek lintas disiplin ini, <strong>Bagus Dwi Cahya Putra</strong> (S1 Pendidikan Teknologi Informasi) berperan sebagai <strong>Pengembang Utama Perangkat Lunak &amp; Arsitek Sistem</strong> yang merancang keseluruhan aplikasi web 8 halaman, mesin simulator <em>Power Flow</em> SVG/3D, integrasi database <em>Supabase Realtime</em>, hingga tercatat resmi sebagai <strong>Pencipta Pertama (Utama)</strong> pada HKI Program Komputer Kementerian Hukum RI (<code>EC002026201024</code> / No. Pencatatan <code>001545413</code>).</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="center">No</th>
+                        <th>Nama</th>
+                        <th>NIM / Peran</th>
+                        <th>Program Studi / Fakultas</th>
+                        <th>Kontribusi Utama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><strong>Ivan Syahputra</strong></td>
+                        <td><code>24050524024</code> · Ketua Tim</td>
+                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
+                        <td>Koordinator tim, guru model microteaching, penyusun perangkat &amp; materi otomotif</td>
+                    </tr>
+                    <tr>
+                        <td class="center">2</td>
+                        <td><strong>Bagus Dwi Cahya Putra</strong> <span class="status-pill gold"><i class="fa-solid fa-code"></i> Lead Dev</span></td>
+                        <td><code>24050974004</code> · Anggota</td>
+                        <td>S1 Pendidikan Teknologi Informasi (UNESA)</td>
+                        <td>Arsitektur 3-Tier, pengembangan 8 halaman web 3D/SVG, Supabase Realtime, Dashboard Guru &amp; Pencipta Utama HKI Program Komputer</td>
+                    </tr>
+                    <tr>
+                        <td class="center">3</td>
+                        <td><strong>Rizkyan Ardiya Lutfiansyah</strong></td>
+                        <td><code>24050524002</code> · Anggota</td>
+                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
+                        <td>Perancangan modul ajar, skenario verifikasi trainer fisik &amp; penyusunan bahan ajar</td>
+                    </tr>
+                    <tr>
+                        <td class="center">4</td>
+                        <td><strong>Muhammad Amirul Nazri</strong></td>
+                        <td><code>23050524078</code> · Anggota</td>
+                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
+                        <td>Desain bahan ajar, LKM, instrumen asesmen HOTS &amp; validasi konsep <em>power flow</em></td>
+                    </tr>
+                    <tr>
+                        <td class="center"><i class="fa-solid fa-user-tie" style="color:#B22222;"></i></td>
+                        <td><strong>Muamar Zainul Arif, S.Pd., M.Pd.</strong></td>
+                        <td>Dosen Pembimbing</td>
+                        <td>S1 Pendidikan Vokasional Teknologi Otomotif (UNESA)</td>
+                        <td>Pembimbingan pedagogi vokasi, penguatan kerangka TPACK &amp; penjaminan mutu akademik</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 1. Susunan Tim ChasisUnesa (Disahkan Direktur Kemahasiswaan dan Alumni UNESA, 13 Juli 2026)</div>
+    </section>
+
+    <!-- SECTION 2: VIDEO MICROTEACHING -->
+    <section id="video" class="story-section">
+        <h2>2. Video Microteaching Digital (Tercatat HKI Karya Siaran Video)</h2>
+        <p>Demonstrasi lengkap implementasi pembelajaran <em>Chasis dan Pemindah Tenaga</em> pada materi <strong>Aliran Daya (<em>Power Flow</em>) Transmisi Manual</strong> menggunakan <em>Virtual MECHSIM Laboratory</em> bersama unit <em>Trainer Transmisi Manual</em> di <strong>SMK Antartika Surabaya</strong>. Karya video ini telah resmi dicatat pada HKI Kementerian Hukum RI (<code>EC002026180724</code> / No. Pencatatan <code>001503491</code>):</p>
+
+        <div class="video-frame-wrap">
+            <iframe src="https://www.youtube.com/embed/oGT3epp7exQ" title="Video Microteaching Digital Virtual MECHSIM Laboratory — Juara 1 LIDM MDP 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+
+        <div class="action-btn-wrap" style="margin-top:0.85rem;">
+            <a href="https://youtu.be/oGT3epp7exQ" target="_blank" rel="noopener noreferrer" class="btn-live">
+                <i class="fa-brands fa-youtube"></i> Buka Video Microteaching di YouTube
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 3: DESAIN PEDAGOGIS & PBL -->
+    <section id="pedagogi" class="story-section">
+        <h2>3. Desain Pedagogis Microteaching (TPACK, PBL &amp; Deep Learning)</h2>
+        <p>Perangkat pembelajaran dirancang khusus untuk <strong>SMK Antartika Surabaya</strong> (Jenjang SMK Fase F / Kelas XI — <strong>18 Murid</strong>, Mata Pelajaran <em>Chasis dan Pemindah Tenaga</em>) dengan memadukan <strong>Model Problem Based Learning (PBL)</strong>, pendekatan <strong>Deep Learning</strong>, strategi <strong>Collaborative Learning</strong>, dan sinkronisasi kerangka <strong>TPACK</strong> (<em>Technology</em> MECHSIM + <em>Pedagogical</em> HOTS + <em>Content</em> Sistem Transmisi Manual).</p>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Peta Konsep Sistem Transmisi Manual — Integrasi Power Flow, Gear Ratio, Torsi & Kecepatan, Simulasi Virtual MECHSIM, dan Verifikasi Trainer Fisik">
+            <div class="img-wrap" style="background: #ffffff; padding: 0.75rem;">
+                <img src="img/mechsim_peta_konsep.webp" alt="Peta Konsep Sistem Transmisi Manual Virtual MECHSIM Laboratory" style="max-width: 780px;" decoding="async" loading="lazy">
+            </div>
+            <figcaption>
+                <span>Peta Konsep Pembelajaran Sistem Transmisi Manual (Fungsi, Komponen, MECHSIM &amp; Verifikasi Trainer)</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+            </figcaption>
+        </figure>
+
+        <h3>3.1 Skenario Microteaching 10 Menit (Sintaks PBL + Deep Learning)</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tahap &amp; Durasi</th>
+                        <th>Aktivitas Pembelajaran Terintegrasi</th>
+                        <th>Prinsip Deep Learning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Pendahuluan</strong><br><span class="status-pill gold">3 Menit</span></td>
+                        <td>Salam, doa, presensi, apersepsi fenomena berkendara di tanjakan vs jalan datar, pelaksanaan <strong>Asesmen Formatif Awal</strong> (6 soal PG via Google Form) untuk pemetaan kelompok heterogen, serta penyampaian alur penggunaan <em>Virtual MECHSIM Laboratory</em>.</td>
+                        <td>Bermakna &amp; Berkesadaran</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kegiatan Inti (5 Sintaks PBL)</strong><br><span class="status-pill crimson">5 Menit</span></td>
+                        <td>
+                            (1) <em>Orientasi Masalah</em>: video kendaraan di tanjakan &amp; jalan datar + pertanyaan pemantik Gigi 1 vs Gigi 5;<br>
+                            (2) <em>Organisasi Belajar</em>: pembagian kelompok &amp; LKM;<br>
+                            (3) <em>Penyelidikan Kolaboratif</em>: simulasi <em>power flow</em> pada <strong>Virtual MECHSIM Laboratory</strong> lalu verifikasi putaran <em>input/output shaft</em> langsung di <strong>Trainer Transmisi Manual</strong>;<br>
+                            (4) <em>Menyajikan Hasil Karya</em>: presentasi kesimpulan LKM;<br>
+                            (5) <em>Evaluasi &amp; Refleksi</em>: penguatan konsep oleh guru (menggunakan fitur <em>Freeze Layar</em> saat penjelasan klasikal).
+                        </td>
+                        <td>Bermakna, Menggembirakan &amp; Berkesadaran</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Penutup</strong><br><span class="status-pill">2 Menit</span></td>
+                        <td>Penyimpulan kolaboratif hubungan <em>gear ratio</em>, torsi, dan kecepatan, pengerjaan <strong>Asesmen Sumatif HOTS</strong> (6 soal PG via Google Form), serta penutupan doa dan salam.</td>
+                        <td>Bermakna &amp; Berkesadaran</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 2. Rancangan Pengalaman Belajar Microteaching Digital 10 Menit di SMK Antartika Surabaya</div>
+
+        <h3>3.2 Sistem Asesmen 3 Lapis &amp; Tindak Lanjut Berdiferensiasi</h3>
+        <div class="cards-grid-3">
+            <div class="info-tile">
+                <h4><i class="fa-solid fa-clipboard-question"></i> Asesmen Formatif Awal</h4>
+                <p>6 butir soal pilihan ganda (ranah C2–C5) untuk memetakan kesiapan belajar (Skor 5–6 Tutor Sebaya, 3–4 PBL Standar, 0–2 Penguatan Konsep).<br>
+                <a href="https://forms.gle/mxiHELN9ew2HuNmG7" target="_blank" rel="noopener noreferrer" style="color:#B22222; font-weight:600;">Buka Form Pre-Test &rarr;</a></p>
+            </div>
+            <div class="info-tile">
+                <h4><i class="fa-solid fa-list-check"></i> Asesmen Formatif Proses</h4>
+                <p>Lembar Observasi 5 aspek (skala 1–4), <strong>Rubrik LKM berbobot</strong> (Komponen 15%, Power Flow 25%, Verifikasi Trainer 20%, Analisis Gear Ratio 20%, Kesimpulan 20%), dan Rubrik Presentasi (4×25%).</p>
+            </div>
+            <div class="info-tile">
+                <h4><i class="fa-solid fa-graduation-cap"></i> Asesmen Sumatif &amp; RTL</h4>
+                <p>6 butir soal HOTS (C2–C5) diikuti Rencana Tindak Lanjut: <em>Pendalaman</em> studi kasus <strong>gear jumping troubleshooting</strong> (Gigi 1 vs 5) &amp; <em>Pendampingan Guided Mode</em>.<br>
+                <a href="https://forms.gle/dvfpgggmw2n4chfA6" target="_blank" rel="noopener noreferrer" style="color:#B22222; font-weight:600;">Buka Form Post-Test &rarr;</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ADDIE & ARSITEKTUR SISTEM -->
+    <section id="arsitektur" class="story-section">
+        <h2>4. Metodologi ADDIE, Arsitektur 3-Tier &amp; Database Supabase Realtime</h2>
+        <p>Pengembangan perangkat lunak <strong>Virtual MECHSIM Laboratory</strong> didokumentasikan secara runtut mengikuti kerangka <strong>Model ADDIE</strong> pada tiga tahap inti (<strong>Analysis, Design, Development</strong>) guna menjawab 4 kesenjangan utama bengkel konvensional: keterbatasan visualisasi internal rumah transmisi, rasio unit peraga fisik yang terbatas, kesulitan monitoring pemahaman tiap murid, serta perlunya pengendalian fokus layar di kelas digital.</p>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Kerangka Kerja Pengembangan Model ADDIE — Tahap Analysis, Design, dan Development (MECHSIM Laboratory)">
+            <div class="img-wrap">
+                <img src="img/mechsim_addie.webp" alt="Kerangka Pengembangan Model ADDIE MECHSIM Laboratory" decoding="async" loading="lazy">
+            </div>
+            <figcaption>
+                <span>Gambar 1. Kerangka Kerja Pengembangan Model ADDIE (Tahap Analysis, Design &amp; Development)</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+            </figcaption>
+        </figure>
+
+        <h3>4.1 Peta Situs (Sitemap), Use Case &amp; Flowchart Swimlane</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Peta Situs (Sitemap) & Struktur Navigasi 8 Halaman Web Lokal + 2 Modul PDF Eksternal MECHSIM Laboratory">
+                <div class="img-wrap">
+                    <img src="img/mechsim_sitemap.webp" alt="Sitemap Navigasi 8 Halaman MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Gambar 2. Sitemap &amp; Navigasi 8 Halaman Web</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Use Case Diagram — Interaksi Aktor Siswa (SMK/TKR) dan Guru (Instruktur) pada Sistem Pembelajaran MECHSIM Laboratory">
+                <div class="img-wrap">
+                    <img src="img/mechsim_usecase.webp" alt="Use Case Diagram Siswa dan Guru MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Gambar 3. Use Case Diagram Siswa &amp; Guru</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Flowchart Swimlane Alur Kerja Siswa dan Guru — Sinkronisasi Realtime Riwayat, Sinyal SOS, dan Kontrol Freeze Layar">
+            <div class="img-wrap">
+                <img src="img/mechsim_flowchart.webp" alt="Flowchart Swimlane Alur Kerja Siswa dan Guru MECHSIM Laboratory" decoding="async" loading="lazy">
+            </div>
+            <figcaption>
+                <span>Gambar 4. Flowchart Swimlane Alur Kerja Siswa &amp; Dashboard Guru (Realtime Freeze &amp; SOS)</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+            </figcaption>
+        </figure>
+
+        <h3>4.2 Arsitektur 3-Tier Client-BaaS, ERD 4 Tabel Supabase &amp; Tech Stack</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Arsitektur Tiga Lapis (3-Tier Client-BaaS) — Presentation Layer Web 3D/SVG, Data Access supabaseClient.js, dan Supabase Cloud Platform">
+                <div class="img-wrap">
+                    <img src="img/mechsim_arsitektur.webp" alt="Arsitektur 3-Tier dan Integrasi Realtime Supabase MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Gambar 5. Arsitektur 3-Tier &amp; Supabase Realtime</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Entity Relationship Diagram (ERD) 4 Tabel PostgreSQL Supabase (siswa, riwayat, sos_requests, app_state) dengan RLS & Publication Realtime">
+                <div class="img-wrap">
+                    <img src="img/mechsim_erd.webp" alt="ERD 4 Tabel Database Supabase MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Gambar 6. ERD 4 Tabel Database Supabase (RLS)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lapisan Sistem</th>
+                        <th>Teknologi &amp; Komponen Utama</th>
+                        <th>Peran Teknis di MECHSIM Laboratory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontend Core &amp; UI</strong></td>
+                        <td>HTML5, CSS3 (Flexbox/Grid/Glassmorphism), Vanilla JS (ES6+ Async/Await), Tailwind CSS, Google Fonts (Rajdhani, Nunito, Share Tech Mono)</td>
+                        <td>8 halaman web responsif (Desktop, Tablet &le;768px, Smartphone &le;480px) dengan interaksi ganda <em>Drag-and-Drop</em> &amp; mode sentuh <em>Tap-to-Place</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Grafis 3D, Canvas &amp; SVG</strong></td>
+                        <td>Three.js r128 (12 3D Gears berputar, 200 Partikel, 15 Kubus 3D), SVG Dinamis (<code>buildTxSVG</code>), HTML5 Canvas (<code>#gearCanvas</code>), Video Cutaway 3D MP4 (<code>0.5x</code>)</td>
+                        <td>Visualisasi mekanika otomotif imersif, animasi arah putar 2 vs 3 roda gigi, simulator aliran tenaga 4WD, serta jalur diagram menyala berdenyut (<em>pulse</em>).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backend &amp; Realtime Cloud</strong></td>
+                        <td>Supabase Cloud (PostgreSQL + PostgREST API + WebSocket <code>postgres_changes</code> + Row Level Security / RLS) via <code>js/supabaseClient.js</code></td>
+                        <td>4 tabel relasional (<code>siswa</code>, <code>riwayat</code>, <code>sos_requests</code>, <code>app_state</code>) dengan heartbeat keep-alive 30 detik, Freeze Layar instan, notifikasi SOS, &amp; ekspor CSV UTF-8.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 3. Ringkasan Tumpukan Teknologi (Technology Stack) MECHSIM Laboratory</div>
+
+        <h3>4.3 Matriks Kunci Urutan Aliran Tenaga (<em>Power Flow</em>) 6 Posisi Gigi</h3>
+        <p>Logika validasi <code>simulasimain.html</code> membedakan tiga pola jalur mekanis otentik: <strong>Gigi 1, 2, 3, dan 5 (<em>Overdrive</em>)</strong> melintasi <strong>8 komponen</strong> via <em>Counter Gear Shaft</em>; <strong>Gigi 4 (<em>Direct Drive</em>)</strong> hanya melintasi <strong>5 komponen</strong> lurus dari <em>Input Shaft</em> ke <em>Output Shaft</em> tanpa <em>Counter Shaft</em>; dan <strong>Reverse</strong> melintasi <strong>7 komponen</strong> dengan sisipan <em>Reverse Idler Gear</em> pembalik arah putaran.</p>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Matriks Kunci Urutan Komponen Aliran Tenaga (Power Flow) Resmi untuk 6 Posisi Gigi: Gigi 1–3 & 5 (8 Slot), Gigi 4 Direct Drive (5 Slot), dan Reverse (7 Slot)">
+            <div class="img-wrap">
+                <img src="img/mechsim_powerflow_matrix.webp" alt="Matriks Urutan Aliran Tenaga Power Flow 6 Posisi Gigi MECHSIM" decoding="async" loading="lazy">
+            </div>
+            <figcaption>
+                <span>Gambar 7. Matriks Kunci Urutan Komponen Aliran Tenaga (Power Flow) — 6 Posisi Gigi</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+            </figcaption>
+        </figure>
+    </section>
+
+    <!-- SECTION 5: SCAN LENGKAP 8 HALAMAN & SIMULATOR -->
+    <section id="scan-ui" class="story-section">
+        <h2>5. Scan Antarmuka 8 Halaman Web, Simulator Power Flow &amp; Dashboard Guru</h2>
+
+        <h3>5.1 Halaman Beranda 3D &amp; Portal Autentikasi Ganda (Siswa / Guru)</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Halaman Beranda (index.html) MECHSIM Laboratory — Hero 12 Roda Gigi 3D Three.js, 4 Kartu Modul Materi Interaktif, dan 2 Tautan Modul Ajar PDF">
+                <div class="tall-scroll-wrap">
+                    <img src="img/mechsim_beranda.webp" alt="Halaman Beranda MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Beranda 3D Three.js &amp; Katalog Materi (gulir / klik zoom)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <div style="display:flex; flex-direction:column; gap:1rem;">
+                <figure class="diagram-figure js-zoomable" data-caption="Portal Autentikasi Mode Siswa (login.html) — Login cepat Nama Lengkap & Nomor Absen otomatis tersinkron ke tabel siswa Supabase + Keep-Alive 30 detik">
+                    <div class="img-wrap">
+                        <img src="img/mechsim_login_siswa.webp" alt="Halaman Login Mode Siswa MECHSIM Laboratory" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>
+                        <span>Login Mode Siswa (Nama &amp; Absen &rarr; Supabase)</span>
+                        <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </figcaption>
+                </figure>
+
+                <figure class="diagram-figure js-zoomable" data-caption="Portal Autentikasi Mode Guru (login.html Toggle) — Login Nama Guru & NIP menuju Dashboard Monitoring Realtime">
+                    <div class="img-wrap">
+                        <img src="img/mechsim_login_guru.webp" alt="Halaman Login Mode Guru MECHSIM Laboratory" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>
+                        <span>Toggle Mode Login Guru (Nama &amp; NIP &rarr; Dashboard)</span>
+                        <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <h3>5.2 Empat Modul Materi Pembelajaran Interaktif (29 Soal Kuis + Mini-Simulasi)</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Materi 1 (materi1.html) — Pendahuluan Sistem Transmisi: Klasifikasi Manual (2/3 Poros, 4WD) & Otomatis, Matching Game, dan Kuis 6 Soal">
+                <div class="img-wrap">
+                    <img src="img/mechsim_materi1.webp" alt="Materi 1 Pendahuluan Sistem Transmisi MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Materi 1: Pendahuluan, Matching Game &amp; Kuis (6 Soal)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Materi 2 (materi2.html) — Prinsip Dasar Transmisi: Simulasi HTML5 Canvas Arah Putaran 2 vs 3 Roda Gigi, Tipe Gigi, Bearing, Kalkulator Rasio Gigi & Kuis 7 Soal">
+                <div class="tall-scroll-wrap" style="max-height:360px;">
+                    <img src="img/mechsim_materi2_gear.webp" alt="Materi 2 Simulasi Canvas Arah Putaran Roda Gigi MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Materi 2: Simulasi Canvas Roda Gigi &amp; Rasio (7 Soal)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Materi 3 (materi3.html) — Transmisi Manual: Sidebar 7 Tab Interaktif (Pengantar, Komponen, Simulator Gigi, Synchronizer, Power Flow, Pelumasan) & Kuis 8 Soal">
+                <div class="img-wrap">
+                    <img src="img/mechsim_materi3.webp" alt="Materi 3 Modul Transmisi Manual 7 Tab MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Materi 3: Transmisi Manual — 7 Tab Interaktif (8 Soal)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Materi 4 (materi4.html) — Transfer Case & 4WD: Simulator Aliran Tenaga 4WD berbasis SVG Dinamis (Mode 2H, N, 4H, 4L) & Kuis 8 Soal">
+                <div class="img-wrap">
+                    <img src="img/mechsim_materi4_4wd.webp" alt="Materi 4 Simulator Aliran Tenaga 4WD Mode 4H MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Materi 4: Simulator Aliran Tenaga 4WD SVG (8 Soal)</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h3>5.3 Simulator Utama <em>Power Flow</em> (<code>simulasimain.html</code>) — Sebelum &amp; Sesudah Validasi</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Simulator Utama Power Flow (simulasimain.html) Kondisi Awal Gigi 1 — 8 Slot Puzzle Kosong, Bank Komponen Bergambar Nyata, Diagram Nomor Blind-Test, & Tombol SOS">
+                <div class="img-wrap">
+                    <img src="img/mechsim_simulasi_awal.webp" alt="Simulator Utama Power Flow Kondisi Awal Gigi 1 MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Simulator Power Flow: Kondisi Awal &amp; Bank Komponen</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Simulator Utama Power Flow Setelah Validasi Benar — 8 Slot Menyala Hijau, Jalur SVG Berdenyut Aktif, Video 3D 0.5x Diputar, Toast Notifikasi, & Riwayat Tersimpan di Supabase">
+                <div class="img-wrap">
+                    <img src="img/mechsim_simulasi_benar.webp" alt="Simulator Utama Power Flow Validasi Benar SVG Menyala MECHSIM" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Validasi Benar: Slot Hijau, SVG Menyala &amp; Video 3D 0.5x</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h3>5.4 Dashboard Monitoring Guru Realtime (<code>guru_dashboard.html</code>) &amp; Fitur Freeze Layar</h3>
+        <div class="ui-gallery-2">
+            <figure class="diagram-figure js-zoomable" data-caption="Dashboard Monitoring Guru Realtime (guru_dashboard.html) — Statistik Kelas, Siswa Online (<60 dtk), Matriks Percobaan Gigi 1–5 & Reverse, Panel SOS, Tombol Bekukan Layar, & Export CSV UTF-8">
+                <div class="tall-scroll-wrap" style="max-height:460px;">
+                    <img src="img/mechsim_dashboard_guru.webp" alt="Dashboard Monitoring Guru Realtime MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Dashboard Guru Realtime: Statistik, Matriks, SOS &amp; CSV</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+
+            <figure class="diagram-figure js-zoomable" data-caption="Overlay Kendali Kelas Realtime 'MOMENT BELAJAR — Waktunya Fokus!' — Muncul serentak di seluruh perangkat siswa saat guru menekan tombol Bekukan Layar Siswa">
+                <div class="img-wrap" style="background: #e6f2ff; padding: 1rem;">
+                    <img src="img/mechsim_freeze_overlay.webp" alt="Overlay Freeze Layar Siswa MOMENT BELAJAR MECHSIM Laboratory" decoding="async" loading="lazy">
+                </div>
+                <figcaption>
+                    <span>Fitur Freeze Layar Realtime: Overlay "MOMENT BELAJAR"</span>
+                    <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PENGUJIAN BLACK-BOX & INTEGRITAS -->
+    <section id="pengujian" class="story-section">
+        <h2>6. Verifikasi Pengujian Black-Box (14/14 Lulus) &amp; Integritas Akademik</h2>
+        <p>Seluruh fungsionalitas inti diuji melalui skenario <strong>Black-Box Testing</strong> tahap <em>Development</em> dengan hasil <strong>14 dari 14 skenario LULUS 100%</strong>, serta didukung verifikasi orisinalitas karya Turnitin resmi LIDM VII 2026 sebesar <strong>21% Overall Similarity dengan 0 Integrity Flags</strong>.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="center">ID</th>
+                        <th>Modul / Fitur</th>
+                        <th>Ringkasan Skenario &amp; Hasil Teramati</th>
+                        <th class="center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="center"><code>TC-01</code></td><td>Navigasi Beranda (<code>index.html</code>)</td><td>Tautan Simulasi, 4 kartu Materi, 2 Modul PDF &amp; animasi 12 roda gigi 3D Three.js berjalan lancar.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-02</code></td><td>Autentikasi Siswa (<code>login.html</code>)</td><td>Input Nama &amp; Absen tercatat/diperbarui di tabel <code>siswa</code> Supabase, sesi tersimpan, redirect ke simulator.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-03</code></td><td>Validasi Form Kosong</td><td>Pesan error tampil mencegah login kosong tanpa redirect.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-04</code></td><td>Toggle &amp; Login Guru</td><td>Form Nama &amp; NIP tampil mulus, sesi <code>guruLoggedIn</code> tersimpan, redirect ke <code>guru_dashboard.html</code>.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-05</code></td><td>Materi 1 &amp; 2 Interaktif</td><td>Simulasi Canvas roda gigi, <em>matching game</em>, simulator rasio gigi &amp; kuis menghitung skor akurat.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-06</code></td><td>Materi 3 &amp; 4 + Simulator 4WD</td><td>Seluruh tab sidebar berpindah mulus; diagram SVG 4WD menyorot jalur roda mode <code>2H/N/4H/4L</code>.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-07</code></td><td>Simulasi Gigi 1–3 &amp; 5 (8 Slot)</td><td>8 komponen benar &rarr; semua slot hijau, diagram SVG menyala hijau, skor &amp; <em>streak</em> naik, log tersimpan.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-08</code></td><td>Gigi 4 <em>Direct Drive</em> (5 Slot)</td><td>Validasi 5 komponen tanpa <em>Counter Shaft</em>, jalur lurus Input &rarr; Output menyala hijau.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-09</code></td><td>Simulasi <em>Reverse</em> (7 Slot)</td><td>Validasi 7 komponen dengan <em>Reverse Idler Gear</em> &rarr; jalur SVG menyala merah (<em>Reverse aktif!</em>).</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-10</code></td><td>Validasi Salah &amp; Slot Kosong</td><td>Toast peringatan muncul, slot keliru ditandai merah, dan <em>streak</em> direset ke 0.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-11</code></td><td>Mode Sentuh Mobile (&le;768px)</td><td><em>Tap</em> komponen &rarr; <em>tap</em> slot tujuan bekerja mulus tanpa drag; tombol <code>x</code> mengembalikan ke bank.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-12</code></td><td>Fitur SOS Siswa &harr; Dashboard Guru</td><td>Klik <em>Minta Bantuan Guru</em> muncul realtime di tabel SOS guru; <em>Selesai Bantu</em> mengaktifkan kembali tombol siswa.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-13</code></td><td>Fitur <em>Freeze Layar</em> Realtime</td><td>Klik <em>Bekukan Layar Siswa</em> memunculkan overlay <code>MOMENT BELAJAR</code> &amp; membuka kunci secara realtime.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                    <tr><td class="center"><code>TC-14</code></td><td>Export Laporan CSV Guru</td><td>Klik <em>Download Laporan</em> mengunduh file <code>.csv</code> ber-BOM UTF-8 memuat rekap Gigi 1–5 &amp; Reverse siap buka di Excel.</td><td class="center"><span class="status-pill">LULUS</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 4. Hasil Pengujian Fungsional Internal (Black-Box Testing) MECHSIM Laboratory — 14/14 LULUS</div>
+    </section>
+
+    <!-- SECTION 7: EKOSISTEM HKI, BUKU QRCBN & DAFTAR PUSTAKA -->
+    <section id="hki-dampak" class="story-section">
+        <h2>7. Ekosistem 3 Sertifikat HKI, Buku Bahan Ajar QRCBN &amp; Daftar Pustaka</h2>
+
+        <div class="content-card">
+            <p>Karya <strong>Virtual MECHSIM Laboratory</strong> telah menghasilkan luaran kekayaan intelektual dan publikasi resmi yang seluruh scan sertifikat serta detail legalnya terhimpun lengkap pada halaman <a href="Hki.html" style="color:#B22222; font-weight:700;">Hak Kekayaan Intelektual (HKI)</a>:</p>
+            <ul>
+                <li><strong>HKI Program Komputer (Pencipta Utama: Bagus Dwi Cahya Putra):</strong> <em>Virtual MECHSIM Laboratory: Power Flow Simulator Sistem Transmisi Manual</em> — Permohonan <code>EC002026201024</code> · Pencatatan <code>001545413</code> (15 Oktober 2026 · LPPM-UNESA · 50 Tahun).</li>
+                <li><strong>HKI Modul Bahan Ajar:</strong> <em>Bahan Ajar Power Flow pada Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</em> — Permohonan <code>EC002026201840</code> · Pencatatan <code>001546999</code> (16 Oktober 2026 · LPPM-UNESA · 50 Tahun).</li>
+                <li><strong>HKI Karya Siaran Video:</strong> <em>Video Microteaching Digital Pembelajaran Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</em> — Permohonan <code>EC002026180724</code> · Pencatatan <code>001503491</code> (23 September 2026 · LPPM-UNESA · 20 Tahun).</li>
+                <li><strong>Buku Bahan Ajar Terdaftar:</strong> <em>Bahan Ajar: Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory</em> — Kode <strong>QRCBN <code>62-11090-5390-587</code></strong> (Tahun Ajaran 2026 · Penerbit Ponpes Jagad 'Alimussirry).</li>
+            </ul>
+        </div>
+
+        <div class="action-btn-wrap">
+            <a href="https://mechsim-lab.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-live btn-blue">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Aplikasi Live (mechsim-lab.vercel.app)
+            </a>
+            <a href="https://youtu.be/oGT3epp7exQ" target="_blank" rel="noopener noreferrer" class="btn-live">
+                <i class="fa-brands fa-youtube"></i> Video Microteaching (YouTube)
+            </a>
+            <a href="Hki.html" class="btn-live btn-secondary">
+                <i class="fa-solid fa-certificate"></i> Buka Halaman 3 HKI &amp; Buku QRCBN
+            </a>
+        </div>
+
+        <h3>Daftar Pustaka Utama</h3>
+        <ul class="biblio-list">
+            <li>Crouse, W. H., &amp; Anglin, D. L. (1993). <em>Automotive Mechanics</em> (10th ed.). New York: McGraw-Hill.</li>
+            <li>Direktorat SMK. (2022). <em>Dasar-Dasar Teknik Otomotif</em>. Jakarta: Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</li>
+            <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Capaian Pembelajaran Mata Pelajaran Kejuruan SMK Pusat Keunggulan Bidang Otomotif</em>. Jakarta: Kemendikbudristek.</li>
+            <li>PT. Toyota-Astra Motor. (n.d.). <em>Step 2: Training Manual Manual Transmission &amp; Transaxle</em>. Jakarta: PT. Toyota-Astra Motor.</li>
+            <li>Sanjaya, W. (2006). <em>Strategi Pembelajaran Berorientasi Standar Proses Pendidikan</em>. Jakarta: Kencana.</li>
+            <li>Syahputra, I., Putra, B. D. C., Lutfiansyah, R. A., &amp; Nazri, M. A. (2026). <em>MECHSIM Laboratory: Power Flow Simulator Manual Transmission</em>. Diakses dari https://mechsim-lab.vercel.app/</li>
+            <li>Triatmojo, B. (2021). <em>Teknologi Chasis dan Pemindah Tenaga Kendaraan Ringan</em>. Yogyakarta: Andi Publisher.</li>
+            <li>Zainal, A., &amp; Rahman, M. (2020). <em>Sistem Pemindah Tenaga Kendaraan Ringan</em>. Jakarta: Erlangga.</li>
+        </ul>
+    </section>
+
+    <div class="bottom-nav">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek Unggulan</a>
+        <a href="#top" class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Ke Atas</a>
+    </div>
 </div>
 
-<h3>1. Halaman Awal (Landing Page)</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc1.webp" type="image/webp"><img src="img/mc1.png" alt="Landing Page Virtual Mechsim" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc1.png ada di folder img/</div>
+<!-- Lightbox Zoom Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Gambar MECHSIM Laboratory">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
-<ul>
-<li>Menampilkan halaman pembuka aplikasi dengan nama <b>"Virtual Mechsim Laboratory"</b>.</li>
-<li>Terdapat tombol untuk menuju ke halaman login atau melihat materi/modul.</li>
-<li>Desain dibuat menarik untuk menyambut pengguna baru.</li>
-</ul>
-
-<h3>2. Kumpulan Materi</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc2.webp" type="image/webp"><img src="img/mc2.png" alt="Kumpulan Materi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc2.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Menampilkan daftar materi pembelajaran mekanika secara terstruktur.</li>
-<li>Setiap materi dilengkapi dengan penjelasan singkat dan gambar pendukung.</li>
-<li>Siswa dan guru dapat mengakses materi kapan saja.</li>
-</ul>
-
-<h3>3. Kumpulan Modul</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc3.webp" type="image/webp"><img src="img/mc3.png" alt="Kumpulan Modul" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc3.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Berisi modul-modul praktikum virtual yang dapat diunduh atau diakses langsung.</li>
-<li>Modul dilengkapi dengan langkah-langkah praktikum yang jelas.</li>
-<li>Guru dapat menambahkan atau mengedit modul sesuai kebutuhan.</li>
-</ul>
-
-<h3>4. Halaman Login Guru & Siswa</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc4.webp" type="image/webp"><img src="img/mc4.png" alt="Halaman Login" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc4.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Menyediakan dua pilihan login: <b>Guru</b> dan <b>Siswa</b>.</li>
-<li>Setiap role memiliki akses yang berbeda sesuai kebutuhan.</li>
-<li>Sistem akan memverifikasi username dan password sebelum memasuki dashboard.</li>
-</ul>
-
-<h3>5. Dashboard Guru (Monitoring)</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc5.webp" type="image/webp"><img src="img/mc5.png" alt="Tampilan Guru" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc5.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Menampilkan <b>monitoring hasil pengerjaan siswa</b> secara real-time.</li>
-<li>Menunjukkan daftar <b>siswa yang sedang online</b>.</li>
-<li>Memiliki fitur untuk melihat <b>siswa yang memerlukan bantuan</b>.</li>
-<li>Guru dapat memberikan respon atau bimbingan langsung melalui aplikasi.</li>
-</ul>
-
-<h3>6. Halaman Pengerjaan Siswa</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc6.webp" type="image/webp"><img src="img/mc6.png" alt="Halaman Pengerjaan Siswa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc6.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Siswa dapat mengerjakan soal atau praktikum virtual di halaman ini.</li>
-<li>Terdapat fitur untuk menyimpan jawaban sementara.</li>
-<li>Setelah selesai, siswa dapat mengumpulkan jawaban untuk dinilai oleh guru.</li>
-</ul>
-
-<h3>7. Tampilan Menunggu (Guru Menjelaskan)</h3>
-
-<div class="img-container">
-  <picture><source srcset="img/mc7.webp" type="image/webp"><img src="img/mc7.png" alt="Tampilan Menunggu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" decoding="async" loading="lazy"></picture>
-  <div class="img-error">Gambar tidak ditemukan. Pastikan file mc7.png ada di folder img/</div>
-</div>
-
-<ul>
-<li>Menampilkan pesan bahwa <b>"Guru sedang menjelaskan, silakan tunggu"</b>.</li>
-<li>Siswa belum bisa mengakses halaman pengerjaan sampai guru mengizinkan.</li>
-<li>Fitur ini untuk memastikan pembelajaran berjalan terstruktur.</li>
-</ul>
-
-</div>
-
-</body>
-<script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+<script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
 <script>
-(function(){
-  const container=document.getElementById('bg3d-mechsim');
-  if(!container||!window.THREE) return;
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,3000);
-  camera.position.set(0,0,900);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setClearColor(0x000000,0);
-  container.appendChild(renderer.domElement);
-  const ambient=new THREE.AmbientLight(0xffe6e6,0.6);
-  scene.add(ambient);
-  const dir1=new THREE.DirectionalLight(0xff8a80,0.75);
-  dir1.position.set(-400,500,800);
-  scene.add(dir1);
-  const dir2=new THREE.DirectionalLight(0xff1744,0.55);
-  dir2.position.set(500,-300,600);
-  scene.add(dir2);
-  const geometry=new THREE.PlaneGeometry(1800,1100,60,40);
-  const material=new THREE.MeshPhongMaterial({
-    color:0x3a0000,
-    emissive:0x1a0000,
-    shininess:40,
-    transparent:true,
-    opacity:0.45,
-    side:THREE.DoubleSide
-  });
-  const wave=new THREE.Mesh(geometry,material);
-  wave.rotation.x=-0.25;
-  scene.add(wave);
-  const pos=geometry.attributes.position.array;
-  const base=pos.slice();
-  let t=0;
-  function animate(){
-    requestAnimationFrame(animate);
-    t+=0.005;
-    for(let i=0;i<pos.length;i+=3){
-      const x=base[i];
-      const y=base[i+1];
-      const z=Math.sin(x*0.003+t)*18+Math.cos(y*0.004+t*1.2)*14;
-      pos[i+2]=z;
+// 1. Three.js 3D Animated Crimson Wave Background (deferred & battery-friendly)
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('bg3d-mechsim');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!container || !window.THREE || reducedMotion) return;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+    camera.position.set(0, 0, 900);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    const ambient = new THREE.AmbientLight(0xffe6e6, 0.6);
+    scene.add(ambient);
+    const dir1 = new THREE.DirectionalLight(0xff8a80, 0.75);
+    dir1.position.set(-400, 500, 800);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xff1744, 0.55);
+    dir2.position.set(500, -300, 600);
+    scene.add(dir2);
+
+    const geometry = new THREE.PlaneGeometry(1800, 1100, 60, 40);
+    const material = new THREE.MeshPhongMaterial({
+        color: 0x3a0000,
+        emissive: 0x1a0000,
+        shininess: 40,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide
+    });
+    const wave = new THREE.Mesh(geometry, material);
+    wave.rotation.x = -0.25;
+    scene.add(wave);
+
+    const pos = geometry.attributes.position.array;
+    const base = pos.slice();
+    let t = 0;
+    let rafId = null;
+    function animate() {
+        if (document.hidden) { rafId = null; return; }
+        rafId = requestAnimationFrame(animate);
+        t += 0.005;
+        for (let i = 0; i < pos.length; i += 3) {
+            const x = base[i];
+            const y = base[i + 1];
+            pos[i + 2] = Math.sin(x * 0.003 + t) * 18 + Math.cos(y * 0.004 + t * 1.2) * 14;
+        }
+        geometry.attributes.position.needsUpdate = true;
+        scene.rotation.y += 0.0006;
+        renderer.render(scene, camera);
     }
-    geometry.attributes.position.needsUpdate=true;
-    scene.rotation.y+=0.0006;
-    renderer.render(scene,camera);
-  }
-  function onResize(){
-    camera.aspect=window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
-  }
-  window.addEventListener('resize',onResize);
-  animate();
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rafId === null) animate();
+    });
+    window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+    animate();
+});
+
+// 2. Entry Preloader & Failsafe
+(function () {
+    let hidden = false;
+    function hidePreloader() {
+        if (hidden) return;
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        hidden = true;
+        preloader.classList.add('fade-out');
+        setTimeout(function () {
+            try { preloader.remove(); } catch (e) {}
+        }, 600);
+    }
+    window.addEventListener('load', function () {
+        setTimeout(hidePreloader, 700);
+    });
+    setTimeout(hidePreloader, 3500);
 })();
 
-window.addEventListener('load', function() {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add('fade-out');
-            setTimeout(() => { preloader.remove(); }, 600);
-        }, 700);
+// 3. Smooth Scroll Reveal
+(function () {
+    const sections = document.querySelectorAll('.story-section');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06 });
+        sections.forEach(function (sec) { io.observe(sec); });
+    } else {
+        sections.forEach(function (sec) { sec.classList.add('visible'); });
     }
-});
+})();
+
+// 4. Efek Keluar Smooth kembali ke index.html#projects
+(function () {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    document.querySelectorAll('.js-exit-project').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            e.preventDefault();
+            try { sessionStorage.setItem('hasVisited', 'true'); } catch (err) {}
+            document.body.classList.add('page-exit');
+            setTimeout(function () {
+                window.location.href = href;
+            }, 240);
+        });
+    });
+    window.addEventListener('pageshow', function () {
+        document.body.classList.remove('page-exit');
+    });
+})();
+
+// 5. Lightbox Zoom untuk Diagram & Scan Antarmuka
+(function () {
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+    if (!lightbox || !lbImg) return;
+
+    function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbCap.textContent = caption || alt || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.js-zoomable').forEach(function (el) {
+        el.addEventListener('click', function () {
+            const img = el.querySelector('img');
+            if (!img) return;
+            const src = img.currentSrc || img.src;
+            openLightbox(src, img.alt, el.getAttribute('data-caption'));
+        });
+    });
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+})();
 </script>
+</body>
 </html>

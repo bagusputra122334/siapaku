@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Laporan Statistika</title>
+<title>Hak Kekayaan Intelektual (HKI) &amp; Publikasi Karya – Bagus Dwi Cahya Putra</title>
+<link rel="icon" type="image/png" href="img/br.png">
+<meta name="description" content="Portofolio Hak Kekayaan Intelektual (HKI) Bagus Dwi Cahya Putra: 4 Surat Pencatatan Ciptaan resmi Kementerian Hukum RI bersama LPPM UNESA (Program Komputer, Modul, Karya Siaran Video Virtual MECHSIM Laboratory, dan Poster Statistika) serta Buku Bahan Ajar ber-QRCBN 62-11090-5390-587.">
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,333 +14,800 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
 
-    <style>
-        :root {
-            --primary: #B22222;
-            --primary-dark: #8B0000;
-            --text: #222;
-            --text-light: #444;
-            --radius-sm: clamp(8px, 2vw, 12px);
-            --radius-md: clamp(10px, 2.5vw, 18px);
-            --radius-lg: clamp(14px, 3.5vw, 24px);
-            --space-xs: clamp(0.35rem, 1.2vw, 0.5rem);
-            --space-sm: clamp(0.6rem, 2vw, 0.9rem);
-            --space-md: clamp(0.9rem, 3vw, 1.5rem);
-            --space-lg: clamp(1.4rem, 4.5vw, 2.5rem);
-            --space-xl: clamp(2rem, 7vw, 4rem);
-        }
-        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-        body{
-            font-family:'Poppins', sans-serif;
-            background:transparent;
-            margin:0;
-            line-height:1.65;
-            color:#222;
-            overflow-x:hidden;
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: env(safe-area-inset-bottom);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        * { box-sizing: border-box; }
-        img { max-width: 100%; height: auto; display: block; }
-        .bg3d{
-            position:fixed;
-            inset:0;
-            z-index:-1;
-            pointer-events:none;
-        }
-        .container{
-            max-width:980px;
-            margin: clamp(10px, 2.5vw, 20px) auto;
-            margin-top: clamp(12px, 3vw, 40px);
-            margin-bottom: clamp(12px, 3vw, 40px);
-            background:rgba(255,255,255,0.9);
-            padding: clamp(1rem, 4vw, 2.5rem);
-            border-radius: var(--radius-lg);
-            box-shadow:0 25px 50px rgba(0,0,0,0.12);
-            backdrop-filter:blur(15px);
-            -webkit-backdrop-filter:blur(15px);
-            border:1px solid rgba(255,255,255,0.3);
-            width: min(980px, calc(100% - clamp(0.7rem, 4vw, 2rem)));
-        }
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: clamp(4px, 1vw, 8px);
-            text-decoration: none;
-            color: #B22222;
-            font-weight: 600;
-            margin-bottom: clamp(1rem, 3.5vw, 2rem);
-            transition: 0.3s;
-            background: rgba(178, 34, 34, 0.1);
-            padding: clamp(0.45rem, 1.8vw, 0.65rem) clamp(0.75rem, 2.8vw, 1.1rem);
-            border-radius: var(--radius-sm);
-            font-size: clamp(0.75rem, 2.3vw, 0.95rem);
-            min-height: 40px;
-        }
-        .back-btn:hover {
-            transform: translateX(-5px);
-            background: rgba(178, 34, 34, 0.2);
-        }
-        h1{
-            text-align:center;
-            margin-bottom: clamp(1.2rem, 4.5vw, 2.8rem);
-            margin-top: clamp(0.5rem, 2vw, 1rem);
-            color: #B22222;
-            font-size: clamp(1.4rem, 5.5vw, 2.5rem);
-            line-height: 1.25;
-        }
-        .skill-icon {
-            display: block;
-            text-align: center;
-            font-size: clamp(2.8rem, 10vw, 5rem);
-            color: #B22222;
-            margin-bottom: clamp(0.25rem, 1.5vw, 0.75rem);
-            line-height: 1;
-        }
-        .story-section {
-            margin-bottom: clamp(1.5rem, 6vw, 4rem);
-            animation: fadeIn 1s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        h2 {
-            color: #8B0000;
-            border-left: clamp(3px, 0.8vw, 5px) solid #B22222;
-            padding-left: clamp(0.6rem, 2.5vw, 1rem);
-            margin-bottom: clamp(0.8rem, 3vw, 1.8rem);
-            margin-top: clamp(0.5rem, 2vw, 1rem);
-            font-size: clamp(1.1rem, 4vw, 1.85rem);
-            line-height: 1.3;
-        }
-        h3 {
-            font-size: clamp(0.95rem, 3vw, 1.3rem);
-            line-height: 1.3;
-            margin-top: clamp(0.5rem, 2vw, 1rem);
-            margin-bottom: clamp(0.4rem, 1.5vw, 0.8rem);
-        }
-        .narrative-text {
-            font-size: clamp(0.82rem, 2.6vw, 1.1rem);
-            color: #444;
-            margin-bottom: clamp(0.8rem, 3vw, 1.8rem);
-            line-height: 1.7;
-        }
-        p {
-            font-size: clamp(0.82rem, 2.5vw, 1.05rem);
-            line-height: 1.68;
-        }
-        .content-card {
-            background: white;
-            padding: clamp(0.9rem, 3.5vw, 1.8rem);
-            border-radius: var(--radius-md);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            margin-bottom: clamp(1rem, 3.5vw, 2rem);
-            border: 1px solid #eee;
-        }
-        .feature-list {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-            gap: clamp(0.5rem, 1.8vw, 1rem);
-            margin-bottom: clamp(0.8rem, 3vw, 1.8rem);
-        }
-        .feature-list li {
-            background: #f9f9f9;
-            padding: clamp(0.5rem, 2vw, 0.8rem) clamp(0.6rem, 2.2vw, 1.1rem);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            gap: clamp(6px, 1.2vw, 10px);
-            font-weight: 500;
-            font-size: clamp(0.78rem, 2.3vw, 1rem);
-            line-height: 1.3;
-        }
-        .feature-list li i {
-            color: #B22222;
-            font-size: clamp(0.9rem, 2.6vw, 1.1rem);
-            flex-shrink: 0;
-        }
-        pre {
-            background: #2d3436;
-            color: #fab1a0;
-            padding: clamp(0.7rem, 2.8vw, 1.4rem);
-            border-radius: var(--radius-sm);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            font-family: 'Courier New', Courier, monospace;
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
-            margin-bottom: clamp(0.7rem, 2.8vw, 1.4rem);
-            font-size: clamp(0.72rem, 2.2vw, 0.95rem);
-            line-height: 1.55;
-        }
-        code {
-            color: #fab1a0;
-            font-size: inherit;
-        }
-        .image-box {
-            width: 100%;
-            margin: clamp(0.8rem, 3vw, 2rem) 0;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-        .image-box img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: 0.5s;
-        }
-        .image-box img:hover {
-            transform: scale(1.02);
-        }
-        .badge {
-            display: inline-block;
-            background: #B22222;
-            color: white;
-            padding: clamp(0.2rem, 1vw, 0.35rem) clamp(0.6rem, 2vw, 1rem);
-            border-radius: 999px;
-            font-size: clamp(0.72rem, 2.2vw, 0.9rem);
-            margin-bottom: clamp(0.5rem, 2vw, 1rem);
-            font-weight: 600;
-        }
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-        /* === SELECTOR TAMBAHAN DARI FILE ASLI === */
-        p {
-            text-align: justify;
-        }
-        ul, ol {
-            margin-left: clamp(0.9rem, 3vw, 1.6rem);
-        }
-        #bg3d-hki{
-            position:fixed;
-            inset:0;
-            z-index:-1;
-            pointer-events:none;
-            background:
-              radial-gradient(ellipse at 20% 10%, rgba(255,235,238,0.9) 0%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0.2) 60%),
-              linear-gradient(135deg, rgba(178,34,34,0.12), rgba(255,77,77,0.08) 60%, rgba(178,34,34,0.12));
-        }
-        .hero-img{
-            max-width: min(820px, 100%);
-            width:100%;
-            height:auto;
-            display:block;
-            margin: clamp(0.5rem, 2vw, 0.75rem) auto clamp(0.9rem, 3vw, 1.5rem);
-            border-radius: var(--radius-md);
-            box-shadow: 0 clamp(6px, 1.5vw, 12px) clamp(10px, 2.5vw, 28px) rgba(0,0,0,0.12);
-        }
-        table{
-            width:100%;
-            border-collapse:collapse;
-            margin-top: clamp(0.7rem, 2.8vw, 1.25rem);
-            display: block;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        table,th,td{
-            border:1px solid #999;
-        }
-        th,td{
-            padding: clamp(0.4rem, 1.5vw, 0.65rem) clamp(0.5rem, 2vw, 0.65rem);
-            text-align:center;
-            font-size: clamp(0.75rem, 2.2vw, 0.95rem);
-        }
-        th{
-            background:#eee;
-        }
+<style>
+    :root {
+        --primary: #B22222;
+        --primary-dark: #8B0000;
+        --primary-light: #FF4D4D;
+        --gold: #b45309;
+        --gold-soft: #fef3c7;
+        --text: #222;
+        --text-light: #444;
+        --radius-sm: clamp(8px, 2vw, 12px);
+        --radius-md: clamp(10px, 2.5vw, 18px);
+        --radius-lg: clamp(14px, 3.5vw, 24px);
+    }
 
-        /* Preloader */
-        #preloader {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-color: #FDF2F2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-        #preloader.fade-out { opacity: 0; visibility: hidden; }
-        .preloader-content {
-            text-align: center;
-            position: relative;
-            width: clamp(110px, 32vw, 150px);
-            height: clamp(110px, 32vw, 150px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .preloader-logo-container { position: relative; width: clamp(90px, 26vw, 120px); height: clamp(90px, 26vw, 120px); }
-        .preloader-piece {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-image: url('img/br.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            opacity: 0;
-            filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.1));
-        }
-        .piece-tl { clip-path: inset(0 50% 50% 0); transform: translate(-50px, -50px); animation: assemble 1s forwards ease-out 0.1s; }
-        .piece-tr { clip-path: inset(0 0 50% 50%); transform: translate(50px, -50px); animation: assemble 1s forwards ease-out 0.2s; }
-        .piece-bl { clip-path: inset(50% 50% 0 0); transform: translate(-50px, 50px); animation: assemble 1s forwards ease-out 0.3s; }
-        .piece-br { clip-path: inset(50% 0 0 50%); transform: translate(50px, 50px); animation: assemble 1s forwards ease-out 0.4s; }
-        @keyframes assemble { to { transform: translate(0, 0); opacity: 1; } }
-        .preloader-text {
-            position: absolute;
-            bottom: clamp(-28px, -8vw, -40px);
-            width: 100%;
-            font-weight: 700;
-            color: #B22222;
-            letter-spacing: clamp(2px, 0.6vw, 4px);
-            text-transform: uppercase;
-            font-size: clamp(0.65rem, 2vw, 0.8rem);
-            font-family: 'Poppins', sans-serif;
-            opacity: 0;
-            animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
-        }
-        @keyframes preloader-fade-in { to { opacity: 1; transform: translateY(-5px); } }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: transparent;
+        margin: 0;
+        line-height: 1.68;
+        color: #222;
+        overflow-x: hidden;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: opacity 0.25s ease;
+    }
+    body.page-exit { opacity: 0; }
+    * { box-sizing: border-box; }
+    img { max-width: 100%; height: auto; display: block; }
 
-        .content-card p,
-        .content-card .narrative-text {
-            font-size: clamp(0.82rem, 2.5vw, 1.05rem);
-            line-height: 1.7;
-            margin-bottom: 0;
-        }
-        .content-card p + p {
-            margin-top: clamp(0.5rem, 2vw, 1rem);
-        }
+    #bg3d-hki {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 20% 10%, rgba(255,235,238,0.92) 0%, rgba(255,255,255,0.72) 42%, rgba(255,255,255,0.22) 62%),
+            linear-gradient(135deg, rgba(178,34,34,0.12), rgba(255,77,77,0.08) 60%, rgba(178,34,34,0.12));
+    }
 
-        @media (max-width: 768px) {
-            .feature-list { grid-template-columns: 1fr; }
-            .narrative-text { text-align: left; }
-            .gallery[style], .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)) !important; }
+    .container {
+        max-width: 1020px;
+        margin: clamp(12px, 3vw, 40px) auto;
+        background: rgba(255, 255, 255, 0.93);
+        padding: clamp(1rem, 4vw, 2.5rem);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        width: min(1020px, calc(100% - clamp(0.7rem, 4vw, 2rem)));
+    }
+
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: clamp(1rem, 3.5vw, 1.8rem);
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(5px, 1vw, 8px);
+        text-decoration: none;
+        color: #B22222;
+        font-weight: 600;
+        transition: 0.3s;
+        background: rgba(178, 34, 34, 0.1);
+        padding: clamp(0.45rem, 1.8vw, 0.65rem) clamp(0.85rem, 2.8vw, 1.15rem);
+        border-radius: var(--radius-sm);
+        font-size: clamp(0.75rem, 2.3vw, 0.95rem);
+        min-height: 40px;
+    }
+    .back-btn:hover {
+        transform: translateX(-5px);
+        background: rgba(178, 34, 34, 0.2);
+    }
+
+    .verified-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+        padding: 0.38rem 0.88rem;
+        border-radius: 999px;
+        font-size: clamp(0.72rem, 2.1vw, 0.84rem);
+        font-weight: 700;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: clamp(0.5rem, 1.8vw, 0.9rem);
+        margin-top: clamp(0.3rem, 1.5vw, 0.7rem);
+        color: #B22222;
+        font-size: clamp(1.35rem, 5.2vw, 2.35rem);
+        line-height: 1.25;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: clamp(0.82rem, 2.5vw, 1rem);
+        color: #555;
+        margin-bottom: clamp(1rem, 3.2vw, 1.7rem);
+        line-height: 1.65;
+    }
+
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.4rem, 1.4vw, 0.65rem);
+        margin-bottom: clamp(1.2rem, 3.2vw, 1.9rem);
+    }
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #B22222;
+        color: white;
+        padding: clamp(0.25rem, 1vw, 0.38rem) clamp(0.7rem, 2vw, 1rem);
+        border-radius: 999px;
+        font-size: clamp(0.7rem, 2.1vw, 0.84rem);
+        font-weight: 600;
+    }
+    .badge.secondary {
+        background: rgba(178, 34, 34, 0.1);
+        color: #8B0000;
+        border: 1px solid rgba(178, 34, 34, 0.25);
+    }
+    .badge.gold {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+    }
+
+    /* Quick-Jump TOC Nav */
+    .toc-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 0 0 clamp(1.2rem, 3.5vw, 2rem);
+        padding: 0.8rem;
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-radius: var(--radius-md);
+    }
+    .toc-nav a {
+        text-decoration: none;
+        font-size: clamp(0.72rem, 2vw, 0.84rem);
+        font-weight: 600;
+        color: #555;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        padding: 0.38rem 0.78rem;
+        border-radius: 999px;
+        transition: all 0.22s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .toc-nav a:hover {
+        color: #fff;
+        background: #B22222;
+        border-color: #B22222;
+        transform: translateY(-2px);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+        gap: clamp(0.65rem, 2vw, 1rem);
+        margin-bottom: clamp(1.3rem, 3.8vw, 2.2rem);
+    }
+    .kpi-card {
+        background: linear-gradient(145deg, #ffffff, #fff7f7);
+        border: 1px solid rgba(178, 34, 34, 0.16);
+        border-radius: var(--radius-md);
+        padding: clamp(0.85rem, 2.6vw, 1.2rem);
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(178, 34, 34, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(178, 34, 34, 0.12);
+    }
+    .kpi-value {
+        font-size: clamp(1.35rem, 4.2vw, 1.95rem);
+        font-weight: 700;
+        color: #B22222;
+        line-height: 1.15;
+    }
+    .kpi-label {
+        font-size: clamp(0.76rem, 2.1vw, 0.88rem);
+        font-weight: 600;
+        color: #222;
+        margin-top: 0.25rem;
+    }
+    .kpi-sub {
+        font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+        color: #666;
+        margin-top: 0.15rem;
+    }
+
+    /* Sections & Reveal */
+    .story-section {
+        margin-bottom: clamp(1.8rem, 5.5vw, 3.4rem);
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .story-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        color: #8B0000;
+        border-left: clamp(3px, 0.8vw, 5px) solid #B22222;
+        padding-left: clamp(0.65rem, 2.4vw, 1rem);
+        margin-bottom: clamp(0.85rem, 2.8vw, 1.4rem);
+        margin-top: clamp(0.5rem, 2vw, 1rem);
+        font-size: clamp(1.1rem, 3.8vw, 1.7rem);
+        line-height: 1.3;
+    }
+    h3 {
+        color: #222;
+        font-size: clamp(0.95rem, 3vw, 1.24rem);
+        line-height: 1.35;
+        margin-top: clamp(0.8rem, 2.5vw, 1.4rem);
+        margin-bottom: clamp(0.45rem, 1.5vw, 0.75rem);
+    }
+    p {
+        font-size: clamp(0.82rem, 2.4vw, 0.98rem);
+        line-height: 1.72;
+        color: #333;
+        text-align: justify;
+        margin: 0 0 0.9rem;
+    }
+    ul, ol {
+        margin: 0.35rem 0 0.9rem clamp(1.1rem, 3vw, 1.6rem);
+        padding: 0;
+        font-size: clamp(0.82rem, 2.3vw, 0.96rem);
+        color: #333;
+    }
+    li { margin-bottom: 0.35rem; line-height: 1.62; }
+    code {
+        background: #f8f1f1;
+        color: #8B0000;
+        padding: 0.1rem 0.38rem;
+        border-radius: 5px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.9em;
+        font-weight: 700;
+    }
+
+    /* Hero Figure & Zoomable Scans */
+    .diagram-figure {
+        margin: clamp(0.9rem, 2.8vw, 1.6rem) 0;
+        background: #fff;
+        border: 1px solid #eadada;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        cursor: zoom-in;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .diagram-figure:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 36px rgba(178, 34, 34, 0.14);
+    }
+    .diagram-figure .img-wrap {
+        background: #fdf6ec;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .diagram-figure img {
+        width: 100%;
+        height: auto;
+        transition: transform 0.35s ease;
+    }
+    .diagram-figure:hover img {
+        transform: scale(1.015);
+    }
+    .diagram-figure figcaption {
+        padding: 0.7rem 1rem;
+        background: #fff9f9;
+        border-top: 1px solid #f0e2e2;
+        font-size: clamp(0.74rem, 2vw, 0.86rem);
+        color: #555;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+    }
+    .zoom-hint {
+        color: #B22222;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--radius-sm);
+        border: 1px solid #e5d8d8;
+        margin: 0.9rem 0 0.45rem;
+        background: #fff;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 620px;
+    }
+    .compact-table {
+        min-width: 320px;
+    }
+    th, td {
+        padding: clamp(0.5rem, 1.6vw, 0.75rem) clamp(0.6rem, 1.8vw, 0.85rem);
+        font-size: clamp(0.74rem, 2vw, 0.88rem);
+        border-bottom: 1px solid #efe4e4;
+        text-align: left;
+        vertical-align: top;
+    }
+    thead th {
+        background: linear-gradient(135deg, #B22222, #8B0000);
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #fffafa; }
+    tbody tr:hover { background: #fef2f2; }
+    td.center, th.center { text-align: center; }
+    .table-caption {
+        text-align: center;
+        font-size: clamp(0.72rem, 1.9vw, 0.82rem);
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .pill-primary {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+    .pill-gold {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+    }
+    .pill-blue {
+        background: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #93c5fd;
+    }
+    .pill-green {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+    }
+
+    /* HKI Certificate Showcase Cards */
+    .hki-card {
+        background: #fff;
+        border: 1px solid #ead8d8;
+        border-radius: var(--radius-md);
+        padding: clamp(1rem, 3vw, 1.65rem);
+        margin-bottom: clamp(1.2rem, 3.5vw, 2rem);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        transition: box-shadow 0.25s ease;
+    }
+    .hki-card:hover {
+        box-shadow: 0 18px 36px rgba(178, 34, 34, 0.1);
+    }
+    .hki-card.featured {
+        border: 2px solid rgba(178, 34, 34, 0.45);
+        background: linear-gradient(180deg, #fffafa 0%, #ffffff 35%);
+    }
+
+    .hki-card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid #f0e2e2;
+    }
+    .hki-card-title {
+        margin: 0;
+        color: #8B0000;
+        font-size: clamp(1rem, 3vw, 1.28rem);
+        line-height: 1.35;
+    }
+    .hki-code-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.35rem;
+    }
+    .code-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #f8f1f1;
+        border: 1px solid #e7d2d2;
+        color: #6b1414;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 700;
+        font-size: clamp(0.72rem, 2vw, 0.82rem);
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+    }
+
+    .hki-split {
+        display: grid;
+        grid-template-columns: minmax(220px, 310px) 1fr;
+        gap: clamp(1rem, 3vw, 1.75rem);
+        align-items: start;
+    }
+
+    .cert-scan-box {
+        background: #fdf6ec;
+        border: 1px solid #e5d5bc;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        cursor: zoom-in;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cert-scan-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 32px rgba(178, 34, 34, 0.16);
+    }
+    .cert-scan-box img {
+        width: 100%;
+        height: auto;
+    }
+    .cert-scan-footer {
+        padding: 0.55rem 0.75rem;
+        background: #fff9f2;
+        border-top: 1px solid #eadbc5;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #8B0000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+    }
+    .meta-item {
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-radius: var(--radius-sm);
+        padding: 0.6rem 0.8rem;
+    }
+    .meta-item .meta-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #777;
+        font-weight: 600;
+        margin-bottom: 0.18rem;
+    }
+    .meta-item .meta-val {
+        font-size: clamp(0.78rem, 2.1vw, 0.9rem);
+        color: #222;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .creators-box {
+        background: #fff9f9;
+        border: 1px solid #f2dada;
+        border-radius: var(--radius-sm);
+        padding: 0.8rem 0.95rem;
+        margin-bottom: 1rem;
+    }
+    .creators-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #8B0000;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .creator-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+    .creator-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: clamp(0.73rem, 2vw, 0.82rem);
+        padding: 0.25rem 0.62rem;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #e5d5d5;
+        color: #444;
+        font-weight: 500;
+    }
+    .creator-tag.is-me {
+        background: #B22222;
+        border-color: #B22222;
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(178, 34, 34, 0.25);
+    }
+
+    .action-btn-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.85rem;
+    }
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #B22222, #8B0000);
+        color: #fff;
+        font-weight: 600;
+        font-size: clamp(0.76rem, 2.1vw, 0.88rem);
+        padding: 0.58rem 1rem;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 8px 18px rgba(178, 34, 34, 0.22);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(178, 34, 34, 0.32);
+    }
+    .btn-action.btn-outline {
+        background: #fff;
+        color: #8B0000;
+        border: 1.5px solid rgba(178, 34, 34, 0.35);
+        box-shadow: none;
+    }
+    .btn-action.btn-outline:hover {
+        background: #fef2f2;
+        border-color: #B22222;
+    }
+
+    .content-card {
+        background: #fff;
+        padding: clamp(0.95rem, 3.2vw, 1.6rem);
+        border-radius: var(--radius-md);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        margin-bottom: clamp(1rem, 3vw, 1.6rem);
+        border: 1px solid #eee;
+    }
+
+    .stat-highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0 1.25rem;
+    }
+    .stat-box {
+        background: #fff7f7;
+        border: 1px solid #f0d4d4;
+        border-radius: var(--radius-sm);
+        padding: 0.85rem 1rem;
+        text-align: center;
+    }
+    .stat-box .num {
+        font-size: clamp(1.1rem, 3.4vw, 1.45rem);
+        font-weight: 700;
+        color: #B22222;
+    }
+    .stat-box .lbl {
+        font-size: 0.78rem;
+        color: #555;
+        margin-top: 0.2rem;
+    }
+
+    /* Collapsible full research report inside Section 4 */
+    details.report-details {
+        background: #fff;
+        border: 1px solid #ead8d8;
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1.2rem;
+        margin-top: 1rem;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+    }
+    details.report-details summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: #8B0000;
+        font-size: clamp(0.88rem, 2.5vw, 1.05rem);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        list-style: none;
+        padding: 0.25rem 0;
+    }
+    details.report-details summary::-webkit-details-marker { display: none; }
+    details.report-details summary .toggle-label {
+        font-size: 0.78rem;
+        background: rgba(178, 34, 34, 0.1);
+        color: #B22222;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+    details.report-details[open] summary {
+        border-bottom: 1px solid #f0e2e2;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .bottom-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: clamp(1.5rem, 4vw, 2.5rem);
+        padding-top: 1.25rem;
+        border-top: 1px solid #eee;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 10, 10, 0.88);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img {
+        max-width: min(94vw, 1100px);
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        background: #fff;
+    }
+    .lightbox-caption {
+        margin-top: 0.85rem;
+        color: #f5f5f5;
+        font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+        text-align: center;
+        max-width: 820px;
+    }
+    .lightbox-close {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.3);
+        background: rgba(178, 34, 34, 0.9);
+        color: #fff;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .lightbox-close:hover {
+        transform: scale(1.08);
+        background: #8B0000;
+    }
+
+    /* Preloader */
+    #preloader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: #FDF2F2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.fade-out { opacity: 0; visibility: hidden; }
+    .preloader-content {
+        text-align: center;
+        position: relative;
+        width: clamp(110px, 32vw, 150px);
+        height: clamp(110px, 32vw, 150px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .preloader-logo-container {
+        position: relative;
+        width: clamp(90px, 26vw, 120px);
+        height: clamp(90px, 26vw, 120px);
+    }
+    .preloader-piece {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image: url('img/br.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.12));
+    }
+    .piece-tl { clip-path: inset(0 50% 50% 0); transform: translate(-50px, -50px); animation: assemble 1s forwards ease-out 0.1s; }
+    .piece-tr { clip-path: inset(0 0 50% 50%); transform: translate(50px, -50px); animation: assemble 1s forwards ease-out 0.2s; }
+    .piece-bl { clip-path: inset(50% 50% 0 0); transform: translate(-50px, 50px); animation: assemble 1s forwards ease-out 0.3s; }
+    .piece-br { clip-path: inset(50% 0 0 50%); transform: translate(50px, 50px); animation: assemble 1s forwards ease-out 0.4s; }
+    @keyframes assemble { to { transform: translate(0, 0); opacity: 1; } }
+    .preloader-text {
+        position: absolute;
+        bottom: clamp(-28px, -8vw, -40px);
+        width: 100%;
+        font-weight: 700;
+        color: #B22222;
+        letter-spacing: clamp(2px, 0.6vw, 4px);
+        text-transform: uppercase;
+        font-size: clamp(0.65rem, 2vw, 0.8rem);
+        font-family: 'Poppins', sans-serif;
+        opacity: 0;
+        animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
+    }
+    @keyframes preloader-fade-in { to { opacity: 1; transform: translateY(-5px); } }
+
+    @media (max-width: 780px) {
+        .hki-split { grid-template-columns: 1fr; }
+        .cert-scan-box { max-width: 420px; margin: 0 auto; }
+        p { text-align: left; }
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: calc(100% - clamp(0.5rem, 3vw, 0.8rem));
+            padding: clamp(0.85rem, 4vw, 1.3rem);
         }
-        @media (max-width: 480px) {
-            .container {
-                width: calc(100% - clamp(0.5rem, 3vw, 0.8rem));
-                padding: clamp(0.85rem, 4vw, 1.3rem);
-            }
-        }
-        @media (max-width: 380px) {
-            h1 { font-size: clamp(1.25rem, 6vw, 1.5rem); }
-            h2 { font-size: clamp(1rem, 4.8vw, 1.2rem); }
-            .gallery[style], .gallery { grid-template-columns: 1fr 1fr !important; }
-        }
-    </style>
+    }
+</style>
 <link rel="stylesheet" href="css/responsive.css">
-
 </head>
 
-<body>
+<body id="top">
 <div id="preloader">
     <div class="preloader-content">
         <div class="preloader-logo-container">
@@ -352,306 +819,786 @@
         <div class="preloader-text">Blackrose.</div>
     </div>
 </div>
+
 <div id="bg3d-hki"></div>
+
 <div class="container">
-
-<a href="index.html#projects" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
-
-<h1>LAPORAN PENELITIAN STATISTIKA</h1>
-
-<picture><source srcset="img/hki full.webp" type="image/webp"><img src="img/hkifull.png" alt="" class="hero-img" onerror="this.src='img/hki full.png'" decoding="async" loading="lazy"></picture>
-<h1>Pengaruh Lingkungan Belajar terhadap Motivasi Belajar Mahasiswa</h1>
-
-
-<h3>1.1 Latar Belakang</h3>
-
-<p>
-Lingkungan belajar merupakan salah satu faktor eksternal yang sangat berpengaruh terhadap kualitas proses dan hasil belajar mahasiswa. Lingkungan belajar tidak hanya terbatas pada aspek fisik seperti ruang kelas yang nyaman, pencahayaan yang memadai, dan fasilitas belajar yang lengkap, tetapi juga mencakup lingkungan sosial, dukungan akademik, serta kemudahan akses terhadap fasilitas digital yang mendukung pembelajaran.
-</p>
-
-<p>
-Motivasi belajar menjadi faktor internal yang menentukan keberhasilan proses pembelajaran. Motivasi berfungsi sebagai pendorong mahasiswa untuk berusaha lebih keras dalam memahami materi akademik dan mencapai tujuan belajar.
-</p>
-
-<p>
-Universitas Negeri Surabaya menyediakan berbagai fasilitas belajar baik fisik maupun digital sehingga menarik untuk diteliti apakah lingkungan belajar tersebut berpengaruh terhadap motivasi belajar mahasiswa.
-</p>
-
-<h3>1.2 Rumusan Masalah</h3>
-
-<ol>
-
-<li>Bagaimana gambaran lingkungan belajar mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA?</li>
-
-<li>Bagaimana tingkat motivasi belajar mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA?</li>
-
-<li>Apakah terdapat pengaruh antara lingkungan belajar terhadap motivasi belajar mahasiswa?</li>
-
-</ol>
-
-<h3>1.3 Tujuan Penelitian</h3>
-
-<ol>
-
-<li>Mendeskripsikan lingkungan belajar mahasiswa.</li>
-
-<li>Mendeskripsikan motivasi belajar mahasiswa.</li>
-
-<li>Menganalisis pengaruh lingkungan belajar terhadap motivasi belajar.</li>
-
-</ol>
-
-<h3>1.4 Manfaat Penelitian</h3>
-
-<b>Manfaat Teoritis</b>
-
-<ul>
-
-<li>Menambah referensi mengenai hubungan lingkungan belajar dan motivasi belajar.</li>
-
-<li>Menjadi dasar penelitian selanjutnya.</li>
-
-</ul>
-
-<b>Manfaat Praktis</b>
-
-<ul>
-
-<li>Bagi mahasiswa sebagai refleksi belajar.</li>
-
-<li>Bagi dosen sebagai bahan evaluasi pembelajaran.</li>
-
-<li>Bagi peneliti sebagai referensi penelitian lanjutan.</li>
-
-</ul>
-
-<h2>BAB II KAJIAN PUSTAKA</h2>
-
-<h3>2.1 Lingkungan Belajar</h3>
-
-<p>
-Lingkungan belajar adalah segala kondisi di sekitar peserta didik yang mempengaruhi proses belajar. Lingkungan belajar meliputi lingkungan fisik, sosial, akademik, dan digital.
-</p>
-
-<ul>
-
-<li>Lingkungan Fisik</li>
-
-<li>Lingkungan Sosial</li>
-
-<li>Lingkungan Akademik dan Kultural</li>
-
-<li>Lingkungan Digital</li>
-
-</ul>
-
-<h3>2.2 Motivasi Belajar</h3>
-
-<p>
-Motivasi belajar adalah dorongan internal dan eksternal yang menyebabkan seseorang melakukan kegiatan belajar dan mempertahankan aktivitas belajar tersebut.
-</p>
-
-<h3>Indikator Motivasi Belajar</h3>
-
-<ul>
-
-<li>Hasrat dan tujuan akademik</li>
-
-<li>Kemandirian belajar</li>
-
-<li>Minat pembelajaran digital</li>
-
-<li>Orientasi prestasi</li>
-
-<li>Kreativitas belajar</li>
-
-</ul>
-
-<h2>BAB III METODOLOGI PENELITIAN</h2>
-
-<h3>3.1 Jenis Penelitian</h3>
-
-<p>
-Penelitian ini menggunakan pendekatan kuantitatif dengan desain korelasional untuk mengetahui hubungan antara lingkungan belajar dan motivasi belajar mahasiswa.
-</p>
-
-<h3>3.2 Populasi dan Sampel</h3>
-
-<p>
-Populasi penelitian adalah mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA sebanyak 172 mahasiswa.
-</p>
-
-<p>
-Sampel minimal diambil sebesar 80% dari populasi yaitu 137 responden.
-</p>
-
-<h3>3.3 Variabel Penelitian</h3>
-
-<ul>
-
-<li>Variabel X : Lingkungan Belajar</li>
-
-<li>Variabel Y : Motivasi Belajar</li>
-
-</ul>
-
-<h3>3.4 Instrumen Penelitian</h3>
-
-<p>
-Instrumen penelitian menggunakan kuesioner skala Likert 1–5.
-</p>
-
-<ul>
-
-<li>1 = Sangat Tidak Setuju</li>
-
-<li>2 = Tidak Setuju</li>
-
-<li>3 = Netral</li>
-
-<li>4 = Setuju</li>
-
-<li>5 = Sangat Setuju</li>
-
-</ul>
-
-<h2>BAB IV HASIL PENELITIAN</h2>
-
-<h3>Karakteristik Responden</h3>
-
-<table>
-
-<tr>
-<th>Jenis Kelamin</th>
-<th>Jumlah</th>
-<th>Persentase</th>
-</tr>
-
-<tr>
-<td>Laki-laki</td>
-<td>28</td>
-<td>18.67%</td>
-</tr>
-
-<tr>
-<td>Perempuan</td>
-<td>122</td>
-<td>81.33%</td>
-</tr>
-
-<tr>
-<td>Total</td>
-<td>150</td>
-<td>100%</td>
-</tr>
-
-</table>
-
-<h3>Distribusi Usia</h3>
-
-<table>
-
-<tr>
-<th>Usia</th>
-<th>Jumlah</th>
-<th>Persentase</th>
-</tr>
-
-<tr>
-<td>17</td>
-<td>1</td>
-<td>0.7%</td>
-</tr>
-
-<tr>
-<td>18</td>
-<td>5</td>
-<td>3.3%</td>
-</tr>
-
-<tr>
-<td>19</td>
-<td>82</td>
-<td>54.7%</td>
-</tr>
-
-<tr>
-<td>20</td>
-<td>59</td>
-<td>39.3%</td>
-</tr>
-
-</table>
-
-<h3>Hasil Korelasi</h3>
-
-<p>
-Koefisien korelasi Pearson sebesar <b>0.6705</b> menunjukkan hubungan kuat antara lingkungan belajar dan motivasi belajar mahasiswa.
-</p>
-
-<h3>Hasil Regresi</h3>
-
-<p>
-Persamaan regresi yang diperoleh adalah:
-</p>
-
-<p>
-<b>Y = 9.881 + 0.315X</b>
-</p>
-
-<p>
-Artinya setiap peningkatan lingkungan belajar akan meningkatkan motivasi belajar sebesar 0.315.
-</p>
-
-<h2>BAB V PENUTUP</h2>
-
-<h3>Kesimpulan</h3>
-
-<p>
-Lingkungan belajar mahasiswa berada pada kategori baik dengan nilai rata-rata 3.95, sedangkan motivasi belajar berada pada kategori tinggi dengan nilai rata-rata 4.08. Hasil penelitian menunjukkan bahwa lingkungan belajar memiliki pengaruh positif dan signifikan terhadap motivasi belajar mahasiswa.
-</p>
-
-<h3>Saran</h3>
-
-<ul>
-
-<li>Peningkatan fasilitas fisik ruang kelas</li>
-
-<li>Optimalisasi platform digital kampus</li>
-
-<li>Pengembangan metode pembelajaran inovatif</li>
-
-<li>Peningkatan kemandirian belajar mahasiswa</li>
-
-</ul>
-
-<h2>DAFTAR PUSTAKA</h2>
-
-<ul>
-
-<li>Andinie, T. (2023). Hubungan Lingkungan Pertemanan terhadap Motivasi Belajar Mahasiswa.</li>
-
-<li>Rahayu, S. (2019). Pengaruh Lingkungan Belajar terhadap Motivasi Belajar Mahasiswa.</li>
-
-<li>Salsabilah, I. (2021). Motivasi Belajar di Perguruan Tinggi.</li>
-
-<li>Sugiyono. (2019). Metode Penelitian Kuantitatif.</li>
-
-</ul>
-
+    <div class="top-bar">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek Unggulan</a>
+        <span class="verified-pill"><i class="fa-solid fa-shield-halved"></i> Terverifikasi Kementerian Hukum RI (BSrE) &amp; QRCBN</span>
+    </div>
+
+    <h1>Hak Kekayaan Intelektual (HKI) &amp; Publikasi Karya</h1>
+    <p class="subtitle">
+        Portofolio terpadu <strong>4 Surat Pencatatan Ciptaan resmi</strong> Kementerian Hukum Republik Indonesia berdasarkan <strong>UU Nomor 28 Tahun 2014 tentang Hak Cipta</strong> bersama <strong>LPPM Universitas Negeri Surabaya</strong>, dilengkapi publikasi <strong>Buku Bahan Ajar ber-QRCBN</strong> pada ekosistem inovasi pembelajaran <em>Virtual MECHSIM Laboratory</em> dan riset statistika pendidikan.
+    </p>
+
+    <div class="badge-row">
+        <span class="badge"><i class="fa-solid fa-certificate"></i> 4 Sertifikat HKI Resmi</span>
+        <span class="badge gold"><i class="fa-solid fa-award"></i> Pencipta Utama Program Komputer</span>
+        <span class="badge secondary"><i class="fa-solid fa-book-open"></i> 1 Buku Bahan Ajar (QRCBN)</span>
+        <span class="badge secondary"><i class="fa-solid fa-building-columns"></i> Pemegang Hak: LPPM UNESA</span>
+    </div>
+
+    <nav class="toc-nav" aria-label="Navigasi Cepat Karya HKI">
+        <a href="#rekap"><i class="fa-solid fa-list-check"></i> Rekap 5 Karya</a>
+        <a href="#hki-program"><i class="fa-solid fa-code"></i> HKI Program Komputer</a>
+        <a href="#hki-modul"><i class="fa-solid fa-book"></i> HKI Modul</a>
+        <a href="#hki-video"><i class="fa-solid fa-video"></i> HKI Video Microteaching</a>
+        <a href="#bahan-ajar"><i class="fa-solid fa-qrcode"></i> Buku Bahan Ajar QRCBN</a>
+        <a href="#hki-statistika"><i class="fa-solid fa-chart-column"></i> HKI Poster &amp; Statistika</a>
+    </nav>
+
+    <!-- KPI Ringkasan -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-value">4</div>
+            <div class="kpi-label">Surat Pencatatan Ciptaan</div>
+            <div class="kpi-sub">Kementerian Hukum RI (Segel BSrE)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">Pencipta 1</div>
+            <div class="kpi-label">Program Komputer</div>
+            <div class="kpi-sub">EC002026201024 · No. 001545413</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">QRCBN</div>
+            <div class="kpi-label">Buku Bahan Ajar 2026</div>
+            <div class="kpi-sub">62-11090-5390-587 · Terbit Resmi</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">20–50 Th</div>
+            <div class="kpi-label">Masa Pelindungan</div>
+            <div class="kpi-sub">UU No. 28 Tahun 2014 Hak Cipta</div>
+        </div>
+    </div>
+
+    <!-- Hero Showcase Visual -->
+    <figure class="diagram-figure js-zoomable" data-caption="Koleksi Terpadu 4 Surat Pencatatan Ciptaan HKI Kementerian Hukum RI dan Sampul Buku Bahan Ajar Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory (QRCBN 62-11090-5390-587)">
+        <div class="img-wrap">
+            <img src="img/hki_portfolio_cover.webp" alt="Koleksi 4 Sertifikat HKI Kementerian Hukum RI dan Buku Bahan Ajar Virtual MechSim Laboratory" decoding="async">
+        </div>
+        <figcaption>
+            <span>Ringkasan Visual: 4 Sertifikat HKI Kementerian Hukum RI &amp; Buku Bahan Ajar Virtual MechSim Laboratory</span>
+            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+        </figcaption>
+    </figure>
+
+    <!-- BAGIAN 1: REKAPITULASI -->
+    <section id="rekap" class="story-section">
+        <h2>1. Rekapitulasi Seluruh HKI &amp; Publikasi Tercatat</h2>
+        <p>Seluruh karya kekayaan intelektual berikut telah memperoleh bukti pencatatan legal (disegel elektronik oleh Balai Besar Sertifikasi Elektronik / BSrE BSSN dengan kode QR verifikasi keaslian) serta penerbitan bahan ajar terdaftar:</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="center">No</th>
+                        <th>Judul Karya / Ciptaan</th>
+                        <th>Jenis &amp; Nomor Resmi</th>
+                        <th>Peran Bagus</th>
+                        <th>Pemegang / Penerbit</th>
+                        <th>Tanggal &amp; Masa Berlaku</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center"><strong>1</strong></td>
+                        <td><strong>Virtual MECHSIM Laboratory: Power Flow Simulator Sistem Transmisi Manual</strong></td>
+                        <td>
+                            <span class="status-pill pill-primary"><i class="fa-solid fa-code"></i> Program Komputer</span><br>
+                            Permohonan: <code>EC002026201024</code><br>
+                            Pencatatan: <strong>001545413</strong>
+                        </td>
+                        <td><span class="status-pill pill-gold"><i class="fa-solid fa-award"></i> Pencipta 1 (Utama)</span></td>
+                        <td>LPPM-Universitas Negeri Surabaya</td>
+                        <td>15 Oktober 2026<br><small>50 Tahun (sejak 12 Okt 2026)</small></td>
+                    </tr>
+                    <tr>
+                        <td class="center"><strong>2</strong></td>
+                        <td><strong>Bahan Ajar Power Flow pada Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</strong></td>
+                        <td>
+                            <span class="status-pill pill-blue"><i class="fa-solid fa-book"></i> Modul</span><br>
+                            Permohonan: <code>EC002026201840</code><br>
+                            Pencatatan: <strong>001546999</strong>
+                        </td>
+                        <td>Pencipta 4 dari 6</td>
+                        <td>LPPM-Universitas Negeri Surabaya</td>
+                        <td>16 Oktober 2026<br><small>50 Tahun (sejak 12 Okt 2026)</small></td>
+                    </tr>
+                    <tr>
+                        <td class="center"><strong>3</strong></td>
+                        <td><strong>Video Microteaching Digital Pembelajaran Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</strong></td>
+                        <td>
+                            <span class="status-pill pill-green"><i class="fa-solid fa-video"></i> Karya Siaran Video</span><br>
+                            Permohonan: <code>EC002026180724</code><br>
+                            Pencatatan: <strong>001503491</strong>
+                        </td>
+                        <td>Pencipta 4 dari 5</td>
+                        <td>LPPM - Universitas Negeri Surabaya</td>
+                        <td>23 September 2026<br><small>20 Tahun (sejak 23 Sep 2026)</small></td>
+                    </tr>
+                    <tr>
+                        <td class="center"><strong>4</strong></td>
+                        <td><strong>Bahan Ajar: Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory</strong></td>
+                        <td>
+                            <span class="status-pill pill-gold"><i class="fa-solid fa-qrcode"></i> Buku Bahan Ajar</span><br>
+                            Kode QRCBN: <strong>62-11090-5390-587</strong>
+                        </td>
+                        <td>Penyusun 2 dari 4</td>
+                        <td>Penerbit Ponpes Jagad 'Alimussirry</td>
+                        <td>Tahun Ajaran 2026<br><small>Terbitan Resmi</small></td>
+                    </tr>
+                    <tr>
+                        <td class="center"><strong>5</strong></td>
+                        <td><strong>Pengaruh Lingkungan Belajar Fisik, Akademik, dan Digital Terhadap Motivasi Mahasiswa</strong></td>
+                        <td>
+                            <span class="status-pill pill-primary"><i class="fa-solid fa-chart-column"></i> Poster</span><br>
+                            Permohonan: <code>EC002025219928</code><br>
+                            Pencatatan: <strong>001060188</strong>
+                        </td>
+                        <td>Pencipta 2 (dkk)</td>
+                        <td>LPPM Unesa</td>
+                        <td>18 Desember 2025<br><small>50 Tahun (sejak 18 Des 2025)</small></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 1. Daftar Lengkap 4 Surat Pencatatan Ciptaan HKI Kementerian Hukum RI dan 1 Publikasi Buku Bahan Ajar Ber-QRCBN</div>
+    </section>
+
+    <!-- BAGIAN 2: KLASTER HKI VIRTUAL MECHSIM LABORATORY (2026) -->
+    <section id="hki-mechsim" class="story-section">
+        <h2>2. Klaster HKI Ekosistem Virtual MECHSIM Laboratory (2026)</h2>
+        <p>Pengembangan platform pembelajaran teknik otomotif <strong>Virtual MECHSIM Laboratory</strong> tidak berhenti pada perangkat lunak semata, melainkan diwujudkan sebagai ekosistem inovasi pendidikan lengkap yang dilindungi oleh <strong>3 sertifikat HKI Kementerian Hukum RI sekaligus</strong> (Program Komputer, Modul Bahan Ajar, dan Karya Siaran Video Microteaching) serta 1 buku bahan ajar terbit ber-QRCBN.</p>
+
+        <!-- HKI 1: PROGRAM KOMPUTER -->
+        <article id="hki-program" class="hki-card featured">
+            <div class="hki-card-header">
+                <div>
+                    <span class="status-pill pill-gold" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-award"></i> HKI #1 · Pencipta Utama (Pertama)</span>
+                    <h3 class="hki-card-title">Virtual MECHSIM Laboratory: Power Flow Simulator Sistem Transmisi Manual</h3>
+                    <div class="hki-code-row">
+                        <span class="code-chip"><i class="fa-solid fa-hashtag"></i> Permohonan: EC002026201024</span>
+                        <span class="code-chip"><i class="fa-solid fa-stamp"></i> Pencatatan: 001545413</span>
+                    </div>
+                </div>
+                <span class="status-pill pill-primary"><i class="fa-solid fa-code"></i> Program Komputer</span>
+            </div>
+
+            <div class="hki-split">
+                <div class="cert-scan-box js-zoomable" data-caption="Surat Pencatatan Ciptaan Program Komputer EC002026201024 (No. Pencatatan 001545413) — Pencipta Utama: Bagus Dwi Cahya Putra">
+                    <img src="img/hki_mechsim_program.webp" alt="Scan Sertifikat HKI Program Komputer Virtual MECHSIM Laboratory EC002026201024" decoding="async" loading="lazy">
+                    <div class="cert-scan-footer">
+                        <span>Scan Resmi Halaman 1</span>
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p>Ciptaan perangkat lunak simulator interaktif <strong>Power Flow Sistem Transmisi Manual</strong> berbasis web yang memvisualisasikan aliran daya, rasio gigi (<em>gear ratio</em>), torsi, kecepatan, dan mekanisme perpindahan gigi secara digital untuk mendukung praktikum teknik kendaraan bermotor secara jarak jauh maupun tatap muka.</p>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-label">Tanggal Permohonan</div>
+                            <div class="meta-val">15 Oktober 2026</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Diumumkan Pertama Kali</div>
+                            <div class="meta-val">12 Oktober 2026, di Kota Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pemegang Hak Cipta</div>
+                            <div class="meta-val">LPPM-Universitas Negeri Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Jangka Waktu Pelindungan</div>
+                            <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Instansi &amp; Pejabat Penandatangan</div>
+                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Dasar Hukum &amp; Validasi</div>
+                            <div class="meta-val">Pasal 72 UU No. 28/2014 · Segel Elektronik BSrE BSSN</div>
+                        </div>
+                    </div>
+
+                    <div class="creators-box">
+                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (6 Orang)</div>
+                        <div class="creator-tags">
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 1. Bagus Dwi Cahya Putra</span>
+                            <span class="creator-tag">2. Ivan Syahputra</span>
+                            <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
+                            <span class="creator-tag">4. Muhammad Amirul Nazri</span>
+                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
+                            <span class="creator-tag">6. Ir. Wahyu Dwi Kurniawan, S.Pd., M.Pd.</span>
+                        </div>
+                    </div>
+
+                    <div class="action-btn-wrap">
+                        <a href="SuratCiptaan_EC002026201024.pdf" target="_blank" rel="noopener noreferrer" class="btn-action">
+                            <i class="fa-solid fa-file-pdf"></i> Buka Sertifikat Resmi (PDF + Lampiran)
+                        </a>
+                        <a href="Mechsim.html" class="btn-action btn-outline">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Proyek Virtual MechSim
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- HKI 2: MODUL BAHAN AJAR -->
+        <article id="hki-modul" class="hki-card">
+            <div class="hki-card-header">
+                <div>
+                    <span class="status-pill pill-blue" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-book"></i> HKI #2 · Ciptaan Modul Pembelajaran</span>
+                    <h3 class="hki-card-title">Bahan Ajar Power Flow pada Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</h3>
+                    <div class="hki-code-row">
+                        <span class="code-chip"><i class="fa-solid fa-hashtag"></i> Permohonan: EC002026201840</span>
+                        <span class="code-chip"><i class="fa-solid fa-stamp"></i> Pencatatan: 001546999</span>
+                    </div>
+                </div>
+                <span class="status-pill pill-blue"><i class="fa-solid fa-book-open"></i> Modul</span>
+            </div>
+
+            <div class="hki-split">
+                <div class="cert-scan-box js-zoomable" data-caption="Surat Pencatatan Ciptaan Modul EC002026201840 (No. Pencatatan 001546999) — Bahan Ajar Power Flow Berbasis Virtual MECHSIM Laboratory">
+                    <img src="img/hki_mechsim_modul.webp" alt="Scan Sertifikat HKI Modul Bahan Ajar Virtual MECHSIM Laboratory EC002026201840" decoding="async" loading="lazy">
+                    <div class="cert-scan-footer">
+                        <span>Scan Resmi Halaman 1</span>
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p>Modul pembelajaran terstruktur yang mengintegrasikan penjelasan teoritis aliran daya (<em>power flow</em>) sistem transmisi manual dengan panduan praktikum digital pada <em>Virtual MECHSIM Laboratory</em> dan pengamatan langsung pada unit trainer transmisi manual.</p>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-label">Tanggal Permohonan</div>
+                            <div class="meta-val">16 Oktober 2026</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Diumumkan Pertama Kali</div>
+                            <div class="meta-val">12 Oktober 2026, di Kota Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pemegang Hak Cipta</div>
+                            <div class="meta-val">LPPM-Universitas Negeri Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Jangka Waktu Pelindungan</div>
+                            <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pejabat Penandatangan</div>
+                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Dasar Hukum &amp; Validasi</div>
+                            <div class="meta-val">Pasal 72 UU No. 28/2014 · Segel Elektronik BSrE BSSN</div>
+                        </div>
+                    </div>
+
+                    <div class="creators-box">
+                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (6 Orang)</div>
+                        <div class="creator-tags">
+                            <span class="creator-tag">1. Muhammad Amirul Nazri</span>
+                            <span class="creator-tag">2. Rizkyan Ardiya Lutfiansyah</span>
+                            <span class="creator-tag">3. Ivan Syahputra</span>
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 4. Bagus Dwi Cahya Putra</span>
+                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
+                            <span class="creator-tag">6. Ir. Wahyu Dwi Kurniawan, S.Pd., M.Pd.</span>
+                        </div>
+                    </div>
+
+                    <div class="action-btn-wrap">
+                        <a href="SuratCiptaan_EC002026201840.pdf" target="_blank" rel="noopener noreferrer" class="btn-action">
+                            <i class="fa-solid fa-file-pdf"></i> Buka Sertifikat Resmi (PDF + Lampiran)
+                        </a>
+                        <a href="#bahan-ajar" class="btn-action btn-outline">
+                            <i class="fa-solid fa-qrcode"></i> Lihat Terbitan Buku QRCBN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- HKI 3: KARYA SIARAN VIDEO -->
+        <article id="hki-video" class="hki-card">
+            <div class="hki-card-header">
+                <div>
+                    <span class="status-pill pill-green" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-video"></i> HKI #3 · Ciptaan Media Microteaching Digital</span>
+                    <h3 class="hki-card-title">Video Microteaching Digital Pembelajaran Sistem Transmisi Manual Berbasis Virtual MECHSIM Laboratory</h3>
+                    <div class="hki-code-row">
+                        <span class="code-chip"><i class="fa-solid fa-hashtag"></i> Permohonan: EC002026180724</span>
+                        <span class="code-chip"><i class="fa-solid fa-stamp"></i> Pencatatan: 001503491</span>
+                    </div>
+                </div>
+                <span class="status-pill pill-green"><i class="fa-solid fa-film"></i> Karya Siaran Video</span>
+            </div>
+
+            <div class="hki-split">
+                <div class="cert-scan-box js-zoomable" data-caption="Surat Pencatatan Ciptaan Karya Siaran Video EC002026180724 (No. Pencatatan 001503491) — Video Microteaching Digital Virtual MECHSIM Laboratory">
+                    <img src="img/hki_mechsim_video.webp" alt="Scan Sertifikat HKI Karya Siaran Video Microteaching Virtual MECHSIM Laboratory EC002026180724" decoding="async" loading="lazy">
+                    <div class="cert-scan-footer">
+                        <span>Scan Resmi Halaman 1</span>
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p>Karya siaran video <em>microteaching</em> digital yang mendemonstrasikan strategi pengajaran dan praktik pembelajaran interaktif sistem transmisi manual memanfaatkan media simulasi <em>Virtual MECHSIM Laboratory</em> di lingkungan pendidikan vokasi dan perguruan tinggi.</p>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-label">Tanggal Permohonan</div>
+                            <div class="meta-val">23 September 2026</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Diumumkan Pertama Kali</div>
+                            <div class="meta-val">23 September 2026, di Kota Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pemegang Hak Cipta</div>
+                            <div class="meta-val">LPPM - Universitas Negeri Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Jangka Waktu Pelindungan</div>
+                            <div class="meta-val">20 Tahun sejak pertama kali disiarkan</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pejabat Penandatangan</div>
+                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Dasar Hukum &amp; Validasi</div>
+                            <div class="meta-val">Pasal 72 UU No. 28/2014 · Segel Elektronik BSrE BSSN</div>
+                        </div>
+                    </div>
+
+                    <div class="creators-box">
+                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (5 Orang)</div>
+                        <div class="creator-tags">
+                            <span class="creator-tag">1. Ivan Syahputra</span>
+                            <span class="creator-tag">2. Muhammad Amirul Nazri</span>
+                            <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 4. Bagus Dwi Cahya Putra</span>
+                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
+                        </div>
+                    </div>
+
+                    <div class="action-btn-wrap">
+                        <a href="SuratCiptaan_EC002026180724.pdf" target="_blank" rel="noopener noreferrer" class="btn-action">
+                            <i class="fa-solid fa-file-pdf"></i> Buka Sertifikat Resmi (PDF + Lampiran)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- BAGIAN 3: BUKU BAHAN AJAR BER-QRCBN -->
+    <section id="bahan-ajar" class="story-section">
+        <h2>3. Publikasi Buku Bahan Ajar Ber-QRCBN (2026)</h2>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Sampul Penuh (Depan, Punggung, dan Belakang) Buku Bahan Ajar: Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory — Penerbit Ponpes Jagad 'Alimussirry, QRCBN 62-11090-5390-587">
+            <div class="img-wrap" style="background: #f3f6fa;">
+                <img src="img/hki_bahan_ajar.webp" alt="Sampul Buku Bahan Ajar Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory QRCBN 62-11090-5390-587" decoding="async" loading="lazy">
+            </div>
+            <figcaption>
+                <span>Sampul Penuh Buku Bahan Ajar (Depan, Punggung &amp; Belakang) — QRCBN 62-11090-5390-587</span>
+                <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar</span>
+            </figcaption>
+        </figure>
+
+        <div class="hki-card">
+            <div class="hki-card-header">
+                <div>
+                    <span class="status-pill pill-gold" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-book-open"></i> Publikasi Bahan Ajar Terdaftar</span>
+                    <h3 class="hki-card-title">Bahan Ajar: Sistem Transmisi Manual Berbasis Virtual MechSim Laboratory</h3>
+                    <div class="hki-code-row">
+                        <span class="code-chip"><i class="fa-solid fa-qrcode"></i> QRCBN: 62-11090-5390-587</span>
+                        <span class="code-chip"><i class="fa-solid fa-calendar-check"></i> Tahun Ajaran 2026</span>
+                    </div>
+                </div>
+                <span class="status-pill pill-gold">Penerbit Ponpes Jagad 'Alimussirry</span>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Subjudul Fokus Materi</div>
+                    <div class="meta-val">Power Flow, Gear Ratio, Torsi, dan Kecepatan melalui Simulasi Digital dan Observasi Trainer Transmisi Manual</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Penerbit</div>
+                    <div class="meta-val">Penerbit Ponpes Jagad 'Alimussirry</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Kode Registrasi Buku</div>
+                    <div class="meta-val">QRCBN 62-11090-5390-587</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Keterkaitan HKI</div>
+                    <div class="meta-val">Terintegrasi dengan HKI Modul (001546999) &amp; Program Komputer (001545413)</div>
+                </div>
+            </div>
+
+            <div class="creators-box">
+                <div class="creators-title"><i class="fa-solid fa-pen-nib"></i> Tim Penyusun Bahan Ajar (4 Orang)</div>
+                <div class="creator-tags">
+                    <span class="creator-tag">1. Ivan Syahputra</span>
+                    <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 2. Bagus Dwi Cahya Putra</span>
+                    <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
+                    <span class="creator-tag">4. Muhammad Amirul Nazri</span>
+                </div>
+            </div>
+
+            <h3>Sinopsis &amp; Cakupan Pembelajaran</h3>
+            <p>Bahan ajar ini disusun sebagai sumber belajar yang komprehensif untuk mendukung proses pembelajaran tentang sistem transmisi manual pada kendaraan bermotor dengan memanfaatkan teknologi digital melalui <em>Virtual MechSim Laboratory</em>. Materi yang disajikan mencakup konsep dasar sistem transmisi manual, aliran daya (<em>power flow</em>), perhitungan rasio gigi (<em>gear ratio</em>), torsi, dan kecepatan, serta analisis kinerja sistem transmisi melalui simulasi digital dan observasi trainer transmisi manual.</p>
+            <p style="margin-bottom:0;">Dirancang agar peserta didik memahami prinsip kerja, komponen, dan mekanisme perpindahan gigi secara mendalam melalui kombinasi pembelajaran teoritis, simulasi virtual, dan pengamatan langsung pada trainer—dilengkapi ilustrasi, gambar, tabel, langkah kerja, serta latihan soal guna mengembangkan kompetensi kognitif, psikomotorik, dan sikap profesional di bidang teknik kendaraan yang siap menghadapi kebutuhan industri otomotif masa depan.</p>
+        </div>
+    </section>
+
+    <!-- BAGIAN 4: HKI POSTER & LAPORAN PENELITIAN STATISTIKA (2025) -->
+    <section id="hki-statistika" class="story-section">
+        <h2>4. HKI Poster &amp; Laporan Penelitian Statistika (2025)</h2>
+
+        <article class="hki-card">
+            <div class="hki-card-header">
+                <div>
+                    <span class="status-pill pill-primary" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-chart-column"></i> HKI #4 · Riset Statistika Pendidikan</span>
+                    <h3 class="hki-card-title">Pengaruh Lingkungan Belajar Fisik, Akademik, dan Digital Terhadap Motivasi Mahasiswa</h3>
+                    <div class="hki-code-row">
+                        <span class="code-chip"><i class="fa-solid fa-hashtag"></i> Permohonan: EC002025219928</span>
+                        <span class="code-chip"><i class="fa-solid fa-stamp"></i> Pencatatan: 001060188</span>
+                    </div>
+                </div>
+                <span class="status-pill pill-primary"><i class="fa-solid fa-image"></i> Poster</span>
+            </div>
+
+            <div class="hki-split">
+                <div class="cert-scan-box js-zoomable" data-caption="Surat Pencatatan Ciptaan Poster EC002025219928 (No. Pencatatan 001060188) — Pengaruh Lingkungan Belajar Fisik, Akademik, dan Digital Terhadap Motivasi Mahasiswa">
+                    <img src="img/hki full.webp" alt="Scan Sertifikat HKI Poster Penelitian Statistika EC002025219928" decoding="async" loading="lazy">
+                    <div class="cert-scan-footer">
+                        <span>Scan Resmi Halaman 1</span>
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p>Karya poster ilmiah dan laporan penelitian kuantitatif korelasional yang menganalisis pengaruh lingkungan belajar (fisik, sosial, akademik, dan digital) terhadap motivasi belajar mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 Universitas Negeri Surabaya.</p>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-label">Tanggal Permohonan</div>
+                            <div class="meta-val">18 Desember 2025</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Diumumkan Pertama Kali</div>
+                            <div class="meta-val">18 Desember 2025, di Kota Surabaya</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pemegang Hak Cipta</div>
+                            <div class="meta-val">LPPM Unesa</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Jangka Waktu Pelindungan</div>
+                            <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pejabat Penandatangan</div>
+                            <div class="meta-val">Agung Damarsasongko, S.H., M.H. — Direktur Hak Cipta dan Desain Industri</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Pencipta Tercatat</div>
+                            <div class="meta-val">Helmi Rifqi Nasrullah Sukaton, <strong>Bagus Dwi Cahya Putra</strong> dkk</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-highlight-grid">
+                        <div class="stat-box">
+                            <div class="num">150</div>
+                            <div class="lbl">Responden (dari 172 Populasi)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="num">r = 0,6705</div>
+                            <div class="lbl">Korelasi Pearson (Hubungan Kuat)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="num">Y = 9,881 + 0,315X</div>
+                            <div class="lbl">Persamaan Regresi Linear</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Naskah Lengkap Laporan Statistika (Dipertahankan 100%) -->
+            <details class="report-details" open>
+                <summary>
+                    <span><i class="fa-solid fa-file-lines"></i> Naskah Lengkap Laporan Penelitian Statistika (BAB I – BAB V &amp; Daftar Pustaka)</span>
+                    <span class="toggle-label">Buka / Tutup</span>
+                </summary>
+
+                <h3>BAB I — Pendahuluan</h3>
+                <p><strong>1.1 Latar Belakang:</strong> Lingkungan belajar merupakan salah satu faktor eksternal yang sangat berpengaruh terhadap kualitas proses dan hasil belajar mahasiswa. Lingkungan belajar tidak hanya terbatas pada aspek fisik seperti ruang kelas yang nyaman, pencahayaan yang memadai, dan fasilitas belajar yang lengkap, tetapi juga mencakup lingkungan sosial, dukungan akademik, serta kemudahan akses terhadap fasilitas digital yang mendukung pembelajaran.</p>
+                <p>Motivasi belajar menjadi faktor internal yang menentukan keberhasilan proses pembelajaran. Motivasi berfungsi sebagai pendorong mahasiswa untuk berusaha lebih keras dalam memahami materi akademik dan mencapai tujuan belajar. Universitas Negeri Surabaya menyediakan berbagai fasilitas belajar baik fisik maupun digital sehingga menarik untuk diteliti apakah lingkungan belajar tersebut berpengaruh terhadap motivasi belajar mahasiswa.</p>
+
+                <p><strong>1.2 Rumusan Masalah:</strong></p>
+                <ol>
+                    <li>Bagaimana gambaran lingkungan belajar mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA?</li>
+                    <li>Bagaimana tingkat motivasi belajar mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA?</li>
+                    <li>Apakah terdapat pengaruh antara lingkungan belajar terhadap motivasi belajar mahasiswa?</li>
+                </ol>
+
+                <p><strong>1.3 Tujuan Penelitian:</strong></p>
+                <ol>
+                    <li>Mendeskripsikan lingkungan belajar mahasiswa.</li>
+                    <li>Mendeskripsikan motivasi belajar mahasiswa.</li>
+                    <li>Menganalisis pengaruh lingkungan belajar terhadap motivasi belajar.</li>
+                </ol>
+
+                <p><strong>1.4 Manfaat Penelitian:</strong></p>
+                <ul>
+                    <li><strong>Manfaat Teoritis:</strong> Menambah referensi mengenai hubungan lingkungan belajar dan motivasi belajar serta menjadi dasar penelitian selanjutnya.</li>
+                    <li><strong>Manfaat Praktis:</strong> Bagi mahasiswa sebagai refleksi belajar, bagi dosen sebagai bahan evaluasi pembelajaran, dan bagi peneliti sebagai referensi penelitian lanjutan.</li>
+                </ul>
+
+                <h3>BAB II — Kajian Pustaka</h3>
+                <p><strong>2.1 Lingkungan Belajar:</strong> Segala kondisi di sekitar peserta didik yang mempengaruhi proses belajar, meliputi: Lingkungan Fisik, Lingkungan Sosial, Lingkungan Akademik dan Kultural, serta Lingkungan Digital.</p>
+                <p><strong>2.2 Motivasi Belajar:</strong> Dorongan internal dan eksternal yang menyebabkan seseorang melakukan kegiatan belajar dan mempertahankan aktivitas belajar tersebut, dengan indikator: hasrat dan tujuan akademik, kemandirian belajar, minat pembelajaran digital, orientasi prestasi, serta kreativitas belajar.</p>
+
+                <h3>BAB III — Metodologi Penelitian</h3>
+                <p>Penelitian ini menggunakan pendekatan kuantitatif dengan desain korelasional untuk mengetahui hubungan antara <strong>Variabel X (Lingkungan Belajar)</strong> dan <strong>Variabel Y (Motivasi Belajar)</strong>. Populasi penelitian adalah mahasiswa Prodi Pendidikan Ekonomi Angkatan 2024 UNESA sebanyak <strong>172 mahasiswa</strong> dengan sampel minimal 80% (137 responden) dan realisasi <strong>150 responden</strong> menggunakan instrumen kuesioner skala Likert 1–5 (1 = Sangat Tidak Setuju hingga 5 = Sangat Setuju).</p>
+
+                <h3>BAB IV — Hasil Penelitian</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <thead>
+                            <tr>
+                                <th>Jenis Kelamin</th>
+                                <th class="center">Jumlah</th>
+                                <th class="center">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Laki-laki</td><td class="center">28</td><td class="center">18.67%</td></tr>
+                            <tr><td>Perempuan</td><td class="center">122</td><td class="center">81.33%</td></tr>
+                            <tr><td><strong>Total</strong></td><td class="center"><strong>150</strong></td><td class="center"><strong>100%</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-caption">Tabel 2. Karakteristik Responden Berdasarkan Jenis Kelamin</div>
+
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <thead>
+                            <tr>
+                                <th>Usia (Tahun)</th>
+                                <th class="center">Jumlah</th>
+                                <th class="center">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>17</td><td class="center">1</td><td class="center">0.7%</td></tr>
+                            <tr><td>18</td><td class="center">5</td><td class="center">3.3%</td></tr>
+                            <tr><td>19</td><td class="center">82</td><td class="center">54.7%</td></tr>
+                            <tr><td>20</td><td class="center">59</td><td class="center">39.3%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-caption">Tabel 3. Distribusi Usia Responden</div>
+
+                <p><strong>Hasil Korelasi &amp; Regresi:</strong> Koefisien korelasi Pearson sebesar <strong>0.6705</strong> menunjukkan hubungan kuat antara lingkungan belajar dan motivasi belajar mahasiswa. Persamaan regresi yang diperoleh adalah <strong>Y = 9.881 + 0.315X</strong>, artinya setiap peningkatan lingkungan belajar akan meningkatkan motivasi belajar sebesar <strong>0.315</strong>.</p>
+
+                <h3>BAB V — Penutup &amp; Daftar Pustaka</h3>
+                <p><strong>Kesimpulan:</strong> Lingkungan belajar mahasiswa berada pada kategori baik dengan nilai rata-rata <strong>3.95</strong>, sedangkan motivasi belajar berada pada kategori tinggi dengan nilai rata-rata <strong>4.08</strong>. Hasil penelitian menunjukkan bahwa lingkungan belajar memiliki pengaruh positif dan signifikan terhadap motivasi belajar mahasiswa.</p>
+                <p><strong>Saran:</strong> Peningkatan fasilitas fisik ruang kelas, optimalisasi platform digital kampus, pengembangan metode pembelajaran inovatif, dan peningkatan kemandirian belajar mahasiswa.</p>
+                <p><strong>Daftar Pustaka:</strong></p>
+                <ul style="margin-bottom:0;">
+                    <li>Andinie, T. (2023). <em>Hubungan Lingkungan Pertemanan terhadap Motivasi Belajar Mahasiswa</em>.</li>
+                    <li>Rahayu, S. (2019). <em>Pengaruh Lingkungan Belajar terhadap Motivasi Belajar Mahasiswa</em>.</li>
+                    <li>Salsabilah, I. (2021). <em>Motivasi Belajar di Perguruan Tinggi</em>.</li>
+                    <li>Sugiyono. (2019). <em>Metode Penelitian Kuantitatif</em>.</li>
+                </ul>
+            </details>
+        </article>
+    </section>
+
+    <div class="bottom-nav">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek Unggulan</a>
+        <a href="#top" class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Ke Atas</a>
+    </div>
 </div>
 
-<script>
-window.addEventListener('load', function() {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add('fade-out');
-            setTimeout(() => { preloader.remove(); }, 600);
-        }, 700);
-    }
-});
-</script>
+<!-- Lightbox Zoom Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Sertifikat dan Sampul">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
 
+<script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+<script>
+// 1. Three.js 3D Animated Crimson Wave Background (deferred & battery-friendly)
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('bg3d-hki');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!container || !window.THREE || reducedMotion) return;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+    camera.position.set(0, 0, 900);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    const ambient = new THREE.AmbientLight(0xffe6e6, 0.6);
+    scene.add(ambient);
+    const dir1 = new THREE.DirectionalLight(0xff8a80, 0.75);
+    dir1.position.set(-400, 500, 800);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xff1744, 0.55);
+    dir2.position.set(500, -300, 600);
+    scene.add(dir2);
+
+    const geometry = new THREE.PlaneGeometry(1800, 1100, 60, 40);
+    const material = new THREE.MeshPhongMaterial({
+        color: 0x3a0000,
+        emissive: 0x1a0000,
+        shininess: 40,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide
+    });
+    const wave = new THREE.Mesh(geometry, material);
+    wave.rotation.x = -0.25;
+    scene.add(wave);
+
+    const pos = geometry.attributes.position.array;
+    const base = pos.slice();
+    let t = 0;
+    let rafId = null;
+    function animate() {
+        if (document.hidden) { rafId = null; return; }
+        rafId = requestAnimationFrame(animate);
+        t += 0.005;
+        for (let i = 0; i < pos.length; i += 3) {
+            const x = base[i];
+            const y = base[i + 1];
+            pos[i + 2] = Math.sin(x * 0.003 + t) * 18 + Math.cos(y * 0.004 + t * 1.2) * 14;
+        }
+        geometry.attributes.position.needsUpdate = true;
+        scene.rotation.y += 0.0006;
+        renderer.render(scene, camera);
+    }
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rafId === null) animate();
+    });
+    window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+    animate();
+});
+
+// 2. Entry Preloader & Failsafe
+(function () {
+    let hidden = false;
+    function hidePreloader() {
+        if (hidden) return;
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        hidden = true;
+        preloader.classList.add('fade-out');
+        setTimeout(function () {
+            try { preloader.remove(); } catch (e) {}
+        }, 600);
+    }
+    window.addEventListener('load', function () {
+        setTimeout(hidePreloader, 700);
+    });
+    setTimeout(hidePreloader, 3500);
+})();
+
+// 3. Smooth Scroll Reveal
+(function () {
+    const sections = document.querySelectorAll('.story-section');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06 });
+        sections.forEach(function (sec) { io.observe(sec); });
+    } else {
+        sections.forEach(function (sec) { sec.classList.add('visible'); });
+    }
+})();
+
+// 4. Efek Keluar Smooth kembali ke index.html#projects
+(function () {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    document.querySelectorAll('.js-exit-project').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            e.preventDefault();
+            try { sessionStorage.setItem('hasVisited', 'true'); } catch (err) {}
+            document.body.classList.add('page-exit');
+            setTimeout(function () {
+                window.location.href = href;
+            }, 240);
+        });
+    });
+    window.addEventListener('pageshow', function () {
+        document.body.classList.remove('page-exit');
+    });
+})();
+
+// 5. Lightbox Zoom untuk Sertifikat HKI & Sampul Bahan Ajar
+(function () {
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+    if (!lightbox || !lbImg) return;
+
+    function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbCap.textContent = caption || alt || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.js-zoomable').forEach(function (el) {
+        el.addEventListener('click', function () {
+            const img = el.querySelector('img');
+            if (!img) return;
+            const src = img.currentSrc || img.src;
+            openLightbox(src, img.alt, el.getAttribute('data-caption'));
+        });
+    });
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+})();
+</script>
 </body>
 </html>

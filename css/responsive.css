@@ -179,27 +179,65 @@ section {
 
 .project-grid {
     gap: clamp(1.25rem, 4vw, 2.5rem);
+    align-items: stretch;
 }
 
 .project-card {
     max-width: min(330px, 100%);
+    display: flex;
+    flex-direction: column;
 }
 
 .project-img {
-    height: clamp(160px, 40vw, 220px);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.project-img picture {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .project-info {
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: clamp(1rem, 3vw, 1.4rem);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .project-info h3 {
-    font-size: clamp(0.95rem, 2.8vw, 1.125rem);
+    margin: 0 0 0.65rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+    line-height: 1.35;
+    min-height: 2.7em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-info p {
-    font-size: clamp(0.8rem, 2.2vw, 0.9rem);
-    margin-bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+    font-size: clamp(0.8rem, 2.1vw, 0.88rem);
+    line-height: 1.6;
+    margin: 0 0 1.2rem;
+    min-height: 8em;
+}
+
+.project-info a {
+    margin-top: auto;
+    align-self: flex-start;
 }
 
 .contact-wrapper {
@@ -534,6 +572,10 @@ pre {
 
     .project-card {
         width: 100%;
+    }
+    .project-info h3,
+    .project-info p {
+        min-height: auto;
     }
 
     .logout-btn {

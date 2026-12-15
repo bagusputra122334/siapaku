@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMAGANG – Sistem Informasi Magang Terpadu Kabupaten Tuban</title>
+<link rel="icon" type="image/png" href="img/br.png">
+<meta name="description" content="SIMAGANG (pemdi.tubankab.go.id/simagang): Sistem Informasi Magang Terpadu Lintas OPD Pemerintah Kabupaten Tuban terintegrasi Modul E-Mentoring Adaptif, 5-Tier Laravel Architecture, 260/260 PHPUnit Passed, dan Remediasi Pentest BSSN.">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+<style>
+    :root {
+        --primary: #B22222;
+        --primary-dark: #8B0000;
+        --primary-light: #FF4D4D;
+        --text: #222;
+        --text-light: #444;
+        --radius-sm: clamp(8px, 2vw, 12px);
+        --radius-md: clamp(10px, 2.5vw, 18px);
+        --radius-lg: clamp(14px, 3.5vw, 24px);
+    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: transparent;
+        margin: 0;
+        line-height: 1.68;
+        color: #222;
+        overflow-x: hidden;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: opacity 0.25s ease;
+    }
+    body.page-exit { opacity: 0; }
+    * { box-sizing: border-box; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    #bg3d-simagang {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 20% 10%, rgba(255,235,238,0.92) 0%, rgba(255,255,255,0.72) 42%, rgba(255,255,255,0.22) 62%),
+            linear-gradient(135deg, rgba(178,34,34,0.12), rgba(255,77,77,0.08) 60%, rgba(178,34,34,0.12));
+    }
+
+    .container {
+        max-width: 980px;
+        margin: clamp(12px, 3vw, 40px) auto;
+        background: rgba(255, 255, 255, 0.92);
+        padding: clamp(1rem, 4vw, 2.5rem);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        width: min(980px, calc(100% - clamp(0.7rem, 4vw, 2rem)));
+    }
+
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: clamp(1rem, 3.5vw, 1.8rem);
+    }
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(5px, 1vw, 8px);
+        text-decoration: none;
+        color: #B22222;
+        font-weight: 600;
+        transition: 0.3s;
+        background: rgba(178, 34, 34, 0.1);
+        padding: clamp(0.45rem, 1.8vw, 0.65rem) clamp(0.85rem, 2.8vw, 1.15rem);
+        border-radius: var(--radius-sm);
+        font-size: clamp(0.75rem, 2.3vw, 0.95rem);
+        min-height: 40px;
+    }
+    .back-btn:hover {
+        transform: translateX(-5px);
+        background: rgba(178, 34, 34, 0.2);
+    }
+
+    .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        font-size: clamp(0.72rem, 2.1vw, 0.85rem);
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .live-pill:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(6, 95, 70, 0.18);
+    }
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        display: inline-block;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: clamp(0.5rem, 1.8vw, 0.9rem);
+        margin-top: clamp(0.3rem, 1.5vw, 0.7rem);
+        color: #B22222;
+        font-size: clamp(1.35rem, 5.2vw, 2.35rem);
+        line-height: 1.25;
+    }
+    .subtitle {
+        text-align: center;
+        font-size: clamp(0.82rem, 2.5vw, 1rem);
+        color: #555;
+        margin-bottom: clamp(1rem, 3.2vw, 1.7rem);
+        line-height: 1.6;
+    }
+
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.4rem, 1.4vw, 0.65rem);
+        margin-bottom: clamp(1.2rem, 3.2vw, 1.9rem);
+    }
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #B22222;
+        color: white;
+        padding: clamp(0.25rem, 1vw, 0.38rem) clamp(0.7rem, 2vw, 1rem);
+        border-radius: 999px;
+        font-size: clamp(0.7rem, 2.1vw, 0.85rem);
+        font-weight: 600;
+    }
+    .badge.dark { background: #8B0000; }
+    .badge.green { background: #166534; }
+    .badge.navy { background: #1e3a8a; }
+
+    .story-section {
+        margin-bottom: clamp(1.8rem, 6vw, 3.6rem);
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .story-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        color: #8B0000;
+        border-left: clamp(3px, 0.8vw, 5px) solid #B22222;
+        padding-left: clamp(0.6rem, 2.5vw, 1rem);
+        margin-bottom: clamp(0.8rem, 2.8vw, 1.4rem);
+        margin-top: clamp(1.1rem, 3.8vw, 1.9rem);
+        font-size: clamp(1.08rem, 3.8vw, 1.72rem);
+        line-height: 1.3;
+    }
+    h3 {
+        font-size: clamp(0.95rem, 2.9vw, 1.24rem);
+        line-height: 1.35;
+        margin-top: clamp(1rem, 3vw, 1.55rem);
+        margin-bottom: clamp(0.45rem, 1.6vw, 0.8rem);
+        color: #222;
+    }
+    h4 {
+        font-size: clamp(0.86rem, 2.5vw, 1.04rem);
+        line-height: 1.4;
+        margin-top: clamp(0.7rem, 2vw, 1.1rem);
+        margin-bottom: clamp(0.35rem, 1.2vw, 0.65rem);
+        color: #8B0000;
+        font-weight: 600;
+    }
+    p {
+        font-size: clamp(0.82rem, 2.5vw, 1.02rem);
+        line-height: 1.72;
+        margin-bottom: clamp(0.55rem, 1.8vw, 1rem);
+        text-align: justify;
+    }
+    .narrative-text {
+        font-size: clamp(0.84rem, 2.5vw, 1.05rem);
+        color: #3d3d3d;
+        margin-bottom: clamp(0.8rem, 2.6vw, 1.35rem);
+        line-height: 1.74;
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: clamp(0.6rem, 2vw, 1rem);
+        margin: clamp(1rem, 3vw, 1.6rem) 0;
+    }
+    .kpi-card {
+        background: linear-gradient(135deg, #fff6f6 0%, #ffffff 100%);
+        border: 1px solid rgba(178, 34, 34, 0.15);
+        border-radius: var(--radius-md);
+        padding: clamp(0.8rem, 2.4vw, 1.15rem);
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(178, 34, 34, 0.06);
+    }
+    .kpi-num {
+        font-size: clamp(1.25rem, 4vw, 1.75rem);
+        font-weight: 700;
+        color: #B22222;
+        line-height: 1.2;
+        margin-bottom: 0.25rem;
+    }
+    .kpi-label {
+        font-size: clamp(0.72rem, 2vw, 0.84rem);
+        color: #444;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    .content-card {
+        background: #fff;
+        padding: clamp(0.95rem, 3.4vw, 1.65rem);
+        border-radius: var(--radius-md);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        margin-bottom: clamp(1rem, 3.4vw, 1.75rem);
+        border: 1px solid rgba(178, 34, 34, 0.1);
+    }
+
+    .req-block {
+        background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+        border: 1px solid rgba(178, 34, 34, 0.11);
+        border-radius: var(--radius-md);
+        padding: clamp(0.9rem, 3vw, 1.5rem);
+        margin-bottom: clamp(1rem, 3vw, 1.6rem);
+    }
+
+    .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+        gap: clamp(0.6rem, 2vw, 1rem);
+        margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    }
+    .meta-item {
+        background: #fff6f6;
+        border: 1px solid rgba(178, 34, 34, 0.12);
+        border-radius: var(--radius-sm);
+        padding: clamp(0.65rem, 2vw, 0.95rem);
+    }
+    .meta-item .meta-label {
+        font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #8B0000;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+    .meta-item .meta-value {
+        font-size: clamp(0.8rem, 2.3vw, 0.94rem);
+        color: #222;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 clamp(1rem, 3vw, 1.8rem) 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+        gap: clamp(0.5rem, 1.8vw, 0.9rem);
+    }
+    .feature-list li {
+        background: #fff6f6;
+        padding: clamp(0.55rem, 2vw, 0.85rem) clamp(0.65rem, 2.2vw, 1.05rem);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        gap: clamp(8px, 1.4vw, 12px);
+        font-weight: 600;
+        font-size: clamp(0.76rem, 2.2vw, 0.93rem);
+        line-height: 1.3;
+        border: 1px solid rgba(178, 34, 34, 0.1);
+        margin-bottom: 0;
+    }
+    .feature-list li i {
+        color: #B22222;
+        font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+        flex-shrink: 0;
+    }
+
+    .hero-img-box {
+        width: 100%;
+        margin: clamp(1rem, 3.2vw, 1.8rem) 0;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 clamp(12px, 3vw, 24px) clamp(20px, 5vw, 44px) rgba(0, 0, 0, 0.14);
+        border: 1px solid rgba(139, 0, 0, 0.18);
+        background: #0b1630;
+        cursor: zoom-in;
+    }
+    .hero-img-box img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.45s ease;
+    }
+    .hero-img-box:hover img { transform: scale(1.015); }
+
+    .action-btn-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.55rem, 1.8vw, 0.9rem);
+        margin: clamp(0.8rem, 2.4vw, 1.3rem) 0 clamp(1.2rem, 3.2vw, 1.9rem);
+    }
+    .btn-live {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(6px, 1.3vw, 9px);
+        background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: clamp(0.65rem, 2.1vw, 0.9rem) clamp(1.2rem, 3.6vw, 1.9rem);
+        border-radius: 999px;
+        font-size: clamp(0.78rem, 2.3vw, 0.94rem);
+        min-height: 44px;
+        box-shadow: 0 8px 20px rgba(178, 34, 34, 0.32);
+        transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-live:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(178, 34, 34, 0.42);
+    }
+    .btn-live.btn-secondary {
+        background: #fff;
+        color: #8B0000;
+        border: 2px solid #B22222;
+        box-shadow: 0 6px 16px rgba(178, 34, 34, 0.14);
+    }
+    .btn-live.btn-secondary:hover {
+        background: #fff5f5;
+        box-shadow: 0 10px 22px rgba(178, 34, 34, 0.22);
+    }
+
+    .toc-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+        margin-bottom: clamp(1.2rem, 3.5vw, 2rem);
+        padding: 0.75rem;
+        background: rgba(178, 34, 34, 0.05);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(178, 34, 34, 0.1);
+    }
+    .toc-nav a {
+        text-decoration: none;
+        color: #8B0000;
+        font-weight: 600;
+        font-size: clamp(0.72rem, 2vw, 0.84rem);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid rgba(178, 34, 34, 0.15);
+        transition: all 0.25s ease;
+    }
+    .toc-nav a:hover {
+        background: #B22222;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .diagram-figure {
+        margin: clamp(0.8rem, 2.6vw, 1.4rem) 0 clamp(1.2rem, 3.5vw, 2rem);
+        background: #fff;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+        cursor: zoom-in;
+    }
+    .diagram-figure .img-wrap {
+        padding: clamp(0.5rem, 1.8vw, 1rem);
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .diagram-figure img {
+        max-height: 620px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        transition: transform 0.35s ease;
+    }
+    .diagram-figure:hover img { transform: scale(1.02); }
+    .diagram-figure figcaption {
+        padding: clamp(0.5rem, 1.6vw, 0.75rem) clamp(0.8rem, 2.2vw, 1.2rem);
+        font-size: clamp(0.74rem, 2.1vw, 0.88rem);
+        color: #444;
+        font-weight: 600;
+        text-align: center;
+        background: #fdf6f6;
+        border-top: 1px solid rgba(178, 34, 34, 0.08);
+    }
+    .zoom-hint {
+        font-weight: 500;
+        color: #B22222;
+        font-size: 0.85em;
+        margin-left: 6px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: clamp(0.7rem, 2.2vw, 1.15rem);
+        margin: clamp(0.8rem, 2.6vw, 1.4rem) 0 clamp(1.1rem, 3.2vw, 1.7rem);
+    }
+    .gallery.two-col {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    }
+    .gallery.three-col {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+    .gallery figure {
+        margin: 0;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+        border: 1px solid rgba(178, 34, 34, 0.12);
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: zoom-in;
+    }
+    .gallery .g-img-wrap {
+        padding: 0.35rem;
+        background: #f4f6f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+    }
+    .gallery img {
+        width: 100%;
+        max-height: 400px;
+        object-fit: contain;
+        display: block;
+        border-radius: 6px;
+        transition: transform 0.4s ease;
+    }
+    .gallery figure:hover img { transform: scale(1.03); }
+    .gallery figcaption {
+        padding: clamp(0.45rem, 1.5vw, 0.7rem) clamp(0.6rem, 2vw, 1rem);
+        font-size: clamp(0.72rem, 2vw, 0.85rem);
+        color: #444;
+        font-weight: 600;
+        border-top: 1px solid #f0e4e4;
+        background: #fdf6f6;
+        text-align: center;
+    }
+
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: clamp(0.8rem, 2.5vw, 1.3rem) 0 clamp(1rem, 3vw, 1.6rem);
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(178, 34, 34, 0.16);
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        min-width: 520px;
+    }
+    th, td {
+        padding: clamp(0.5rem, 1.6vw, 0.78rem) clamp(0.6rem, 2vw, 0.9rem);
+        border: 1px solid #e6d6d6;
+        font-size: clamp(0.76rem, 2.2vw, 0.91rem);
+        line-height: 1.5;
+        text-align: left;
+    }
+    th {
+        background: #8B0000;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+    }
+    td.center { text-align: center; }
+    tr:nth-child(even) td { background: #fffafa; }
+    .status-pill {
+        display: inline-block;
+        background: #e8f8ee;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+        padding: 0.18rem 0.65rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.82em;
+        white-space: nowrap;
+    }
+    .risk-pill {
+        display: inline-block;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+        padding: 0.16rem 0.58rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.8em;
+        white-space: nowrap;
+    }
+    .risk-pill.med {
+        background: #fffbeb;
+        color: #92400e;
+        border-color: #fde68a;
+    }
+    .table-caption {
+        text-align: center;
+        font-size: clamp(0.75rem, 2.1vw, 0.88rem);
+        font-weight: 600;
+        color: #555;
+        margin-top: -0.6rem;
+        margin-bottom: clamp(1rem, 3vw, 1.6rem);
+    }
+
+    ul, ol {
+        margin-left: clamp(1rem, 3vw, 1.6rem);
+        padding-left: 0;
+        margin-bottom: clamp(0.7rem, 2vw, 1.1rem);
+    }
+    ul li, ol li {
+        font-size: clamp(0.82rem, 2.4vw, 1rem);
+        line-height: 1.7;
+        margin-bottom: clamp(0.32rem, 1vw, 0.55rem);
+    }
+
+    .tag-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.55rem 0 0.9rem;
+    }
+    .tag-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #fff2f2;
+        color: #8B0000;
+        border: 1px solid rgba(178, 34, 34, 0.18);
+        padding: 0.28rem 0.72rem;
+        border-radius: 999px;
+        font-size: clamp(0.72rem, 2vw, 0.83rem);
+        font-weight: 600;
+    }
+
+    code {
+        background: #fdf0f0;
+        color: #8B0000;
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+        font-family: Consolas, 'Courier New', monospace;
+    }
+
+    .biblio-list {
+        list-style: none;
+        margin-left: 0;
+        padding-left: 0;
+    }
+    .biblio-list li {
+        background: #fffafa;
+        border-left: 3px solid #B22222;
+        padding: 0.65rem 0.95rem;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        margin-bottom: 0.7rem;
+        font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+    }
+
+    .bottom-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgba(178, 34, 34, 0.14);
+        margin-top: 1.5rem;
+    }
+
+    /* Lightbox Zoom Modal */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 10, 12, 0.9);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 1.2rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img {
+        max-width: min(1150px, 94vw);
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 12px;
+        background: #fff;
+        padding: 6px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        transform: scale(0.95);
+        transition: transform 0.28s ease;
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox-caption {
+        color: #f8f8f8;
+        margin-top: 0.9rem;
+        font-size: clamp(0.82rem, 2.3vw, 1rem);
+        text-align: center;
+        max-width: 840px;
+    }
+    .lightbox-close {
+        position: fixed;
+        top: 1rem;
+        right: 1.2rem;
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .lightbox-close:hover {
+        background: #B22222;
+        transform: scale(1.08);
+    }
+
+    /* Preloader (Blackrose 4-Piece Assemble) */
+    #preloader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: #FDF2F2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.fade-out { opacity: 0; visibility: hidden; }
+    .preloader-content {
+        text-align: center;
+        position: relative;
+        width: clamp(110px, 32vw, 150px);
+        height: clamp(110px, 32vw, 150px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .preloader-logo-container {
+        position: relative;
+        width: clamp(90px, 26vw, 120px);
+        height: clamp(90px, 26vw, 120px);
+    }
+    .preloader-piece {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image: url('img/br.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.1));
+    }
+    .piece-tl { clip-path: inset(0 50% 50% 0); transform: translate(-50px, -50px); animation: assemble 1s forwards ease-out 0.1s; }
+    .piece-tr { clip-path: inset(0 0 50% 50%); transform: translate(50px, -50px); animation: assemble 1s forwards ease-out 0.2s; }
+    .piece-bl { clip-path: inset(50% 50% 0 0); transform: translate(-50px, 50px); animation: assemble 1s forwards ease-out 0.3s; }
+    .piece-br { clip-path: inset(50% 0 0 50%); transform: translate(50px, 50px); animation: assemble 1s forwards ease-out 0.4s; }
+    @keyframes assemble { to { transform: translate(0, 0); opacity: 1; } }
+    .preloader-text {
+        position: absolute;
+        bottom: clamp(-28px, -8vw, -40px);
+        width: 100%;
+        font-weight: 700;
+        color: #B22222;
+        letter-spacing: clamp(2px, 0.6vw, 4px);
+        text-transform: uppercase;
+        font-size: clamp(0.65rem, 2vw, 0.8rem);
+        font-family: 'Poppins', sans-serif;
+        opacity: 0;
+        animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
+    }
+    @keyframes preloader-fade-in { to { opacity: 1; transform: translateY(-5px); } }
+
+    @media (max-width: 768px) {
+        .feature-list { grid-template-columns: repeat(2, 1fr); }
+        p, .narrative-text { text-align: left; }
+    }
+    @media (max-width: 560px) {
+        .feature-list { grid-template-columns: 1fr; }
+        .gallery, .gallery.two-col, .gallery.three-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: calc(100% - clamp(0.5rem, 3vw, 0.8rem));
+            padding: clamp(0.85rem, 4vw, 1.3rem);
+        }
+    }
+    @media (max-width: 380px) {
+        h1 { font-size: clamp(1.2rem, 5.8vw, 1.48rem); }
+        h2 { font-size: clamp(1rem, 4.6vw, 1.18rem); }
+    }
+</style>
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body id="top">
+<div id="preloader">
+    <div class="preloader-content">
+        <div class="preloader-logo-container">
+            <div class="preloader-piece piece-tl"></div>
+            <div class="preloader-piece piece-tr"></div>
+            <div class="preloader-piece piece-bl"></div>
+            <div class="preloader-piece piece-br"></div>
+        </div>
+        <div class="preloader-text">Blackrose.</div>
+    </div>
+</div>
+
+<div id="bg3d-simagang"></div>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek</a>
+        <a href="https://pemdi.tubankab.go.id/simagang" target="_blank" rel="noopener noreferrer" class="live-pill">
+            <span class="live-dot"></span>
+            Live: pemdi.tubankab.go.id/simagang
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+    </div>
+
+    <h1>SIMAGANG – Sistem Informasi Magang Terpadu Kabupaten Tuban</h1>
+    <p class="subtitle">
+        <strong>Perancangan dan Implementasi Single-Door Portal Magang Lintas OPD Terintegrasi Modul E-Mentoring Adaptif &amp; Manajemen Penugasan</strong><br>
+        <i class="fa-solid fa-building-columns" style="color:#8B0000"></i> Diskominfo SP Kabupaten Tuban (Bidang Aplikasi Informatika) &nbsp;•&nbsp;
+        <i class="fa-solid fa-calendar-check" style="color:#8B0000"></i> Magang Berdampak UNESA (3 Agu – 30 Nov 2026)
+    </p>
+
+    <div class="badge-row">
+        <span class="badge green"><i class="fa-solid fa-globe"></i> Live Production GovTech</span>
+        <span class="badge navy"><i class="fa-solid fa-layer-group"></i> 5-Tier Laravel 13.8</span>
+        <span class="badge"><i class="fa-solid fa-shield-halved"></i> BSSN &amp; SPBE Compliant</span>
+        <span class="badge dark"><i class="fa-solid fa-circle-check"></i> 260/260 PHPUnit Passed</span>
+    </div>
+
+    <div class="story-section visible">
+        <div class="hero-img-box js-zoomable" data-caption="Portal Resmi SIMAGANG Pemerintah Kabupaten Tuban — pemdi.tubankab.go.id/simagang">
+            <img src="img/simagang_cover.webp" alt="Halaman Utama Portal SIMAGANG Kabupaten Tuban" decoding="async">
+        </div>
+
+        <div class="action-btn-wrap">
+            <a href="https://pemdi.tubankab.go.id/simagang" target="_blank" rel="noopener noreferrer" class="btn-live">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Kunjungi Portal Live SIMAGANG
+            </a>
+            <a href="Laporan%20Akhir%20Mobilitas%20Akademik%20Magang_Bagus%20Dwi%20cahya%20Putra_24050974004.pdf" target="_blank" rel="noopener noreferrer" class="btn-live btn-secondary">
+                <i class="fa-solid fa-file-pdf"></i>
+                Laporan Akhir Magang (PDF)
+            </a>
+            <a href="PANDUAN_LENGKAP_PENGGUNAAN_SIMAGANG.pdf" target="_blank" rel="noopener noreferrer" class="btn-live btn-secondary">
+                <i class="fa-solid fa-book-open"></i>
+                Panduan Lengkap Sistem (PDF)
+            </a>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-num">5 Peran</div>
+                <div class="kpi-label">Multi-Role RBAC Terisolasi Lintas OPD</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">260 / 260</div>
+                <div class="kpi-label">PHPUnit Test Cases (1.220 Assertions, 0 Failures)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">100%</div>
+                <div class="kpi-label">Remediasi 4 Temuan Pentest Cyber Security</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">51 / 23</div>
+                <div class="kpi-label">Controllers (7 Namespace) &amp; Tabel Relasional</div>
+            </div>
+        </div>
+
+        <nav class="toc-nav" aria-label="Navigasi Seksi SIMAGANG">
+            <a href="#identitas">Identitas &amp; Mitra</a>
+            <a href="#latar-belakang">Latar Belakang &amp; 4 Pilar</a>
+            <a href="#arsitektur">Arsitektur 5-Tier &amp; ADDIE</a>
+            <a href="#panduan-peran">Scan 5 Peran &amp; Panduan</a>
+            <a href="#keamanan-uji">Pentest BSSN &amp; 260 PHPUnit</a>
+            <a href="#dampak">Dampak &amp; Pustaka</a>
+        </nav>
+
+        <ul class="feature-list">
+            <li><i class="fa-brands fa-laravel"></i> Laravel 13.8 &amp; PHP 8.2+/8.3+</li>
+            <li><i class="fa-solid fa-database"></i> MySQL 8.0 / MariaDB (InnoDB)</li>
+            <li><i class="fa-solid fa-paintbrush"></i> Tailwind CSS &amp; Alpine.js v3.4</li>
+            <li><i class="fa-solid fa-file-arrow-up"></i> Multi-File E-Mentoring 25 MB</li>
+            <li><i class="fa-solid fa-file-signature"></i> DomPDF Surat &amp; Sertifikat SK</li>
+            <li><i class="fa-solid fa-envelope-circle-check"></i> Resend API (Queued Mail)</li>
+            <li><i class="fa-solid fa-shield-halved"></i> CSP, HSTS, Turnstile &amp; Anti-IDOR</li>
+            <li><i class="fa-solid fa-universal-access"></i> WCAG 2.1 Accessibility</li>
+        </ul>
+    </div>
+
+    <!-- Identitas & Instansi Mitra -->
+    <div id="identitas" class="story-section">
+        <h2>1. Identitas Proyek &amp; Instansi Mitra</h2>
+        <div class="meta-grid">
+            <div class="meta-item">
+                <span class="meta-label">Pengembang / Penyusun</span>
+                <span class="meta-value">Bagus Dwi Cahya Putra (NIM 24050974004) • S1 PTI FT UNESA</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Instansi Mitra &amp; Unit</span>
+                <span class="meta-value">Diskominfo SP Kabupaten Tuban • Bidang Aplikasi Informatika</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Periode &amp; Konversi</span>
+                <span class="meta-value">3 Agustus – 30 November 2026 • 7 Mata Kuliah (20 SKS)</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Alamat Portal Publik</span>
+                <span class="meta-value">pemdi.tubankab.go.id/simagang (Publikasi Resmi Pemkab Tuban)</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <p><strong>Pembimbing &amp; Pengesahan:</strong> Kegiatan Magang Berdampak dibimbing oleh <strong>Ersha Aisyah Elfaiz, S.Si., M.T.I.</strong> (Dosen Pembimbing Lapangan UNESA) dan <strong>Widyi Utomo, S.Kom.</strong> (Pembimbing Mitra Bidang Aplikasi Informatika Diskominfo SP Kabupaten Tuban), serta disetujui oleh <strong>Dr. Yeni Anistyasari, S.Pd., M.Kom.</strong> (Koordinator Prodi S1 Pendidikan Teknologi Informasi UNESA) pada 30 November 2026.</p>
+            <p>Selain membangun platform <strong>SIMAGANG</strong> dari nol (<em>from scratch</em>) sebagai Proyek Berdampak utama, penugasan operasional di Bidang Aplikasi Informatika juga mencakup peran <strong>Quality Assurance (QA) Tester</strong> pada aplikasi <strong>SIMANISKU Kabupaten Tuban</strong> (Sistem Manajemen Informasi Akuntabilitas Kinerja Instansi Pemerintah / SAKIP) serta kajian kepatuhan standar SPBE dan keamanan siber BSSN.</p>
+        </div>
+
+        <div class="gallery two-col">
+            <figure class="js-zoomable" data-caption="Gambar 2.1. Struktur Organisasi Diskominfo SP Kabupaten Tuban (Penempatan: Bidang Aplikasi Informatika)">
+                <div class="g-img-wrap">
+                    <img src="img/simagang_struktur.webp" alt="Struktur Organisasi Diskominfo SP Kabupaten Tuban" decoding="async" loading="lazy">
+                </div>
+                <figcaption>Struktur Organisasi Diskominfo SP Tuban</figcaption>
+            </figure>
+            <figure class="js-zoomable" data-caption="Gambar 2.2. Kerangka Konseptual Program Magang Berdampak (Input → Activity → Output → Outcome → Impact)">
+                <div class="g-img-wrap">
+                    <img src="img/simagang_kerangka.webp" alt="Kerangka Konseptual Program Magang Berdampak" decoding="async" loading="lazy">
+                </div>
+                <figcaption>Kerangka Konseptual Magang Berdampak</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <!-- Latar Belakang & 4 Pilar -->
+    <div id="latar-belakang" class="story-section">
+        <h2>2. Latar Belakang &amp; 4 Pilar Kontribusi Utama</h2>
+        <div class="req-block">
+            <p>Sebelumnya, pengelolaan penerimaan dan pembinaan peserta magang (mahasiswa perguruan tinggi maupun siswa SMK) di lintas Organisasi Perangkat Daerah (OPD) Pemerintah Kabupaten Tuban berjalan secara manual dan parsial di masing-masing kantor dinas. Kondisi ini memicu fragmentasi data kuota formasi, sulitnya pelacakan status berkas, ketiadaan monitoring logbook harian terpusat, risiko pemalsuan sertifikat konvensional, serta belum tersedianya wadah digital untuk pembekalan materi dan penugasan divisi.</p>
+            <p>Selaras dengan <strong>Perpres No. 95 Tahun 2018 (SPBE)</strong>, <strong>Peraturan BSSN No. 4 Tahun 2021</strong>, serta target <strong>SDG 4</strong> (Quality Education), <strong>SDG 8</strong> (Decent Work / Work Readiness), dan <strong>SDG 11</strong> (Digital Public Services), SIMAGANG dihadirkan sebagai <em>single-door portal</em> lintas OPD dengan empat pilar kontribusi nyata:</p>
+            <ol>
+                <li><strong>Inovasi Teknologi Terpadu Lintas OPD:</strong> Mendigitalkan seluruh siklus hidup magang secara <em>end-to-end</em>, mulai katalog formasi lintas OPD, <em>Review Pipeline</em> berkas, <strong>Modul E-Mentoring Adaptif &amp; Manajemen Penugasan</strong> (unggah <em>multi-file</em> hingga 25 MB per berkas), presensi mandiri (<em>Daily Check-in/Check-out</em>), hingga generator Surat Balasan ber-KOP dinas dan Sertifikat SK Register Digital PDF.</li>
+                <li><strong>Tata Kelola Wewenang Kedinasan &amp; WCAG 2.1:</strong> Memangkas birokrasi manual melalui antrean notifikasi email asinkron (<em>Queued Notifications</em>), perbaikan 8 titik kontras UI patuh <strong>WCAG 2.1 Compliance</strong>, serta penguncian otoritas hukum penerbitan Sertifikat Magang Resmi secara mutlak pada <strong>Admin OPD</strong> (Super Admin &amp; Pembimbing diblokir <code>HTTP 403 Forbidden</code>).</li>
+                <li><strong>Kepatuhan BSSN, Remediasi Pentest &amp; 260 Automated Tests:</strong> Mengimplementasikan keamanan berlapis (RBAC 5 peran, <code>ValidateHostHeader</code>, <code>SecurityHeaders CSP/HSTS</code>, <code>ThrottleRequests</code>, <em>Anti-User Enumeration OWASP ASVS v4.0</em>, <em>Audit Trail</em>, dan mitigasi <code>PHP2SHELL</code>), menuntaskan 100% remediasi 4 temuan pentest Divisi Cyber Security Diskominfo SP Tuban, serta lulus <strong>260 test cases (1.220 assertions, 0 failures)</strong> PHPUnit.</li>
+                <li><strong>Transfer Pengetahuan (Knowledge Transfer):</strong> Menyerahkan kode sumber 100% <em>VPS Production-Ready</em>, skema migrasi basis data terindeks bebas <em>N+1 Query</em>, dokumen <em>Panduan Lengkap Penggunaan Sistem (88 halaman)</em>, serta <em>Laporan Hasil Audit Teknis &amp; Arsitektur Perangkat Lunak</em>.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Arsitektur 5-Tier & Metode ADDIE -->
+    <div id="arsitektur" class="story-section">
+        <h2>3. Arsitektur 5-Lapisan (5-Tier) &amp; Metode ADDIE</h2>
+        <p class="narrative-text">Pengembangan SIMAGANG mengikuti model <strong>ADDIE</strong> (<em>Analysis, Design, Development, Implementation, Evaluation</em> — Branch, 2009) dengan pola <strong>5-Tier Layered Architecture</strong> pada Laravel 13.8.x untuk memisahkan antarmuka, perimeter keamanan, kontroler, logika bisnis, dan penyimpanan privat secara modular:</p>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Gambar 4.1. Rancangan Arsitektur 5-Lapisan (5-Tier Layered Architecture) SIMAGANG Kabupaten Tuban">
+            <div class="img-wrap">
+                <img src="img/simagang_arsitektur.webp" alt="Arsitektur 5-Lapisan SIMAGANG Kabupaten Tuban" decoding="async" loading="lazy">
+            </div>
+            <figcaption>Rancangan 5-Tier Layered Architecture SIMAGANG Kabupaten Tuban <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk perbesar</span></figcaption>
+        </figure>
+
+        <div class="req-block">
+            <ol>
+                <li><strong>Tier 1 — Presentation Layer:</strong> Laravel Blade Modular Layouts (<code>layouts.app</code>, <code>layouts.guest</code>, <code>layouts.pembimbing</code>), Tailwind CSS, Bootstrap Utilities, Alpine.js v3.4.2, responsif desktop/mobile, dan patuh kontras <strong>WCAG 2.1</strong>.</li>
+                <li><strong>Tier 2 — Security Perimeter Middleware:</strong> <code>ValidateHostHeader</code> (prepend whitelist anti Host Header Injection), <code>SecurityHeaders</code> (CSP, HSTS, X-Frame-Options), <code>ThrottleRequests</code> (rate limiting login &amp; submit), Cloudflare Turnstile, proteksi CSRF, dan RBAC Anti-IDOR.</li>
+                <li><strong>Tier 3 — Routing &amp; Controller Layer:</strong> <strong>51 Controllers</strong> terisolasi dalam <strong>7 Namespace</strong> berbasis peran dengan <em>FormRequest Validation</em> (sanitasi NIK 16 digit, validasi MIME-type &amp; ukuran file) serta <em>Multi-Tenancy OPD Scoping</em>.</li>
+                <li><strong>Tier 4 — Business Logic &amp; Domain Services:</strong> Portal Lintas OPD &amp; <em>Dynamic OPD Switcher</em>, <em>Review Pipeline</em> &amp; Otoritas Sertifikat OPD, Modul E-Mentoring Adaptif 2 Jalur, <code>DomPDF</code> Generator, <code>Resend API Mailer</code> asinkron, dan <code>AuditLogger</code>.</li>
+                <li><strong>Tier 5 — Data Access &amp; Private Storage:</strong> MySQL 8.0/MariaDB (<em>InnoDB Engine</em>) dengan <strong>12 tabel entitas inti</strong> (<code>users</code>, <code>opds</code>, <code>profiles</code>, <code>positions</code>, <code>registrations</code>, <code>materials</code>, <code>module_submissions</code>, <code>daily_checkins</code>, <code>surveys</code>, <code>divisions</code>, <code>settings</code>, <code>audit_logs</code> — total 23 tabel dari 42 migrasi), <em>SoftDeletes</em>, <em>Eager Loading</em> bebas <em>N+1 Query</em>, serta isolasi dokumen sensitif pada <code>storage/app/private/</code> dengan nama acak kriptografis (<em>random hash naming</em>).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Scan Antarmuka & Panduan Lengkap 5 Peran -->
+    <div id="panduan-peran" class="story-section">
+        <h2>4. Panduan Operasional &amp; Scan Antarmuka 5 Entitas Peran</h2>
+        <p class="narrative-text">Dirangkum langsung dari dokumen <strong>Panduan Lengkap Penggunaan Sistem (User Manual Operasional — 88 halaman)</strong> yang mencakup seluruh alur kerja 5 peran pengguna (klik gambar untuk memperbesar):</p>
+
+        <!-- Role 1: Publik -->
+        <div class="req-block">
+            <h4>A. Portal Publik (Guest) &amp; Autentikasi Aman</h4>
+            <p>Masyarakat umum, siswa SMK, dan mahasiswa dapat menelusuri katalog formasi lintas OPD se-Kabupaten Tuban menggunakan fitur <em>Omni-Search</em> real-time, melihat alur pendaftaran 4 langkah, membaca pedoman dokumen persyaratan dan FAQ, mengisi Survei Kepuasan 5-Bintang, serta mendaftar akun disertai verifikasi email resmi dan fitur reset kata sandi berstandar <em>Anti-User Enumeration</em>.</p>
+            <div class="tag-chips">
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Katalog Formasi Lintas OPD</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Omni-Search Real-Time</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Verifikasi Email Resmi</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Survei Kepuasan 5-Bintang</span>
+            </div>
+            <div class="gallery two-col">
+                <figure class="js-zoomable" data-caption="Portal Publik SIMAGANG — Halaman Utama (Landing Page Hero) Pemerintah Kabupaten Tuban">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_cover.webp" alt="Landing Page Hero SIMAGANG" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Landing Page Hero SIMAGANG</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Portal Publik SIMAGANG — Alur Pendaftaran 4 Langkah Mudah &amp; FAQ">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_alur.webp" alt="Alur Pendaftaran 4 Langkah SIMAGANG" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Alur Pendaftaran 4 Langkah &amp; FAQ</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- Role 2: Peserta Magang -->
+        <div class="req-block">
+            <h4>B. Workspace Peserta Magang (Mahasiswa &amp; Siswa SMK)</h4>
+            <p>Setelah melengkapi <em>Onboarding Wizard</em> 3 tahap (pemilihan kategori Mahasiswa/SMK dan validasi profil), peserta dapat mengajukan magang lintas OPD dengan mengunggah 3 dokumen PDF terenkapsulasi (CV, Surat Pengantar Institusi, Proposal Magang), memantau status seleksi real-time (<code>Submitted → Under Review → Accepted</code>), mengunduh Surat Balasan ber-KOP resmi, mengerjakan tugas E-Mentoring <em>multi-file</em> hingga 25 MB, mengisi presensi &amp; logbook harian berbasis kalender, hingga mengunduh Sertifikat Kelulusan Digital PDF.</p>
+            <div class="tag-chips">
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Onboarding Wizard 3 Tahap</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Upload 3 Berkas Private Storage</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Pengumpulan Tugas Multi-File 25 MB</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Kalender Presensi &amp; Logbook</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Unduh Surat Balasan &amp; Sertifikat PDF</span>
+            </div>
+            <div class="gallery two-col">
+                <figure class="js-zoomable" data-caption="Workspace Peserta — Form Pengajuan Pendaftaran Lintas OPD &amp; Unggah 3 Dokumen Persyaratan">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_peserta_daftar.webp" alt="Form Pengajuan Pendaftaran Magang Baru" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Form Pengajuan Magang Lintas OPD</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Peserta — Riwayat Pendaftaran Status Diterima &amp; Tombol Unduh Surat Balasan Resmi">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_peserta_riwayat.webp" alt="Riwayat Pendaftaran dan Surat Balasan" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Riwayat &amp; Unduh Surat Balasan</figcaption>
+                </figure>
+            </div>
+            <div class="gallery three-col">
+                <figure class="js-zoomable" data-caption="Workspace Peserta — Modul E-Mentoring Adaptif &amp; Pengumpulan Tugas Multi-File (25 MB/file)">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_peserta_tugas.webp" alt="Pengumpulan Tugas Multi-File Peserta" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Pengumpulan Tugas Multi-File</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Peserta — Presensi Harian Mandiri &amp; Kalender Aktivitas Kerja">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_peserta_absen.webp" alt="Presensi Harian dan Kalender Logbook" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Presensi Harian &amp; Kalender</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Peserta — Sertifikat Kelulusan Digital Resmi Diskominfo Tuban (PDF)">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_peserta_sertifikat.webp" alt="Sertifikat Kelulusan Digital Resmi" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Sertifikat Kelulusan Digital PDF</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- Role 3: Pembimbing Lapangan -->
+        <div class="req-block">
+            <h4>C. Workspace Pembimbing Lapangan (Mentor Unit Kerja / Divisi)</h4>
+            <p>Pembimbing di masing-masing bidang memantau seluruh anak bimbing divisi, mengekspor rekap absensi PDF, menyusun materi dan penugasan lewat <strong>2 Jalur Adaptif</strong> (<em>Tugas Divisi Bersama</em> untuk seluruh peserta bidang atau <em>Tugas Mandiri Spesifik</em> untuk peserta tertentu) dengan lampiran multi-berkas (PDF, Office, ZIP/RAR/7Z, Video MP4/MKV, Audio hingga 25 MB/file serta tautan YouTube), lalu melakukan review &amp; pemberian skor penilaian 0–100.</p>
+            <div class="tag-chips">
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Dossier Anak Bimbing &amp; Ekspor Absensi PDF</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Penugasan 2 Jalur (Divisi &amp; Mandiri)</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Review Status Diterima/Revisi &amp; Skor 0–100</span>
+            </div>
+            <div class="gallery two-col">
+                <figure class="js-zoomable" data-caption="Workspace Pembimbing — Dashboard Operasional, Daftar Anak Bimbing &amp; Rekap Absensi">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_mentor_dash.webp" alt="Dashboard Pembimbing Lapangan" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Dashboard Pembimbing &amp; Anak Bimbing</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Pembimbing — Formulir Tambah Materi &amp; Penugasan 2 Jalur (Multi-File 25 MB + YouTube)">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_mentor_tugas.webp" alt="Form Tambah Materi dan Penugasan 2 Jalur" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Form Materi &amp; Penugasan 2 Jalur</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- Role 4: Admin OPD -->
+        <div class="req-block">
+            <h4>D. Workspace Administrator OPD (Unit Kerja Dinas/Badan)</h4>
+            <p>Admin masing-masing OPD mengelola formasi &amp; kuota internal, menjalankan <strong>Review Pipeline</strong> verifikasi berkas pendaftar, menerbitkan Surat Balasan ber-KOP resmi via DomPDF, mengelola akun pembimbing divisi, memantau peserta aktif, serta memegang <strong>otoritas hukum tunggal</strong> untuk mengunggah, mengganti, dan menerbitkan Sertifikat Magang Digital resmi OPD bersangkutan (terisolasi <em>Multi-Tenant Scoping</em>).</p>
+            <div class="tag-chips">
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Isolasi Multi-Tenant per OPD</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Review Pipeline 3 Dokumen</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Generator Surat Balasan Ber-KOP</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Otoritas Mutlak Sertifikat (HTTP 403 Guard)</span>
+            </div>
+            <div class="gallery three-col">
+                <figure class="js-zoomable" data-caption="Workspace Admin OPD — Dashboard Analitik &amp; Operasional Diskominfo SP Kabupaten Tuban">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_admin_dash.webp" alt="Dashboard Admin OPD Diskominfo Tuban" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Dashboard Analitik Admin OPD</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Admin OPD — Review Pipeline Verifikasi Pendaftaran &amp; Ekspor PDF">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_admin_verif.webp" alt="Verifikasi Pendaftaran Magang Admin OPD" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Review Pipeline Verifikasi Berkas</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Admin OPD — Kelola Sertifikat Magang Digital (Wewenang Mutlak Admin OPD)">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_admin_sertifikat.webp" alt="Kelola Sertifikat Magang Digital Admin OPD" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Kelola Sertifikat Digital OPD</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- Role 5: Super Admin -->
+        <div class="req-block">
+            <h4>E. Workspace Super Admin Kabupaten (Diskominfo SP Tuban)</h4>
+            <p>Super Admin memegang kendali makro seluruh Pemerintah Kabupaten Tuban: memantau statistik agregat lintas instansi dengan <strong>Dynamic OPD Switcher</strong>, mengelola Master OPD dan akun Admin OPD, memantau pendaftaran serta sertifikat lintas dinas dalam mode <em>View Only</em>, meninjau hasil Survei Kepuasan masyarakat, serta mengatur konten Landing Page dan identitas portal global.</p>
+            <div class="tag-chips">
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Dashboard Agregat &amp; Dynamic OPD Switcher</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Manajemen Master OPD &amp; Akun Admin OPD</span>
+                <span class="tag-chip"><i class="fa-solid fa-check"></i> Monitoring Makro View-Only &amp; CMS Portal</span>
+            </div>
+            <div class="gallery two-col">
+                <figure class="js-zoomable" data-caption="Workspace Super Admin — Dashboard Agregat Kabupaten Tuban &amp; Dynamic OPD Switcher">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_superadmin_dash.webp" alt="Dashboard Super Admin Kabupaten Tuban" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Dashboard Agregat &amp; OPD Switcher</figcaption>
+                </figure>
+                <figure class="js-zoomable" data-caption="Workspace Super Admin — Manajemen Master OPD Lintas Instansi Pemerintah Kabupaten Tuban">
+                    <div class="g-img-wrap">
+                        <img src="img/simagang_superadmin_opd.webp" alt="Manajemen Master OPD Super Admin" decoding="async" loading="lazy">
+                    </div>
+                    <figcaption>Manajemen Master OPD Lintas Dinas</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keamanan Siber, Pentest & PHPUnit -->
+    <div id="keamanan-uji" class="story-section">
+        <h2>5. Remediasi Pentest BSSN &amp; Pengujian Otomatis PHPUnit</h2>
+
+        <h3>5.1 Remediasi 100% Temuan Penetration Testing (Divisi Cyber Security Diskominfo SP Tuban)</h3>
+        <p>Pada pengujian penetrasi server staging (2–9 November 2026), seluruh 4 temuan kerentanan telah diremediasi tuntas dan dibuktikan melalui <em>Proof of Concept (PoC) cURL</em> serta <em>automated security tests</em>, disertai kajian mitigasi kerentanan runtime <strong>PHP2SHELL</strong> (<code>CVE-2026-109618</code> &amp; <code>CVE-2026-109619</code>) sesuai imbauan BSSN (ID-SIRTII/CC):</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Temuan Kerentanan Pentest</th>
+                        <th>Risiko</th>
+                        <th>Implementasi Remediasi Teknis</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><strong>POST /login Rate Limiting &amp; Brute-Force</strong></td>
+                        <td class="center"><span class="risk-pill">Tinggi</span></td>
+                        <td>Diterapkan <code>throttle:login</code> (5 percobaan/menit per IP), lockout 1 menit pada percobaan ke-5, dan pemblokiran <code>HTTP 429 Too Many Requests</code> mulai percobaan ke-6.</td>
+                        <td class="center"><span class="status-pill">Resolved 100%</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">2</td>
+                        <td><strong>Host Header Injection &amp; URL Poisoning</strong></td>
+                        <td class="center"><span class="risk-pill med">Sedang</span></td>
+                        <td>Middleware <code>ValidateHostHeader</code> (urutan <em>prepend</em>) memverifikasi header <code>Host</code> terhadap whitelist resmi dan menolak host asing dengan <code>HTTP 400 Bad Request</code>.</td>
+                        <td class="center"><span class="status-pill">Resolved 100%</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">3</td>
+                        <td><strong>Reflected XSS via <code>?search=</code> pada Sink Alpine.js</strong></td>
+                        <td class="center"><span class="risk-pill">Tinggi</span></td>
+                        <td>Menghapus sink ekspresi JS <code>x-data</code> pada form pencarian, menerapkan Blade auto-escaping <code>value="{{ request('search') }}"</code>, dan injeksi header <code>Content-Security-Policy (CSP)</code>.</td>
+                        <td class="center"><span class="status-pill">Resolved 100%</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">4</td>
+                        <td><strong>User Enumeration via <code>POST /register</code></strong></td>
+                        <td class="center"><span class="risk-pill med">Sedang</span></td>
+                        <td>Arsitektur <em>Anti-User Enumeration</em> standar <strong>OWASP ASVS v4.0</strong>: email terdaftar tetap mengembalikan respons seragam <code>HTTP 302</code> ke <code>/login</code> disertai peringatan keamanan senyap ke email pemilik asli.</td>
+                        <td class="center"><span class="status-pill">Resolved 100%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 1. Hasil Remediasi 4 Temuan Pengujian Penetrasi Divisi Cyber Security Diskominfo SP Tuban</div>
+
+        <h3>5.2 Automated Regression Testing Suite (PHPUnit 12.5.33)</h3>
+        <p>Seluruh fitur fungsional, isolasi <em>multi-tenant</em> OPD, proteksi anti-IDOR, unggahan <em>multi-file</em>, hingga tambalan keamanan diverifikasi otomatis pada <strong>49 file test suites</strong> dengan <em>SQLite In-Memory</em> terisolasi — mencapai <strong>260 Test Cases LULUS 100% (1.220 Assertions, 0 Failures)</strong> dalam waktu <strong>29,71 detik</strong>:</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kategori / Test Suite</th>
+                        <th>Fokus Pengujian</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><strong>Cyber Security Pentest Fix Test</strong></td>
+                        <td>Validasi remediasi 4 temuan pentest (Rate Limiting HTTP 429, Host Header HTTP 400, Anti-XSS, Anti-User Enumeration OWASP ASVS v4.0)</td>
+                        <td class="center"><span class="status-pill">LULUS (100%)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">2</td>
+                        <td><strong>Comprehensive System Audit Test</strong></td>
+                        <td>Audit fungsionalitas menyeluruh lintas 5 peran (Super Admin, Admin OPD, Pembimbing, Peserta, Publik) &amp; proteksi sertifikat HTTP 403</td>
+                        <td class="center"><span class="status-pill">LULUS (100%)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">3</td>
+                        <td><strong>Material Multiple File Upload Test</strong></td>
+                        <td>Pengujian unggah multi-file hingga 25 MB pada Modul E-Mentoring Adaptif, validasi MIME-type, &amp; hash naming</td>
+                        <td class="center"><span class="status-pill">LULUS (100%)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">4</td>
+                        <td><strong>Security Environment Test</strong></td>
+                        <td>Pengecekan <code>SecurityHeaders</code> (CSP, HSTS, X-Frame-Options), isolasi <em>Private Storage</em>, &amp; proteksi Anti-IDOR lintas OPD</td>
+                        <td class="center"><span class="status-pill">LULUS (100%)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="center">5</td>
+                        <td><strong>Authentication &amp; Role Modules</strong></td>
+                        <td>Pengujian alur registrasi, login, <em>onboarding wizard</em>, <em>review pipeline</em>, presensi harian, notifikasi antrean, &amp; ekspor PDF/Excel</td>
+                        <td class="center"><span class="status-pill">LULUS (100%)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-caption">Tabel 2. Ringkasan Eksekutif Pengujian Otomatis (260 Test Cases / 1.220 Assertions — 0 Failures)</div>
+
+        <figure class="diagram-figure js-zoomable" data-caption="Bukti Eksekusi Automated Regression Testing PHPUnit — 260 Test Cases, 1.220 Assertions, 0 Failures (100% PASSED)">
+            <div class="img-wrap" style="background:#18181b;">
+                <img src="img/simagang_phpunit.webp" alt="Bukti Pengujian Otomatis PHPUnit 260 Test Cases PASSED" decoding="async" loading="lazy">
+            </div>
+            <figcaption>Bukti Eksekusi PHPUnit Automated Testing — 260/260 PASSED <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span></figcaption>
+        </figure>
+    </div>
+
+    <!-- Dampak, Publikasi & Daftar Pustaka -->
+    <div id="dampak" class="story-section">
+        <h2>6. Dampak Nyata, Publikasi Live &amp; Daftar Pustaka</h2>
+        <div class="content-card">
+            <p>Platform <strong>SIMAGANG</strong> telah resmi dipublikasikan di domain Pemerintah Kabupaten Tuban pada <a href="https://pemdi.tubankab.go.id/simagang" target="_blank" rel="noopener noreferrer" style="color:#B22222; font-weight:700;">pemdi.tubankab.go.id/simagang</a> dan memberikan dampak langsung bagi Bidang Aplikasi Informatika, Sekretariat, seluruh Bidang Teknis Diskominfo SP, serta seluruh OPD di lingkungan Pemerintah Kabupaten Tuban:</p>
+            <ul>
+                <li><strong>Operasional &amp; Paperless:</strong> Menghapus fragmentasi data lintas dinas, memangkas birokrasi pemberkasan fisik menjadi dokumen terenkapsulasi di <em>private storage</em>, serta menyediakan ekspor laporan Excel/PDF dan notifikasi otomatis.</li>
+                <li><strong>Integritas &amp; Keamanan Hukum:</strong> Mencegah pemalsuan sertifikat magang melalui verifikasi register SK dan penguncian otoritas Admin OPD, serta menjamin keamanan data sesuai Perpres SPBE &amp; Peraturan BSSN.</li>
+                <li><strong>Keberlanjutan &amp; Replikasi:</strong> Arsitektur modular Laravel 13.8 siap untuk integrasi Tanda Tangan Elektronik (TTE BSrE), <em>Single Sign-On (SSO)</em> Pemkab Tuban, serta replikasi bagi pemerintah daerah lain di Indonesia.</li>
+            </ul>
+        </div>
+
+        <div class="action-btn-wrap">
+            <a href="https://pemdi.tubankab.go.id/simagang" target="_blank" rel="noopener noreferrer" class="btn-live">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Buka Aplikasi Live (pemdi.tubankab.go.id/simagang)
+            </a>
+            <a href="Laporan%20Akhir%20Mobilitas%20Akademik%20Magang_Bagus%20Dwi%20cahya%20Putra_24050974004.pdf" target="_blank" rel="noopener noreferrer" class="btn-live btn-secondary">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                Laporan Akhir Magang (PDF)
+            </a>
+            <a href="PANDUAN_LENGKAP_PENGGUNAAN_SIMAGANG.pdf" target="_blank" rel="noopener noreferrer" class="btn-live btn-secondary">
+                <i class="fa-solid fa-book"></i>
+                Panduan Lengkap SiMagang (PDF)
+            </a>
+        </div>
+
+        <h2>Daftar Pustaka Utama</h2>
+        <ul class="biblio-list">
+            <li>Branch, R. M. (2009). <em>Instructional Design: The ADDIE Approach</em>. New York: Springer Science &amp; Business Media.</li>
+            <li>ID-SIRTII/CC Badan Siber dan Sandi Negara (BSSN). (2026). <em>Security Advisory: Peringatan Keamanan PHP2SHELL CVE-2026-109618 &amp; CVE-2026-109619 (Remote Code Execution pada PHP)</em>. Jakarta: Direktorat Operasi Keamanan Siber BSSN.</li>
+            <li>Laravel. (2026). <em>Laravel 13.x Documentation</em>. https://laravel.com/docs.</li>
+            <li>MySQL. (2026). <em>MySQL 8.4 Reference Manual</em>. Oracle Corporation.</li>
+            <li>National Cyber Security Centre (NCSC UK). (2026). <em>Critical Security Issue Affecting PHP (CVE-2026-109618 &amp; CVE-2026-109619)</em>.</li>
+            <li>National Vulnerability Database (NVD NIST). (2026). <em>CVE-2026-109618 &amp; CVE-2026-109619 Detail (CWE-1325, CWE-824, CWE-755, CWE-416)</em>.</li>
+            <li>Presiden Republik Indonesia. (2018). <em>Peraturan Presiden Republik Indonesia Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik</em>. Jakarta: Sekretariat Negara RI.</li>
+        </ul>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="index.html#projects" class="back-btn js-exit-project"><i class="fa-solid fa-arrow-left"></i> Kembali ke Proyek Unggulan</a>
+        <a href="#top" class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fa-solid fa-arrow-up"></i> Ke Atas</a>
+    </div>
+</div>
+
+<!-- Lightbox Zoom Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Gambar">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+<script>
+// 1. Three.js 3D Animated Crimson Wave Background (deferred & battery-friendly)
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('bg3d-simagang');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!container || !window.THREE || reducedMotion) return;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+    camera.position.set(0, 0, 900);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    const ambient = new THREE.AmbientLight(0xffe6e6, 0.6);
+    scene.add(ambient);
+    const dir1 = new THREE.DirectionalLight(0xff8a80, 0.75);
+    dir1.position.set(-400, 500, 800);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xff1744, 0.55);
+    dir2.position.set(500, -300, 600);
+    scene.add(dir2);
+
+    const geometry = new THREE.PlaneGeometry(1800, 1100, 60, 40);
+    const material = new THREE.MeshPhongMaterial({
+        color: 0x3a0000,
+        emissive: 0x1a0000,
+        shininess: 40,
+        transparent: true,
+        opacity: 0.45,
+        side: THREE.DoubleSide
+    });
+    const wave = new THREE.Mesh(geometry, material);
+    wave.rotation.x = -0.25;
+    scene.add(wave);
+
+    const pos = geometry.attributes.position.array;
+    const base = pos.slice();
+    let t = 0;
+    let rafId = null;
+    function animate() {
+        if (document.hidden) { rafId = null; return; }
+        rafId = requestAnimationFrame(animate);
+        t += 0.005;
+        for (let i = 0; i < pos.length; i += 3) {
+            const x = base[i];
+            const y = base[i + 1];
+            pos[i + 2] = Math.sin(x * 0.003 + t) * 18 + Math.cos(y * 0.004 + t * 1.2) * 14;
+        }
+        geometry.attributes.position.needsUpdate = true;
+        scene.rotation.y += 0.0006;
+        renderer.render(scene, camera);
+    }
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rafId === null) animate();
+    });
+    window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+    animate();
+});
+
+// 2. Entry Preloader & Failsafe
+(function () {
+    let hidden = false;
+    function hidePreloader() {
+        if (hidden) return;
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        hidden = true;
+        preloader.classList.add('fade-out');
+        setTimeout(function () {
+            try { preloader.remove(); } catch (e) {}
+        }, 600);
+    }
+    window.addEventListener('load', function () {
+        setTimeout(hidePreloader, 700);
+    });
+    setTimeout(hidePreloader, 3500);
+})();
+
+// 3. Smooth Scroll Reveal
+(function () {
+    const sections = document.querySelectorAll('.story-section');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        sections.forEach(function (sec) { io.observe(sec); });
+    } else {
+        sections.forEach(function (sec) { sec.classList.add('visible'); });
+    }
+})();
+
+// 4. Efek Keluar Smooth kembali ke index.html#projects
+(function () {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    document.querySelectorAll('.js-exit-project').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            e.preventDefault();
+            try { sessionStorage.setItem('hasVisited', 'true'); } catch (err) {}
+            document.body.classList.add('page-exit');
+            setTimeout(function () {
+                window.location.href = href;
+            }, 240);
+        });
+    });
+    window.addEventListener('pageshow', function () {
+        document.body.classList.remove('page-exit');
+    });
+})();
+
+// 5. Lightbox Zoom untuk Scan Diagram & Antarmuka
+(function () {
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+    if (!lightbox || !lbImg) return;
+
+    function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbCap.textContent = caption || alt || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.js-zoomable').forEach(function (el) {
+        el.addEventListener('click', function () {
+            const img = el.querySelector('img');
+            if (!img) return;
+            const src = img.currentSrc || img.src;
+            openLightbox(src, img.alt, el.getAttribute('data-caption'));
+        });
+    });
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+})();
+</script>
+</body>
+</html>
+

@@ -5,18 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bagus Dwi Cahya Putra | Portfolio</title>
     <link rel="icon" type="image/png" href="img/br.png">
-    <link rel="preload" href="img/br.mp4" as="video" type="video/mp4">
-        <meta name="description" content="Portofolio Bagus Dwi Cahya Putra: pengembangan web, desain UI/UX, dan proyek teknologi.">
-    <!-- Google Fonts -->
+    <meta name="description" content="Portofolio Bagus Dwi Cahya Putra: pengembangan web, desain UI/UX, dan proyek teknologi.">
+    <link rel="preload" as="image" href="img/24050974004.webp" type="image/webp" fetchpriority="high">
+    <!-- Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <!-- Google Fonts -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript></noscript>
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <style>
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         :root {
@@ -368,40 +370,73 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
+            align-items: stretch;
             gap: clamp(1rem, 4vw, 2.5rem);
         }
         .project-card {
             width: 100%;
             max-width: min(330px, 100%);
-            background: rgba(255, 255, 255, 0.68);
+            background: rgba(255, 255, 255, 0.72);
             border-radius: var(--radius-md);
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
         .project-card:hover { transform: translateY(-10px); }
         .project-img {
-            height: clamp(150px, 42vw, 220px);
-            background: #eee;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            background: #f5f5f5;
             position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .project-img picture {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover .project-img img {
+            transform: scale(1.04);
         }
         .project-info {
-            padding: clamp(0.9rem, 3vw, 1.5rem);
+            padding: clamp(1rem, 3vw, 1.4rem);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
         .project-info h3 {
-            margin-bottom: clamp(0.4rem, 1.5vw, 0.8rem);
+            margin: 0 0 0.65rem;
             color: var(--secondary);
-            font-size: clamp(0.9rem, 2.6vw, 1.15rem);
-            line-height: 1.3;
+            font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+            line-height: 1.35;
+            min-height: 2.7em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .project-info p {
-            font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+            font-size: clamp(0.8rem, 2.1vw, 0.88rem);
             color: var(--text-light);
-            margin-bottom: clamp(0.7rem, 2.5vw, 1.5rem);
-            line-height: 1.58;
+            margin: 0 0 1.2rem;
+            line-height: 1.6;
+            min-height: 8em;
         }
         .project-info a {
-            font-size: clamp(0.8rem, 2.3vw, 0.95rem);
+            font-size: clamp(0.8rem, 2.3vw, 0.92rem);
+            margin-top: auto;
+            align-self: flex-start;
         }
 
         /* Contact */
@@ -551,14 +586,12 @@
             </div>
             <div class="preloader-text">Blackrose.</div>
         </div>
-        <video autoplay muted playsinline webkit-playsinline preload="auto" id="preloader-video">
-            <source src="img/br.mp4" type="video/mp4">
-        </video>
+        <video muted playsinline webkit-playsinline preload="none" id="preloader-video" data-src="img/br.mp4"></video>
     </div>
 
     <nav>
         <div class="container">
-            <a href="#" class="logo"><picture><source srcset="img/br.webp" type="image/webp"><img src="img/br.png" alt="Logo BR" decoding="async"></picture>By Blackrose.</a>
+            <a href="#" class="logo"><img src="img/br.webp" alt="Logo BR" decoding="async">By Blackrose.</a>
             <button class="menu-toggle" aria-label="Buka menu">Menu</button>
             <ul>
                 <li><a href="#hero">Beranda</a></li>
@@ -595,7 +628,7 @@ untuk menciptakan dampak yang berkelanjutan.
                     </div>
                 </div>
                 <div class="hero-image">
-                    <picture><source srcset="img/24050974004.webp" type="image/webp"><img src="img/24050974004.jpg" alt="Bagus Dwi Cahya Putra" decoding="async"></picture>
+                    <img src="img/24050974004.webp" alt="Bagus Dwi Cahya Putra" width="400" height="520" decoding="async" fetchpriority="high">
                 </div>
             </div>
         </div>
@@ -662,101 +695,112 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
             <div class="project-grid">
                 <!-- Project 1 -->
                 <div class="project-card reveal" style="transition-delay: 0s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/bam teknik bg.webp" type="image/webp"><img src="img/bam teknik bg.png" alt="Grafik 3 Dimensi" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #0b1630;">
+                        <img src="img/simagang_cover.webp" alt="SIMAGANG – Portal Magang Kabupaten Tuban" style="object-position: center 22%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Aplikasi Marketplace Berbasis Java</h3>
-                        <p>Saya mengembangkan aplikasi marketplace berorientasi objek (OOP) untuk multi-user, lengkap dengan database MySQL. Dibuat menggunakan NetBeans, proyek ini mengajarkan saya bagaimana merancang arsitektur perangkat lunak yang scalable dan mudah dipelihara.</p>
-                        <a href="Bam.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>SIMAGANG – Portal Magang Kabupaten Tuban</h3>
+                        <p>Portal magang terpadu lintas OPD Diskominfo SP Kabupaten Tuban berbasis Laravel 13.8 (pemdi.tubankab.go.id/simagang), lengkap dengan E-Mentoring 25 MB, 260/260 uji PHPUnit, dan keamanan BSSN.</p>
+                        <a href="Simagang.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 2 -->
                 <div class="project-card reveal" style="transition-delay: 0.08s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/manajemen.webp" type="image/webp"><img src="img/manajemen.png" alt="Class Management System" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #092460;">
+                        <img src="img/mechsim_cover.webp" alt="Virtual MECHSIM Laboratory – Juara 1 LIDM 2026" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Class Management System</h3>
-                        <p>Saya merancang sistem informasi berbasis VB untuk mengelola data siswa, jadwal pelajaran, dan administrasi kelas secara digital. Proyek ini mengasah kemampuan saya dalam mengimplementasikan solusi teknologi untuk kebutuhan pendidikan.</p>
-                        <a href="ClassManagement.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Virtual MECHSIM Laboratory – Juara 1 LIDM 2026</h3>
+                        <p>Juara 1 LIDM VII 2026 Divisi MDP oleh Tim ChasisUnesa UNESA. Simulator Power Flow transmisi manual berbasis Web 3D Three.js, SVG dinamis, dan Supabase Realtime (mechsim-lab.vercel.app) ber-3 HKI.</p>
+                        <a href="Mechsim.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 3 -->
                 <div class="project-card reveal" style="transition-delay: 0.16s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/mobile.webp" type="image/webp"><img src="img/mobile.png" alt="Android Mobile Solution" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #fff3d6;">
+                        <img src="img/bam teknik bg.webp" alt="Aplikasi Marketplace Berbasis Java" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Android Mobile Solution</h3>
-                        <p>Saya terlibat dalam pengembangan aplikasi mobile menggunakan Kotlin dan Java, dengan desain antarmuka berbasis XML yang responsif. Pengalaman ini menunjukkan kemampuan saya dalam menciptakan solusi mobile yang user-friendly.</p>
-                        <a href="Mobile.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Aplikasi Marketplace Berbasis Java</h3>
+                        <p>Aplikasi marketplace desktop multi-user berorientasi objek (OOP) menggunakan Java NetBeans dan MySQL, mencakup manajemen produk, transaksi, serta arsitektur perangkat lunak yang terstruktur.</p>
+                        <a href="Bam.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 4 -->
                 <div class="project-card reveal" style="transition-delay: 0.24s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/web.webp" type="image/webp"><img src="img/web.png" alt="Personal Branding Web" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #e6f4fb;">
+                        <img src="img/manajemen.webp" alt="Class Management System" style="object-position: center 48%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Personal Branding Web</h3>
-                        <p>Website portofolio profesional yang Anda lihat saat ini adalah hasil desain dan pengembangan saya, dirancang khusus untuk menunjukkan identitas dan keahlian saya di bidang IT dengan cara yang profesional dan menarik.</p>
-                        <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Class Management System</h3>
+                        <p>Sistem informasi manajemen kelas berbasis Visual Basic untuk mengelola data siswa, guru, jadwal pelajaran, absensi, inventaris, dan administrasi sekolah secara digital, cepat, dan terpadu.</p>
+                        <a href="ClassManagement.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 5 -->
                 <div class="project-card reveal" style="transition-delay: 0.32s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/rektorat.webp" type="image/webp"><img src="img/rektorat.png" alt="Rektorat UNESA" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #eef4f2;">
+                        <img src="img/mobile.webp" alt="Android Mobile Solution" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Visualisasi 2D Rektorat</h3>
-                        <p>Saya membuat visualisasi Gedung Rektorat UNESA sebagai implementasi grafika komputer berbasis C++. Proyek ini menunjukkan kemampuan saya dalam mengintegrasikan konsep matematika dan logika pemrograman.</p>
-                        <a href="VisualisasiRektorat.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Android Mobile Solution</h3>
+                        <p>Pengembangan aplikasi mobile Android menggunakan Kotlin dan Java dengan antarmuka XML yang responsif serta alur navigasi intuitif untuk menghadirkan pengalaman pengguna yang ramah dan rapi.</p>
+                        <a href="Mobile.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 6 -->
                 <div class="project-card reveal" style="transition-delay: 0.40s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/hki.webp" type="image/webp"><img src="img/hki.png" alt="HKI" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #fdecec;">
+                        <img src="img/web.webp" alt="Personal Branding Web" style="object-position: center 45%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Hak Kekayaan Intelektual</h3>
-                        <p>Saya terlibat dalam penelitian berjudul "HKI Tendang" yang mengkaji pengaruh motivasi belajar terhadap prestasi mahasiswa Pendidikan Ekonomi UNESA tahun 2024. Pengalaman ini mengasah kemampuan analisis dan penelitian saya.</p>
-                        <a href="Hki.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Personal Branding Web</h3>
+                        <p>Website portofolio interaktif yang dirancang dan dikembangkan secara mandiri dengan animasi 3D Three.js, performa optimal WebP, dan tata letak responsif untuk menampilkan identitas bidang IT.</p>
+                        <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 7 -->
                 <div class="project-card reveal" style="transition-delay: 0.48s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/Smartpest.webp" type="image/webp"><img src="img/Smartpest.png" alt="Smart Farming" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #fdecec;">
+                        <img src="img/rektorat.webp" alt="Visualisasi 2D Rektorat UNESA" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Inovasi Smart Farming</h3>
-                        <p>Saya mengembangkan "SMARTPEST-LANGKAP", sebuah inovasi pengendalian hama padi (burung, wereng, tikus) berbasis energi surya untuk mendukung Zero Hunger di Desa Langkap. Proyek ini membuktikan komitmen saya dalam teknologi untuk kesejahteraan masyarakat.</p>
-                        <a href="Smartpest.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Visualisasi 2D Rektorat</h3>
+                        <p>Implementasi grafika komputer berbasis C++ untuk memvisualisasikan Gedung Rektorat UNESA secara 2D, memadukan pemodelan koordinat matematis, transformasi geometri, dan logika pemrograman.</p>
+                        <a href="VisualisasiRektorat.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 8 -->
                 <div class="project-card reveal" style="transition-delay: 0.56s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/mc.webp" type="image/webp"><img src="img/mc.png" alt="Virtual Mechsim Laboratory" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #fdf6ec;">
+                        <img src="img/hki_portfolio_cover.webp" alt="Hak Kekayaan Intelektual &amp; Buku Bahan Ajar" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Virtual Mechsim Laboratory</h3>
-                        <p>Saya mengembangkan laboratorium virtual interaktif untuk pembelajaran mekanika, lengkap dengan sistem monitoring guru, materi pembelajaran, modul, dan halaman pengerjaan siswa. Proyek ini bertujuan memudahkan proses pembelajaran jarak jauh dan tatap muka.</p>
-                        <a href="Mechsim.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <h3>Hak Kekayaan Intelektual</h3>
+                        <p>Koleksi 4 Sertifikat HKI resmi Kementerian Hukum RI bersama LPPM UNESA (Program Komputer, Modul, dan Video Microteaching Virtual MECHSIM serta Poster Statistika) dan Buku Bahan Ajar ber-QRCBN.</p>
+                        <a href="Hki.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
                 <!-- Project 9 -->
                 <div class="project-card reveal" style="transition-delay: 0.64s;">
-                    <div class="project-img" style="display: flex; align-items: center; justify-content: center; background: #fdecec;">
-                        <picture><source srcset="img/lm1.webp" type="image/webp"><img src="img/lm1.png" alt="LibMitLes Perpustakaan Digital SMAN 14 Surabaya" style="width: 100%; height: 100%; object-fit: cover; object-position: center 50%;" decoding="async" loading="lazy"></picture>
+                    <div class="project-img" style="background: #ecf5ec;">
+                        <img src="img/Smartpest.webp" alt="Inovasi Smart Farming" style="object-position: center 50%;" decoding="async" loading="lazy">
+                    </div>
+                    <div class="project-info">
+                        <h3>Inovasi Smart Farming</h3>
+                        <p>Inovasi SMARTPEST-LANGKAP untuk pengendalian hama padi (burung, wereng, tikus) berbasis energi surya guna mendukung program Zero Hunger dan produktivitas pertanian masyarakat di Desa Langkap.</p>
+                        <a href="Smartpest.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project 10 -->
+                <div class="project-card reveal" style="transition-delay: 0.72s;">
+                    <div class="project-img" style="background: #fdf5f5;">
+                        <img src="img/lidm_cover.webp" alt="LibMitLes – Perpustakaan Digital SMAN 14 Surabaya" style="object-position: center 50%;" decoding="async" loading="lazy">
                     </div>
                     <div class="project-info">
                         <h3>LibMitLes – Perpustakaan Digital SMAN 14 Surabaya</h3>
-                        <p>Saya mengembangkan aplikasi perpustakaan digital inovatif untuk SMAN 14 Surabaya dengan 7 modul unggulan: Presensi Face Recognition (Face-api.js), Registrasi OTP EmailJS, Katalog & Sirkulasi Buku, Admin Dashboard CRUD, BibhoBot AI (Gemini API), Dashboard Analitik AI, dan Pembayaran Digital via Midtrans Gateway.</p>
-                        <a href="Libmitless.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
+                        <p>Proposal LIDM 2026 Divisi ITDP oleh Tim Nexus UNESA untuk modernisasi perpustakaan SMAN 14 Surabaya berbasis Face Recognition, BibhoBot Gemini AI, AI Analytics, Midtrans, dan Neon Serverless.</p>
+                        <a href="Lidm2026.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Lihat Detail &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -810,32 +854,28 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
 
     <div id="bg3d"></div>
 
-    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
     <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
         const container = document.getElementById('bg3d');
-        if (!container || !window.THREE) return;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!container || !window.THREE || reducedMotion) return;
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(
-            60,
-            window.innerWidth / window.innerHeight,
-            1,
-            2000
-        );
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 2000);
         camera.position.z = 600;
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(window.devicePixelRatio || 1);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setClearColor(0x000000, 0);
         container.appendChild(renderer.domElement);
 
         const isMobile = window.innerWidth <= 768;
-        const PARTICLE_COUNT = isMobile ? 80 : 150;
+        const PARTICLE_COUNT = isMobile ? 50 : 105;
         const MAX_DISTANCE = isMobile ? 120 : 140;
+        const MAX_DIST_SQ = MAX_DISTANCE * MAX_DISTANCE;
         const space = 800;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         const half = space / 2;
 
         const particleGeometry = new THREE.BufferGeometry();
@@ -847,14 +887,12 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
             positions[i3] = (Math.random() - 0.5) * space;
             positions[i3 + 1] = (Math.random() - 0.5) * space;
             positions[i3 + 2] = (Math.random() - 0.5) * space;
-
             velocities[i3] = (Math.random() - 0.5) * 0.4;
             velocities[i3 + 1] = (Math.random() - 0.5) * 0.4;
             velocities[i3 + 2] = (Math.random() - 0.5) * 0.4;
         }
 
         particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
         const particles = new THREE.Points(
             particleGeometry,
             new THREE.PointsMaterial({
@@ -871,27 +909,22 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
         const linePositions = new Float32Array(MAX_LINES * 6);
         const lineGeometry = new THREE.BufferGeometry();
         lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-
         const network = new THREE.LineSegments(
             lineGeometry,
-            new THREE.LineBasicMaterial({
-                color: 0xFF4D4D,
-                transparent: true,
-                opacity: 0.35
-            })
+            new THREE.LineBasicMaterial({ color: 0xFF4D4D, transparent: true, opacity: 0.35 })
         );
         scene.add(network);
 
+        let rafId = null;
         function animate() {
-            requestAnimationFrame(animate);
+            if (document.hidden) { rafId = null; return; }
+            rafId = requestAnimationFrame(animate);
 
             const pos = particleGeometry.attributes.position.array;
-
             for (let i = 0; i < pos.length; i += 3) {
                 pos[i] += velocities[i];
                 pos[i + 1] += velocities[i + 1];
                 pos[i + 2] += velocities[i + 2];
-
                 for (let axis = 0; axis < 3; axis++) {
                     const idx = i + axis;
                     if (pos[idx] < -half || pos[idx] > half) velocities[idx] = -velocities[idx];
@@ -901,80 +934,72 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
 
             let lineIndex = 0;
             const lp = lineGeometry.attributes.position.array;
-
             for (let i = 0; i < PARTICLE_COUNT; i++) {
                 const i3 = i * 3;
-                const xi = pos[i3];
-                const yi = pos[i3 + 1];
-                const zi = pos[i3 + 2];
-
+                const xi = pos[i3], yi = pos[i3 + 1], zi = pos[i3 + 2];
                 for (let j = i + 1; j < PARTICLE_COUNT; j++) {
                     const j3 = j * 3;
                     const dx = xi - pos[j3];
                     const dy = yi - pos[j3 + 1];
                     const dz = zi - pos[j3 + 2];
-                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-                    if (dist < MAX_DISTANCE && lineIndex < MAX_LINES) {
+                    if ((dx * dx + dy * dy + dz * dz) < MAX_DIST_SQ && lineIndex < MAX_LINES) {
                         const li = lineIndex * 6;
-                        lp[li] = xi;
-                        lp[li + 1] = yi;
-                        lp[li + 2] = zi;
-                        lp[li + 3] = pos[j3];
-                        lp[li + 4] = pos[j3 + 1];
-                        lp[li + 5] = pos[j3 + 2];
+                        lp[li] = xi; lp[li + 1] = yi; lp[li + 2] = zi;
+                        lp[li + 3] = pos[j3]; lp[li + 4] = pos[j3 + 1]; lp[li + 5] = pos[j3 + 2];
                         lineIndex++;
                     }
                 }
             }
-
             lineGeometry.setDrawRange(0, lineIndex * 2);
             lineGeometry.attributes.position.needsUpdate = true;
-
             scene.rotation.y += 0.0008;
             renderer.render(scene, camera);
         }
 
-        function onResize() {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            camera.aspect = w / h;
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && rafId === null) animate();
+        });
+        window.addEventListener('resize', function () {
+            camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-        }
-
-        window.addEventListener('resize', onResize);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }, { passive: true });
         animate();
-    })();
+    });
     </script>
     <script>
     const toggle = document.querySelector('.menu-toggle');
     const navList = document.querySelector('nav ul');
     if (toggle && navList) {
-        toggle.addEventListener('click', function () {
-            navList.classList.toggle('open');
-        });
+        toggle.addEventListener('click', function () { navList.classList.toggle('open'); });
         navList.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                navList.classList.remove('open');
-            });
+            link.addEventListener('click', function () { navList.classList.remove('open'); });
         });
     }
     const reveals = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver(function(entries) {
         entries.forEach(function(e) {
-            if (e.isIntersecting) e.target.classList.add('visible');
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+            }
         });
     }, { threshold: 0.12 });
     reveals.forEach(function(el) { io.observe(el); });
+
     const heroImageWrap = document.querySelector('.hero-image');
+    let scrollTicking = false;
     window.addEventListener('scroll', function () {
-        const y = window.scrollY * 0.05;
-        if (heroImageWrap) heroImageWrap.style.transform = `translateY(${y}px)`;
-    });
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+        if (!heroImageWrap || scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            heroImageWrap.style.transform = 'translateY(' + (window.scrollY * 0.05) + 'px)';
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
     const navHeight = 80;
-    anchorLinks.forEach(function (link) {
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
             const id = link.getAttribute('href').substring(1);
             const target = document.getElementById(id);
@@ -986,8 +1011,7 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
             }
         });
     });
-    </script>
-    <script>
+
     (function () {
         const heroWrapper = document.querySelector('.hero-wrapper');
         const heroContent = document.querySelector('.hero-content');
@@ -998,79 +1022,56 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
             const mobile = window.innerWidth <= 768;
             if (!heroWrapper || !heroContent || !heroImage || !btnGroup || !heroTitle) return;
             if (mobile) {
-                if (heroImage.parentElement !== heroContent) {
-                    heroTitle.insertAdjacentElement('afterend', heroImage);
-                }
+                if (heroImage.parentElement !== heroContent) heroTitle.insertAdjacentElement('afterend', heroImage);
                 heroImage.insertAdjacentElement('afterend', btnGroup);
-                const ps = heroContent.querySelectorAll('p');
-                ps.forEach(function (p) {
-                    btnGroup.insertAdjacentElement('afterend', p);
-                });
+                heroContent.querySelectorAll('p').forEach(function (p) { btnGroup.insertAdjacentElement('afterend', p); });
             } else {
-                if (heroImage.parentElement !== heroWrapper) {
-                    heroWrapper.appendChild(heroImage);
-                }
+                if (heroImage.parentElement !== heroWrapper) heroWrapper.appendChild(heroImage);
                 const ps = heroContent.querySelectorAll('p');
-                const lastP = ps[ps.length - 1];
-                if (lastP) {
-                    lastP.insertAdjacentElement('afterend', btnGroup);
-                }
+                if (ps.length) ps[ps.length - 1].insertAdjacentElement('afterend', btnGroup);
             }
         }
         layoutHero();
-        window.addEventListener('resize', layoutHero);
+        window.addEventListener('resize', layoutHero, { passive: true });
     })();
-    </script>
-    <script>
+
     document.addEventListener('DOMContentLoaded', function () {
         const preloader = document.getElementById('preloader');
         const video = document.getElementById('preloader-video');
         const logoContent = document.getElementById('preloader-logo-content');
-        
         let preloaderHidden = false;
         function hidePreloader() {
             if (preloaderHidden || !preloader) return;
             preloaderHidden = true;
             preloader.classList.add('fade-out');
-            setTimeout(() => {
-                try { preloader.remove(); } catch(e) {}
-            }, 600);
+            setTimeout(function () { try { preloader.remove(); } catch(e) {} }, 600);
         }
 
         const isFirstVisit = !sessionStorage.getItem('hasVisited');
-
         if (isFirstVisit && video) {
             sessionStorage.setItem('hasVisited', 'true');
             preloader.classList.add('video-mode');
             if (logoContent) logoContent.style.display = 'none';
             video.style.display = 'block';
-
-            // Khusus iOS / Safari / Instagram in-app browser
             video.muted = true;
             video.defaultMuted = true;
             video.playsInline = true;
             video.setAttribute('playsinline', '');
             video.setAttribute('webkit-playsinline', '');
-
+            if (video.dataset.src) {
+                video.src = video.dataset.src;
+                video.load();
+            }
             video.addEventListener('ended', hidePreloader, { once: true });
             video.addEventListener('error', hidePreloader, { once: true });
-
             const playPromise = video.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(function () {
-                    hidePreloader();
-                });
-            }
-            // Batas timer video jika buffering lambat
-            // Biarkan video berputar sampai tuntas via event ended
+            if (playPromise !== undefined) playPromise.catch(hidePreloader);
         } else {
             if (logoContent) logoContent.style.display = 'flex';
-            if (video) video.style.display = 'none';
+            if (video) video.remove();
             sessionStorage.setItem('hasVisited', 'true');
-            setTimeout(hidePreloader, 600);
+            setTimeout(hidePreloader, 450);
         }
-
-        // Failsafe cadangan agar tidak stuck
         setTimeout(hidePreloader, 12000);
     });
     </script>
