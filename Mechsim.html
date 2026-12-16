@@ -238,9 +238,50 @@
     /* KPI Strip */
     .kpi-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-        gap: clamp(0.6rem, 1.8vw, 0.95rem);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: clamp(0.5rem, 1.4vw, 0.85rem);
         margin-bottom: clamp(1.3rem, 3.5vw, 2rem);
+    }
+    .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.55rem, 1.4vw, 0.85rem);
+        margin-bottom: clamp(1rem, 2.8vw, 1.4rem);
+        align-items: stretch;
+    }
+    .meta-item {
+        background: #fff6f6;
+        border: 1px solid rgba(178, 34, 34, 0.12);
+        border-radius: var(--radius-sm);
+        padding: clamp(0.6rem, 1.6vw, 0.9rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+    .meta-item .meta-label {
+        font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #8B0000;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+    .meta-item .meta-value {
+        font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+        color: #222;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+    @media (max-width: 768px) {
+        .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+        .meta-grid { grid-template-columns: 1fr; }
+        .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .kpi-card {
         background: linear-gradient(145deg, #ffffff, #fff7f7);
@@ -763,7 +804,7 @@
 
     <h1>Virtual MECHSIM Laboratory – Juara 1 LIDM MDP 2026</h1>
     <p class="subtitle">
-        <strong>Inovasi Pembelajaran Chasis dan Pemindah Tenaga Menggunakan <em>Virtual MECHSIM Laboratory</em> pada Materi Sistem Transmisi</strong> — Karya Pemenang <strong>Juara 1 Lomba Inovasi Digital Mahasiswa (LIDM) VII Tahun 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> oleh <strong>Tim ChasisUnesa</strong> (Universitas Negeri Surabaya).
+        <strong>Inovasi Pembelajaran Chasis dan Pemindah Tenaga Menggunakan <em>Virtual MECHSIM Laboratory</em> pada Materi Sistem Transmisi</strong> — Karya Pemenang <strong>Juara 1 Lomba Inovasi Digital Mahasiswa (LIDM) VII Tahun 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> oleh <strong>Bagus Dwi Cahya Putra</strong> (Universitas Negeri Surabaya).
     </p>
 
     <div class="badge-row">
@@ -774,7 +815,7 @@
     </div>
 
     <nav class="toc-nav" aria-label="Navigasi Cepat Virtual MECHSIM Laboratory">
-        <a href="#ringkasan"><i class="fa-solid fa-trophy"></i> Prestasi &amp; Tim</a>
+        <a href="#ringkasan"><i class="fa-solid fa-trophy"></i> Prestasi &amp; Peran</a>
         <a href="#video"><i class="fa-brands fa-youtube"></i> Video Microteaching</a>
         <a href="#pedagogi"><i class="fa-solid fa-chalkboard-user"></i> Pedagogi PBL &amp; TPACK</a>
         <a href="#arsitektur"><i class="fa-solid fa-sitemap"></i> ADDIE &amp; Arsitektur</a>
@@ -840,73 +881,70 @@
         </a>
     </div>
 
-    <!-- SECTION 1: PRESTASI & TIM -->
+    <!-- SECTION 1: PRESTASI & PERAN PENGEMBANG -->
     <section id="ringkasan" class="story-section">
-        <h2>1. Prestasi Juara 1 LIDM VII 2026, Identitas Tim &amp; Peran Pengembangan</h2>
+        <h2>1. Prestasi Juara 1 LIDM VII 2026 &amp; Peran Pengembangan</h2>
+
+        <div class="meta-grid">
+            <div class="meta-item">
+                <span class="meta-label">Pengembang Utama</span>
+                <span class="meta-value">Bagus Dwi Cahya Putra</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Institusi &amp; Prodi</span>
+                <span class="meta-value">S1 Pendidikan Teknologi Informasi – UNESA</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Prestasi Nasional</span>
+                <span class="meta-value">Juara 1 LIDM VII 2026 – Divisi MDP</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Stack &amp; Legalitas</span>
+                <span class="meta-value">Three.js, SVG, Supabase · 3 HKI + Buku QRCBN</span>
+            </div>
+        </div>
 
         <div class="winner-card">
             <div class="winner-card-head">
                 <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
                 <div>
                     <h3 style="margin:0; color:#92400e;">Pemenang Juara 1 Nasional — LIDM VII Tahun 2026 Divisi MDP</h3>
-                    <div style="font-size:0.84rem; color:#78350f; font-weight:600;">Divisi Microteaching Digital Pendidikan · Tim ChasisUnesa · Universitas Negeri Surabaya</div>
+                    <div style="font-size:0.84rem; color:#78350f; font-weight:600;">Divisi Microteaching Digital Pendidikan · Bagus Dwi Cahya Putra · Universitas Negeri Surabaya</div>
                 </div>
             </div>
-            <p style="margin-bottom:0.55rem;"><strong>Virtual MECHSIM Laboratory</strong> mengantarkan Tim <strong>ChasisUnesa</strong> meraih <strong>Juara 1 LIDM VII 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> dengan menyatukan inovasi perangkat lunak laboratorium virtual 3D berbasis web, integrasi <em>cloud realtime</em> untuk kendali kelas aktif (<em>monitoring</em> akurasi, <em>Freeze Layar</em>, dan tombol bantuan <em>SOS</em>), perangkat pembelajaran lengkap (Modul Ajar, Bahan Ajar, LKM, dan Asesmen HOTS), serta validasi empiris langsung bersama unit <em>Trainer Transmisi Manual</em> di <strong>SMK Antartika Surabaya</strong>.</p>
-            <p style="margin-bottom:0;">Pada proyek lintas disiplin ini, <strong>Bagus Dwi Cahya Putra</strong> (S1 Pendidikan Teknologi Informasi) berperan sebagai <strong>Pengembang Utama Perangkat Lunak &amp; Arsitek Sistem</strong> yang merancang keseluruhan aplikasi web 8 halaman, mesin simulator <em>Power Flow</em> SVG/3D, integrasi database <em>Supabase Realtime</em>, hingga tercatat resmi sebagai <strong>Pencipta Pertama (Utama)</strong> pada HKI Program Komputer Kementerian Hukum RI (<code>EC002026201024</code> / No. Pencatatan <code>001545413</code>).</p>
+            <p style="margin-bottom:0.55rem;"><strong>Virtual MECHSIM Laboratory</strong> berhasil meraih <strong>Juara 1 Lomba Inovasi Digital Mahasiswa (LIDM) VII Tahun 2026 Divisi Microteaching Digital Pendidikan (MDP)</strong> dengan menyatukan inovasi perangkat lunak laboratorium virtual 3D berbasis web, integrasi <em>cloud realtime</em> untuk kendali kelas aktif (<em>monitoring</em> akurasi, <em>Freeze Layar</em>, dan tombol bantuan <em>SOS</em>), perangkat pembelajaran lengkap (Modul Ajar, Bahan Ajar, LKM, dan Asesmen HOTS), serta validasi empiris langsung bersama unit <em>Trainer Transmisi Manual</em> di <strong>SMK Antartika Surabaya</strong>.</p>
+            <p style="margin-bottom:0;">Pada karya pemenang nasional ini, <strong>Bagus Dwi Cahya Putra</strong> (NIM <code>24050974004</code>, S1 Pendidikan Teknologi Informasi UNESA) berperan sebagai <strong>Pengembang Utama Perangkat Lunak &amp; Arsitek Sistem</strong> yang merancang keseluruhan aplikasi web 8 halaman, mesin simulator <em>Power Flow</em> SVG/3D, integrasi database <em>Supabase Realtime</em>, hingga tercatat resmi sebagai <strong>Pencipta Utama (Pertama)</strong> pada HKI Program Komputer Kementerian Hukum RI (<code>EC002026201024</code> / No. Pencatatan <code>001545413</code>).</p>
         </div>
 
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th class="center">No</th>
-                        <th>Nama</th>
-                        <th>NIM / Peran</th>
-                        <th>Program Studi / Fakultas</th>
-                        <th>Kontribusi Utama</th>
+                        <th>Atribut Portofolio</th>
+                        <th>Detail Kepemilikan &amp; Kontribusi Teknis</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="center">1</td>
-                        <td><strong>Ivan Syahputra</strong></td>
-                        <td><code>24050524024</code> · Ketua Tim</td>
-                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
-                        <td>Koordinator tim, guru model microteaching, penyusun perangkat &amp; materi otomotif</td>
+                        <td><strong>Pengembang Utama</strong></td>
+                        <td><strong>Bagus Dwi Cahya Putra</strong> (NIM <code>24050974004</code>) — S1 Pendidikan Teknologi Informasi, Fakultas Teknik UNESA <span class="status-pill gold"><i class="fa-solid fa-code"></i> Lead Software Developer</span></td>
                     </tr>
                     <tr>
-                        <td class="center">2</td>
-                        <td><strong>Bagus Dwi Cahya Putra</strong> <span class="status-pill gold"><i class="fa-solid fa-code"></i> Lead Dev</span></td>
-                        <td><code>24050974004</code> · Anggota</td>
-                        <td>S1 Pendidikan Teknologi Informasi (UNESA)</td>
-                        <td>Arsitektur 3-Tier, pengembangan 8 halaman web 3D/SVG, Supabase Realtime, Dashboard Guru &amp; Pencipta Utama HKI Program Komputer</td>
+                        <td><strong>Prestasi &amp; Pengesahan</strong></td>
+                        <td><strong>Juara 1 LIDM VII 2026</strong> — Divisi Microteaching Digital Pendidikan (MDP) · Universitas Negeri Surabaya (Disahkan 13 Juli 2026)</td>
                     </tr>
                     <tr>
-                        <td class="center">3</td>
-                        <td><strong>Rizkyan Ardiya Lutfiansyah</strong></td>
-                        <td><code>24050524002</code> · Anggota</td>
-                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
-                        <td>Perancangan modul ajar, skenario verifikasi trainer fisik &amp; penyusunan bahan ajar</td>
+                        <td><strong>Cakupan Rekayasa Sistem</strong></td>
+                        <td>Perancangan arsitektur 3-Tier, 8 halaman web interaktif (HTML5, CSS3, ES6+, Tailwind CSS, Three.js 3D WebGL, SVG Dinamis), simulator <em>Power Flow</em> 6 posisi gigi, integrasi 4 tabel <em>Supabase Realtime</em> (<em>Freeze Layar</em>, tombol <em>SOS</em>, &amp; ekspor CSV), serta verifikasi 14/14 <em>Black-Box Testing</em>.</td>
                     </tr>
                     <tr>
-                        <td class="center">4</td>
-                        <td><strong>Muhammad Amirul Nazri</strong></td>
-                        <td><code>23050524078</code> · Anggota</td>
-                        <td>S1 Pendidikan Teknik Mesin (UNESA)</td>
-                        <td>Desain bahan ajar, LKM, instrumen asesmen HOTS &amp; validasi konsep <em>power flow</em></td>
-                    </tr>
-                    <tr>
-                        <td class="center"><i class="fa-solid fa-user-tie" style="color:#B22222;"></i></td>
-                        <td><strong>Muamar Zainul Arif, S.Pd., M.Pd.</strong></td>
-                        <td>Dosen Pembimbing</td>
-                        <td>S1 Pendidikan Vokasional Teknologi Otomotif (UNESA)</td>
-                        <td>Pembimbingan pedagogi vokasi, penguatan kerangka TPACK &amp; penjaminan mutu akademik</td>
+                        <td><strong>Legalitas &amp; Luaran HKI</strong></td>
+                        <td><strong>Pencipta Utama (Pertama)</strong> HKI Program Komputer (<code>EC002026201024</code> / <code>001545413</code>), tercatat pada HKI Modul (<code>EC002026201840</code>), HKI Video Microteaching (<code>EC002026180724</code>), &amp; Buku Bahan Ajar ber-QRCBN (<code>62-11090-5390-587</code>).</td>
                     </tr>
                 </tbody>
             </table>
         </div>
-        <div class="table-caption">Tabel 1. Susunan Tim ChasisUnesa (Disahkan Direktur Kemahasiswaan dan Alumni UNESA, 13 Juli 2026)</div>
+        <div class="table-caption">Tabel 1. Profil Pengembang Utama &amp; Cakupan Rekayasa Sistem Virtual MECHSIM Laboratory</div>
     </section>
 
     <!-- SECTION 2: VIDEO MICROTEACHING -->
@@ -1309,7 +1347,7 @@
             <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Capaian Pembelajaran Mata Pelajaran Kejuruan SMK Pusat Keunggulan Bidang Otomotif</em>. Jakarta: Kemendikbudristek.</li>
             <li>PT. Toyota-Astra Motor. (n.d.). <em>Step 2: Training Manual Manual Transmission &amp; Transaxle</em>. Jakarta: PT. Toyota-Astra Motor.</li>
             <li>Sanjaya, W. (2006). <em>Strategi Pembelajaran Berorientasi Standar Proses Pendidikan</em>. Jakarta: Kencana.</li>
-            <li>Syahputra, I., Putra, B. D. C., Lutfiansyah, R. A., &amp; Nazri, M. A. (2026). <em>MECHSIM Laboratory: Power Flow Simulator Manual Transmission</em>. Diakses dari https://mechsim-lab.vercel.app/</li>
+            <li>Putra, B. D. C. (2026). <em>Virtual MECHSIM Laboratory: Power Flow Simulator Manual Transmission</em>. Diakses dari https://mechsim-lab.vercel.app/</li>
             <li>Triatmojo, B. (2021). <em>Teknologi Chasis dan Pemindah Tenaga Kendaraan Ringan</em>. Yogyakarta: Andi Publisher.</li>
             <li>Zainal, A., &amp; Rahman, M. (2020). <em>Sistem Pemindah Tenaga Kendaraan Ringan</em>. Jakarta: Erlangga.</li>
         </ul>

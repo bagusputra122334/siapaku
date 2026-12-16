@@ -200,8 +200,8 @@
     /* KPI Strip */
     .kpi-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
-        gap: clamp(0.65rem, 2vw, 1rem);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.55rem, 1.5vw, 0.9rem);
         margin-bottom: clamp(1.3rem, 3.8vw, 2.2rem);
     }
     .kpi-card {
@@ -502,26 +502,42 @@
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
         gap: 0.65rem;
         margin-bottom: 1rem;
+        align-items: stretch;
+    }
+    .meta-grid.meta-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.55rem, 1.4vw, 0.85rem);
     }
     .meta-item {
-        background: #fafafa;
-        border: 1px solid #eee;
+        background: #fff6f6;
+        border: 1px solid rgba(178, 34, 34, 0.12);
         border-radius: var(--radius-sm);
-        padding: 0.6rem 0.8rem;
+        padding: clamp(0.6rem, 1.6vw, 0.9rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-width: 0;
+        overflow-wrap: break-word;
     }
     .meta-item .meta-label {
-        font-size: 0.72rem;
+        font-size: clamp(0.68rem, 1.9vw, 0.78rem);
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #777;
-        font-weight: 600;
-        margin-bottom: 0.18rem;
+        color: #8B0000;
+        font-weight: 700;
+        margin-bottom: 0.22rem;
     }
     .meta-item .meta-val {
         font-size: clamp(0.78rem, 2.1vw, 0.9rem);
         color: #222;
         font-weight: 600;
-        line-height: 1.4;
+        line-height: 1.42;
+    }
+    @media (max-width: 768px) {
+        .meta-grid.meta-grid-4, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+        .meta-grid.meta-grid-4 { grid-template-columns: 1fr; }
     }
 
     .creators-box {
@@ -889,6 +905,24 @@
     <!-- BAGIAN 1: REKAPITULASI -->
     <section id="rekap" class="story-section">
         <h2>1. Rekapitulasi Seluruh HKI &amp; Publikasi Tercatat</h2>
+        <div class="meta-grid meta-grid-4" style="margin-bottom: 1.25rem;">
+            <div class="meta-item">
+                <div class="meta-label">Pencipta / Penyusun</div>
+                <div class="meta-val">Bagus Dwi Cahya Putra</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Institusi &amp; Pemegang</div>
+                <div class="meta-val">LPPM – Universitas Negeri Surabaya</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Legalitas Resmi</div>
+                <div class="meta-val">4 Sertifikat HKI Kemenkum RI (BSrE)</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Publikasi Terdaftar</div>
+                <div class="meta-val">1 Buku Bahan Ajar ber-QRCBN</div>
+            </div>
+        </div>
         <p>Seluruh karya kekayaan intelektual berikut telah memperoleh bukti pencatatan legal (disegel elektronik oleh Balai Besar Sertifikasi Elektronik / BSrE BSSN dengan kode QR verifikasi keaslian) serta penerbitan bahan ajar terdaftar:</p>
 
         <div class="table-wrap">
@@ -912,7 +946,7 @@
                             Permohonan: <code>EC002026201024</code><br>
                             Pencatatan: <strong>001545413</strong>
                         </td>
-                        <td><span class="status-pill pill-gold"><i class="fa-solid fa-award"></i> Pencipta 1 (Utama)</span></td>
+                        <td><span class="status-pill pill-gold"><i class="fa-solid fa-award"></i> Pencipta Utama</span></td>
                         <td>LPPM-Universitas Negeri Surabaya</td>
                         <td>15 Oktober 2026<br><small>50 Tahun (sejak 12 Okt 2026)</small></td>
                     </tr>
@@ -924,7 +958,7 @@
                             Permohonan: <code>EC002026201840</code><br>
                             Pencatatan: <strong>001546999</strong>
                         </td>
-                        <td>Pencipta 4 dari 6</td>
+                        <td><span class="status-pill pill-blue"><i class="fa-solid fa-user-check"></i> Pencipta Tercatat</span></td>
                         <td>LPPM-Universitas Negeri Surabaya</td>
                         <td>16 Oktober 2026<br><small>50 Tahun (sejak 12 Okt 2026)</small></td>
                     </tr>
@@ -936,7 +970,7 @@
                             Permohonan: <code>EC002026180724</code><br>
                             Pencatatan: <strong>001503491</strong>
                         </td>
-                        <td>Pencipta 4 dari 5</td>
+                        <td><span class="status-pill pill-green"><i class="fa-solid fa-user-check"></i> Pencipta Tercatat</span></td>
                         <td>LPPM - Universitas Negeri Surabaya</td>
                         <td>23 September 2026<br><small>20 Tahun (sejak 23 Sep 2026)</small></td>
                     </tr>
@@ -947,7 +981,7 @@
                             <span class="status-pill pill-gold"><i class="fa-solid fa-qrcode"></i> Buku Bahan Ajar</span><br>
                             Kode QRCBN: <strong>62-11090-5390-587</strong>
                         </td>
-                        <td>Penyusun 2 dari 4</td>
+                        <td><span class="status-pill pill-gold"><i class="fa-solid fa-pen-nib"></i> Penyusun Tercatat</span></td>
                         <td>Penerbit Ponpes Jagad 'Alimussirry</td>
                         <td>Tahun Ajaran 2026<br><small>Terbitan Resmi</small></td>
                     </tr>
@@ -959,7 +993,7 @@
                             Permohonan: <code>EC002025219928</code><br>
                             Pencatatan: <strong>001060188</strong>
                         </td>
-                        <td>Pencipta 2 (dkk)</td>
+                        <td><span class="status-pill pill-primary"><i class="fa-solid fa-user-check"></i> Pencipta Tercatat</span></td>
                         <td>LPPM Unesa</td>
                         <td>18 Desember 2025<br><small>50 Tahun (sejak 18 Des 2025)</small></td>
                     </tr>
@@ -1018,8 +1052,8 @@
                             <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
                         </div>
                         <div class="meta-item">
-                            <div class="meta-label">Instansi &amp; Pejabat Penandatangan</div>
-                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                            <div class="meta-label">Instansi Penerbit</div>
+                            <div class="meta-val">Direktorat Jenderal Kekayaan Intelektual – Kementerian Hukum RI</div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Dasar Hukum &amp; Validasi</div>
@@ -1028,14 +1062,9 @@
                     </div>
 
                     <div class="creators-box">
-                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (6 Orang)</div>
+                        <div class="creators-title"><i class="fa-solid fa-award"></i> Status Kepemilikan Portofolio</div>
                         <div class="creator-tags">
-                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 1. Bagus Dwi Cahya Putra</span>
-                            <span class="creator-tag">2. Ivan Syahputra</span>
-                            <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
-                            <span class="creator-tag">4. Muhammad Amirul Nazri</span>
-                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
-                            <span class="creator-tag">6. Ir. Wahyu Dwi Kurniawan, S.Pd., M.Pd.</span>
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> Bagus Dwi Cahya Putra — Pencipta Utama (Pertama)</span>
                         </div>
                     </div>
 
@@ -1095,8 +1124,8 @@
                             <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
                         </div>
                         <div class="meta-item">
-                            <div class="meta-label">Pejabat Penandatangan</div>
-                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                            <div class="meta-label">Instansi Penerbit</div>
+                            <div class="meta-val">Direktorat Jenderal Kekayaan Intelektual – Kementerian Hukum RI</div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Dasar Hukum &amp; Validasi</div>
@@ -1105,14 +1134,9 @@
                     </div>
 
                     <div class="creators-box">
-                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (6 Orang)</div>
+                        <div class="creators-title"><i class="fa-solid fa-certificate"></i> Pencipta Tercatat</div>
                         <div class="creator-tags">
-                            <span class="creator-tag">1. Muhammad Amirul Nazri</span>
-                            <span class="creator-tag">2. Rizkyan Ardiya Lutfiansyah</span>
-                            <span class="creator-tag">3. Ivan Syahputra</span>
-                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 4. Bagus Dwi Cahya Putra</span>
-                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
-                            <span class="creator-tag">6. Ir. Wahyu Dwi Kurniawan, S.Pd., M.Pd.</span>
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> Bagus Dwi Cahya Putra (S1 Pendidikan Teknologi Informasi – UNESA)</span>
                         </div>
                     </div>
 
@@ -1172,8 +1196,8 @@
                             <div class="meta-val">20 Tahun sejak pertama kali disiarkan</div>
                         </div>
                         <div class="meta-item">
-                            <div class="meta-label">Pejabat Penandatangan</div>
-                            <div class="meta-val">Dr. Hermansyah Siregar, S.H., M.H. — Dirjen KI, a.n. Menteri Hukum RI</div>
+                            <div class="meta-label">Instansi Penerbit</div>
+                            <div class="meta-val">Direktorat Jenderal Kekayaan Intelektual – Kementerian Hukum RI</div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Dasar Hukum &amp; Validasi</div>
@@ -1182,13 +1206,9 @@
                     </div>
 
                     <div class="creators-box">
-                        <div class="creators-title"><i class="fa-solid fa-users"></i> Lampiran Daftar Pencipta (5 Orang)</div>
+                        <div class="creators-title"><i class="fa-solid fa-certificate"></i> Pencipta Tercatat</div>
                         <div class="creator-tags">
-                            <span class="creator-tag">1. Ivan Syahputra</span>
-                            <span class="creator-tag">2. Muhammad Amirul Nazri</span>
-                            <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
-                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 4. Bagus Dwi Cahya Putra</span>
-                            <span class="creator-tag">5. Muamar Zainul Arif, S.Pd., M.Pd.</span>
+                            <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> Bagus Dwi Cahya Putra (S1 Pendidikan Teknologi Informasi – UNESA)</span>
                         </div>
                     </div>
 
@@ -1229,7 +1249,7 @@
                 <span class="status-pill pill-gold">Penerbit Ponpes Jagad 'Alimussirry</span>
             </div>
 
-            <div class="meta-grid">
+            <div class="meta-grid meta-grid-4">
                 <div class="meta-item">
                     <div class="meta-label">Subjudul Fokus Materi</div>
                     <div class="meta-val">Power Flow, Gear Ratio, Torsi, dan Kecepatan melalui Simulasi Digital dan Observasi Trainer Transmisi Manual</div>
@@ -1249,12 +1269,9 @@
             </div>
 
             <div class="creators-box">
-                <div class="creators-title"><i class="fa-solid fa-pen-nib"></i> Tim Penyusun Bahan Ajar (4 Orang)</div>
+                <div class="creators-title"><i class="fa-solid fa-pen-nib"></i> Penyusun Tercatat</div>
                 <div class="creator-tags">
-                    <span class="creator-tag">1. Ivan Syahputra</span>
-                    <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> 2. Bagus Dwi Cahya Putra</span>
-                    <span class="creator-tag">3. Rizkyan Ardiya Lutfiansyah</span>
-                    <span class="creator-tag">4. Muhammad Amirul Nazri</span>
+                    <span class="creator-tag is-me"><i class="fa-solid fa-user-check"></i> Bagus Dwi Cahya Putra (S1 Pendidikan Teknologi Informasi – UNESA)</span>
                 </div>
             </div>
 
@@ -1311,12 +1328,12 @@
                             <div class="meta-val">50 Tahun sejak pertama diumumkan</div>
                         </div>
                         <div class="meta-item">
-                            <div class="meta-label">Pejabat Penandatangan</div>
-                            <div class="meta-val">Agung Damarsasongko, S.H., M.H. — Direktur Hak Cipta dan Desain Industri</div>
+                            <div class="meta-label">Instansi Penerbit</div>
+                            <div class="meta-val">Direktorat Jenderal Kekayaan Intelektual – Kementerian Hukum RI</div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Pencipta Tercatat</div>
-                            <div class="meta-val">Helmi Rifqi Nasrullah Sukaton, <strong>Bagus Dwi Cahya Putra</strong> dkk</div>
+                            <div class="meta-val"><strong>Bagus Dwi Cahya Putra</strong> (UNESA)</div>
                         </div>
                     </div>
 
