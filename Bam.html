@@ -272,6 +272,43 @@
     @media (max-width: 460px) {
         .meta-grid { grid-template-columns: 1fr; }
     }
+    .impact-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.65rem, 1.8vw, 1rem);
+        margin: 0 0 clamp(1.1rem, 2.8vw, 1.4rem);
+        align-items: stretch;
+    }
+    .impact-box {
+        border-radius: var(--radius-md);
+        padding: clamp(0.85rem, 2.2vw, 1.15rem);
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        background: #fffafa;
+        display: flex;
+        flex-direction: column;
+    }
+    .impact-box.solusi { background: #f8fafc; border-color: #cbd5e1; }
+    .impact-box.terpakai { background: #f0fdf4; border-color: #bbf7d0; }
+    .impact-box h4 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(0.82rem, 2.1vw, 0.94rem);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8B0000;
+    }
+    .impact-box.solusi h4 { color: #1e3a8a; }
+    .impact-box.terpakai h4 { color: #166534; }
+    .impact-box p {
+        margin: 0;
+        font-size: clamp(0.76rem, 2vw, 0.87rem);
+        line-height: 1.58;
+        text-align: left;
+        color: #333;
+    }
+    @media (max-width: 768px) {
+        .impact-trio { grid-template-columns: 1fr; }
+    }
     .meta-label {
         font-size: clamp(0.68rem, 1.9vw, 0.78rem);
         text-transform: uppercase;
@@ -641,6 +678,20 @@
                 <div class="meta-item">
                     <span class="meta-label">Stack Utama</span>
                     <span class="meta-value">Java Swing (OOP), NetBeans IDE &amp; MySQL</span>
+                </div>
+            </div>
+            <div class="impact-trio">
+                <div class="impact-box">
+                    <h4><i class="fa-solid fa-bullseye"></i> Kebutuhan Toko Alat Teknik</h4>
+                    <p>Pengelolaan puluhan perkakas teknik (gerinda, mata bor, baut) dan kasir manual rawan salah hitung total belanja, selisih stok barang, serta antrean pelanggan tanpa bukti struk yang tertata.</p>
+                </div>
+                <div class="impact-box solusi">
+                    <h4><i class="fa-solid fa-gears"></i> Solusi Marketplace BAM Teknik</h4>
+                    <p>Aplikasi desktop <strong>Java Swing OOP &amp; MySQL</strong> yang memisahkan peran <strong>Customer</strong> (katalog dinamis, keranjang auto-hitung, bayar <strong>Cash/QRIS</strong>) dan <strong>Admin</strong> (CRUD produk, upload gambar, &amp; kontrol stok).</p>
+                </div>
+                <div class="impact-box terpakai">
+                    <h4><i class="fa-solid fa-circle-check"></i> Manfaat &amp; Keterpakaian</h4>
+                    <p>Mempercepat proses belanja hingga <strong>cetak struk otomatis</strong> langsung dari database MySQL, menjaga ketersediaan stok selalu sinkron, dan menyajikan riwayat penjualan lengkap bagi pengelola toko.</p>
                 </div>
             </div>
             <p>

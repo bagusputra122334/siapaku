@@ -279,6 +279,43 @@
     @media (max-width: 460px) {
         .meta-grid { grid-template-columns: 1fr; }
     }
+    .impact-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.65rem, 1.8vw, 1rem);
+        margin: 0 0 clamp(1.1rem, 2.8vw, 1.4rem);
+        align-items: stretch;
+    }
+    .impact-box {
+        border-radius: var(--radius-md);
+        padding: clamp(0.85rem, 2.2vw, 1.15rem);
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        background: #fffafa;
+        display: flex;
+        flex-direction: column;
+    }
+    .impact-box.solusi { background: #f8fafc; border-color: #cbd5e1; }
+    .impact-box.terpakai { background: #f0fdf4; border-color: #bbf7d0; }
+    .impact-box h4 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(0.82rem, 2.1vw, 0.94rem);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8B0000;
+    }
+    .impact-box.solusi h4 { color: #1e3a8a; }
+    .impact-box.terpakai h4 { color: #166534; }
+    .impact-box p {
+        margin: 0;
+        font-size: clamp(0.76rem, 2vw, 0.87rem);
+        line-height: 1.58;
+        text-align: left;
+        color: #333;
+    }
+    @media (max-width: 768px) {
+        .impact-trio { grid-template-columns: 1fr; }
+    }
     .meta-label { font-size: clamp(0.68rem, 1.9vw, 0.78rem); text-transform: uppercase; letter-spacing: 0.5px; color: #8B0000; font-weight: 700; margin-bottom: 0.25rem; display: block; }
     .meta-value { font-size: clamp(0.8rem, 2.3vw, 0.94rem); color: #222; font-weight: 600; line-height: 1.45; }
 
@@ -557,6 +594,20 @@
                 <div class="meta-item">
                     <span class="meta-label">Backend &amp; Library</span>
                     <span class="meta-value">Firebase Auth, Realtime DB &amp; MPAndroidChart</span>
+                </div>
+            </div>
+            <div class="impact-trio">
+                <div class="impact-box">
+                    <h4><i class="fa-solid fa-bullseye"></i> Kebutuhan Kepatuhan Pasien</h4>
+                    <p>Banyak pasien kerap lupa jam minum obat, melewatkan dosis harian, atau tidak memiliki rekam kepatuhan terapi yang terukur—padahal kedisiplinan konsumsi obat sangat menentukan kesembuhan.</p>
+                </div>
+                <div class="impact-box solusi">
+                    <h4><i class="fa-solid fa-gears"></i> Solusi Serverless Obatin</h4>
+                    <p>Dirombak dari server lokal menuju <strong>Kotlin + Firebase Auth &amp; Realtime DB</strong> (isolasi privasi <code>UID</code>), lengkap dengan notifikasi tepat waktu, catatan dosis, arsip riwayat permanen, &amp; grafik <strong>MPAndroidChart</strong>.</p>
+                </div>
+                <div class="impact-box terpakai">
+                    <h4><i class="fa-solid fa-circle-check"></i> Validasi &amp; Keterpakaian</h4>
+                    <p>Lulus <strong>8/8 skenario Black-Box Testing (100%)</strong> dengan kode terbuka di GitHub, membantu pengguna memantau jadwal dan skor kepatuhan minum obat secara real-time langsung dari perangkat Android.</p>
                 </div>
             </div>
             <p>

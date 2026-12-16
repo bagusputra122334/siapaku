@@ -283,6 +283,43 @@
         .meta-grid { grid-template-columns: 1fr; }
         .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    .impact-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.65rem, 1.8vw, 1rem);
+        margin: 0 0 clamp(1.1rem, 2.8vw, 1.5rem);
+        align-items: stretch;
+    }
+    .impact-box {
+        border-radius: var(--radius-md);
+        padding: clamp(0.85rem, 2.2vw, 1.15rem);
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        background: #fffafa;
+        display: flex;
+        flex-direction: column;
+    }
+    .impact-box.solusi { background: #f8fafc; border-color: #cbd5e1; }
+    .impact-box.terpakai { background: #f0fdf4; border-color: #bbf7d0; }
+    .impact-box h4 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(0.82rem, 2.1vw, 0.94rem);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8B0000;
+    }
+    .impact-box.solusi h4 { color: #1e3a8a; }
+    .impact-box.terpakai h4 { color: #166534; }
+    .impact-box p {
+        margin: 0;
+        font-size: clamp(0.76rem, 2vw, 0.87rem);
+        line-height: 1.58;
+        text-align: left;
+        color: #333;
+    }
+    @media (max-width: 768px) {
+        .impact-trio { grid-template-columns: 1fr; }
+    }
     .kpi-card {
         background: linear-gradient(145deg, #ffffff, #fff7f7);
         border: 1px solid rgba(178, 34, 34, 0.16);
@@ -901,6 +938,21 @@
             <div class="meta-item">
                 <span class="meta-label">Stack &amp; Legalitas</span>
                 <span class="meta-value">Three.js, SVG, Supabase · 3 HKI + Buku QRCBN</span>
+            </div>
+        </div>
+
+        <div class="impact-trio">
+            <div class="impact-box">
+                <h4><i class="fa-solid fa-bullseye"></i> Kebutuhan Nyata Bengkel SMK</h4>
+                <p>Praktikum sistem transmisi manual di SMK terkendala rasio unit <em>Trainer</em> fisik yang terbatas dibanding jumlah siswa serta rumah transmisi tertutup yang membuat aliran tenaga (<em>power flow</em>) mustahil diamati langsung.</p>
+            </div>
+            <div class="impact-box solusi">
+                <h4><i class="fa-solid fa-gears"></i> Solusi Virtual MECHSIM Lab</h4>
+                <p>Menyatukan simulator Web 3D <strong>Three.js</strong>, diagram <em>Power Flow</em> SVG 6 posisi gigi, serta kendali kelas <strong>Supabase Realtime</strong> (<em>Freeze Layar</em>, monitoring akurasi siswa, &amp; tombol bantuan <em>SOS</em>).</p>
+            </div>
+            <div class="impact-box terpakai">
+                <h4><i class="fa-solid fa-circle-check"></i> Diterapkan Langsung &amp; Juara 1</h4>
+                <p><strong>Sudah diterapkan aktif dalam pembelajaran nyata di SMK Antartika Surabaya</strong> (live di <code>mechsim-lab.vercel.app</code>) mendampingi trainer fisik, lulus 14/14 <em>Black-Box Test</em>, meraih <strong>Juara 1 LIDM VII 2026</strong>, dan resmi ber-<strong>3 HKI + 1 Buku QRCBN</strong>.</p>
             </div>
         </div>
 

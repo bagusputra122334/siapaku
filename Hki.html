@@ -539,6 +539,43 @@
     @media (max-width: 460px) {
         .meta-grid.meta-grid-4 { grid-template-columns: 1fr; }
     }
+    .impact-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.65rem, 1.8vw, 1rem);
+        margin: 0 0 clamp(1.1rem, 2.8vw, 1.5rem);
+        align-items: stretch;
+    }
+    .impact-box {
+        border-radius: var(--radius-md);
+        padding: clamp(0.85rem, 2.2vw, 1.15rem);
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        background: #fffafa;
+        display: flex;
+        flex-direction: column;
+    }
+    .impact-box.solusi { background: #f8fafc; border-color: #cbd5e1; }
+    .impact-box.terpakai { background: #f0fdf4; border-color: #bbf7d0; }
+    .impact-box h4 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(0.82rem, 2.1vw, 0.94rem);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8B0000;
+    }
+    .impact-box.solusi h4 { color: #1e3a8a; }
+    .impact-box.terpakai h4 { color: #166534; }
+    .impact-box p {
+        margin: 0;
+        font-size: clamp(0.76rem, 2vw, 0.87rem);
+        line-height: 1.58;
+        text-align: left;
+        color: #333;
+    }
+    @media (max-width: 768px) {
+        .impact-trio { grid-template-columns: 1fr; }
+    }
 
     .creators-box {
         background: #fff9f9;
@@ -923,6 +960,21 @@
                 <div class="meta-val">1 Buku Bahan Ajar ber-QRCBN</div>
             </div>
         </div>
+        <div class="impact-trio">
+            <div class="impact-box">
+                <h4><i class="fa-solid fa-bullseye"></i> Urgensi Perlindungan Karya</h4>
+                <p>Karya perangkat lunak, modul pembelajaran, video praktik, dan riset yang diterapkan di dunia pendidikan membutuhkan legalitas resmi agar orisinalitas dan hak pemanfaatannya terlindungi secara hukum.</p>
+            </div>
+            <div class="impact-box solusi">
+                <h4><i class="fa-solid fa-gears"></i> Pencatatan DJKI &amp; QRCBN</h4>
+                <p>Seluruh ekosistem karya didaftarkan resmi melalui <strong>LPPM UNESA</strong> ke <strong>Kementerian Hukum RI</strong> (bersegel elektronik BSrE BSSN) serta diterbitkan dalam bentuk buku bahan ajar ber-<strong>QRCBN</strong>.</p>
+            </div>
+            <div class="impact-box terpakai">
+                <h4><i class="fa-solid fa-circle-check"></i> Bukti Legalitas &amp; Implementasi</h4>
+                <p>Menghasilkan <strong>4 Sertifikat HKI resmi</strong> (Pencipta Utama Program Komputer <code>001545413</code>, Modul <code>001546999</code>, Video <code>001503491</code>, Poster <code>001060188</code>) dan <strong>Buku QRCBN 62-11090-5390-587</strong> yang menopang adopsi nyata di SMK mitra.</p>
+            </div>
+        </div>
+
         <p>Seluruh karya kekayaan intelektual berikut telah memperoleh bukti pencatatan legal (disegel elektronik oleh Balai Besar Sertifikasi Elektronik / BSrE BSSN dengan kode QR verifikasi keaslian) serta penerbitan bahan ajar terdaftar:</p>
 
         <div class="table-wrap">

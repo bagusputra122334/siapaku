@@ -3,237 +3,626 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curriculum Vitae | Bagus Dwi Cahya Putra</title>
+<title>Curriculum Vitae – Bagus Dwi Cahya Putra</title>
 <link rel="icon" type="image/png" href="img/br.png">
-<meta name="description" content="Unduh Curriculum Vitae (CV) Bagus Dwi Cahya Putra.">
+<meta name="description" content="Curriculum Vitae 1 Halaman A4 Bagus Dwi Cahya Putra (S1 Pendidikan Teknologi Informasi UNESA): Juara 1 Nasional LIDM VII 2026 MDP, Magang SIMAGANG Diskominfo SP Tuban, 4 Sertifikat HKI Kemenkum RI, Buku Bahan Ajar ber-QRCBN, Sekretaris Umum DPM FT UNESA 2026, dan LKMM-TL Universitas Brawijaya.">
+
+<!-- Preconnect & Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"></noscript>
+<!-- Font Awesome 6.4.0 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
 <style>
     :root {
         --primary: #B22222;
         --primary-dark: #8B0000;
-        --text: #222;
-        --text-light: #444;
-        --radius-sm: clamp(8px, 2vw, 12px);
-        --radius-md: clamp(10px, 2.5vw, 18px);
-        --radius-lg: clamp(14px, 3.5vw, 24px);
-        --space-xs: clamp(0.35rem, 1.2vw, 0.5rem);
-        --space-sm: clamp(0.6rem, 2vw, 0.9rem);
-        --space-md: clamp(0.9rem, 3vw, 1.5rem);
-        --space-lg: clamp(1.4rem, 4.5vw, 2.5rem);
-        --space-xl: clamp(2rem, 7vw, 4rem);
+        --ink: #1e242c;
+        --muted: #4b5563;
+        --line: #e7d6d6;
+        --tint: #fff7f7;
     }
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-    body{
-        font-family:'Poppins', sans-serif;
-        background:transparent;
-        margin:0;
-        line-height:1.65;
-        color:#222;
-        overflow-x:hidden;
-        padding-left: env(safe-area-inset-left);
-        padding-right: env(safe-area-inset-right);
-        padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    body {
+        font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        color: var(--ink);
+        background: transparent;
+        overflow-x: hidden;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        transition: opacity 0.25s ease;
     }
-    * { box-sizing: border-box; }
-    img { max-width: 100%; height: auto; display: block; }
-    .bg3d{
-        position:fixed;
-        inset:0;
-        z-index:-1;
-        pointer-events:none;
+    body.page-exit { opacity: 0; }
+
+    #bg3d-cv {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
         background:
-          radial-gradient(ellipse at 20% 10%, rgba(255,235,238,0.9) 0%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0.2) 60%),
-          linear-gradient(135deg, rgba(178,34,34,0.12), rgba(255,77,77,0.08) 60%, rgba(178,34,34,0.12));
+            radial-gradient(ellipse at 20% 10%, rgba(255, 235, 238, 0.94) 0%, rgba(255, 255, 255, 0.78) 48%, rgba(255, 255, 255, 0.35) 75%),
+            linear-gradient(135deg, rgba(178, 34, 34, 0.11), rgba(255, 77, 77, 0.06) 60%, rgba(178, 34, 34, 0.11));
     }
-    .container{
-        max-width:1100px;
-        margin: clamp(10px, 2.5vw, 20px) auto;
-        margin-top: clamp(12px, 3vw, 40px);
-        margin-bottom: clamp(12px, 3vw, 40px);
-        background:rgba(255,255,255,0.92);
-        padding: clamp(1rem, 4vw, 2.5rem);
-        border-radius: var(--radius-lg);
-        box-shadow:0 25px 50px rgba(0,0,0,0.12);
-        backdrop-filter:blur(15px);
-        -webkit-backdrop-filter:blur(15px);
-        border:1px solid rgba(255,255,255,0.3);
-        width: min(1100px, calc(100% - clamp(0.7rem, 4vw, 2rem)));
+
+    /* Outer Stage */
+    .cv-stage {
+        width: min(210mm, calc(100% - 1.2rem));
+        margin: clamp(12px, 2.5vw, 28px) auto clamp(24px, 4vw, 44px);
+    }
+
+    /* Top Control Bar (hidden in print) */
+    .cv-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(178, 34, 34, 0.16);
+        border-radius: 14px;
+        padding: 0.65rem 0.95rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+    .toolbar-left, .toolbar-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
     }
     .back-btn {
         display: inline-flex;
         align-items: center;
-        gap: clamp(4px, 1vw, 8px);
+        gap: 6px;
         text-decoration: none;
-        color: #B22222;
+        color: var(--primary);
         font-weight: 600;
-        margin-bottom: clamp(1rem, 3.5vw, 2rem);
-        transition: 0.3s;
         background: rgba(178, 34, 34, 0.1);
-        padding: clamp(0.45rem, 1.8vw, 0.65rem) clamp(0.75rem, 2.8vw, 1.1rem);
-        border-radius: var(--radius-sm);
-        font-size: clamp(0.75rem, 2.3vw, 0.95rem);
-        min-height: 40px;
+        padding: 0.45rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        min-height: 38px;
+        transition: transform 0.2s ease, background 0.2s ease;
     }
-    .back-btn:hover {
-        transform: translateX(-5px);
-        background: rgba(178, 34, 34, 0.2);
-    }
-    h1{
-        text-align:center;
-        margin-bottom: clamp(0.8rem, 2.8vw, 1.6rem);
-        margin-top: clamp(0.5rem, 2vw, 1rem);
-        color: #B22222;
-        font-size: clamp(1.5rem, 5.8vw, 2.6rem);
-        line-height: 1.2;
-    }
-    .cv-subtitle {
-        text-align: center;
-        color: #666;
-        font-size: clamp(0.82rem, 2.5vw, 1rem);
-        margin-bottom: clamp(1.2rem, 4vw, 2.2rem);
-    }
-    .cv-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: clamp(0.6rem, 2vw, 1rem);
-        margin-bottom: clamp(1.2rem, 4vw, 2.2rem);
-    }
-    .btn-cv {
+    .back-btn:hover { transform: translateX(-3px); background: rgba(178, 34, 34, 0.18); }
+
+    .btn-action {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: clamp(6px, 1.3vw, 10px);
+        gap: 6px;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.8rem;
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        min-height: 38px;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(178, 34, 34, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(178, 34, 34, 0.38); }
+    .btn-outline {
+        background: #fff;
+        color: var(--primary-dark);
+        border: 1.5px solid rgba(178, 34, 34, 0.35);
+    }
+    .btn-outline:hover { background: #fff5f5; border-color: var(--primary); }
+    .btn-outline.active-mode { background: #1e242c; color: #fff; border-color: #1e242c; }
+
+    /* =====================================================================
+       EXACT 1-PAGE A4 PAPER SHEET (210mm x 297mm)
+       ===================================================================== */
+    .cv-page {
+        width: 100%;
+        min-height: 297mm;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
+        border: 1px solid rgba(178, 34, 34, 0.16);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Compact Executive Header (~104px) */
+    .cv-header {
+        background: linear-gradient(135deg, #7c0a0a 0%, #B22222 58%, #961616 100%);
+        color: #fff;
+        padding: 15px 22px 14px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .cv-photo {
+        width: 68px;
+        height: 86px;
+        flex: 0 0 68px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2.5px solid rgba(255, 255, 255, 0.88);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        background: #8B0000;
+    }
+    .cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .cv-head-text { flex: 1; min-width: 0; }
+    .cv-name {
+        margin: 0 0 2px;
+        font-size: 21px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+    }
+    .cv-role {
+        margin: 0 0 7px;
+        font-size: 10.6px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: #fde8e8;
+    }
+    .cv-contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 12px;
+        font-size: 9.4px;
+        line-height: 1.4;
+    }
+    .cv-contacts a, .cv-contacts span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4.5px;
         color: #fff;
         text-decoration: none;
-        font-weight: 700;
-        padding: clamp(0.7rem, 2.3vw, 0.95rem) clamp(1.3rem, 4vw, 2.2rem);
-        border-radius: 999px;
-        font-size: clamp(0.82rem, 2.5vw, 1rem);
-        min-height: 44px;
-        box-shadow: 0 clamp(6px, 1.5vw, 14px) rgba(178,34,34,0.32);
-        transition: transform 0.25s, box-shadow 0.25s;
+        white-space: nowrap;
     }
-    .btn-cv:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 clamp(10px, 2.5vw, 20px) rgba(178,34,34,0.42);
-    }
-    .btn-download {
-        background: linear-gradient(135deg, #B22222 0%, #8B0000 100%);
-    }
-    .btn-open {
-        background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
-        box-shadow: 0 clamp(6px, 1.5vw, 14px) rgba(13, 71, 161, 0.32);
-    }
-    .btn-open:hover {
-        box-shadow: 0 clamp(10px, 2.5vw, 20px) rgba(13, 71, 161, 0.42);
-    }
-    .btn-cv i { font-size: clamp(0.9rem, 2.6vw, 1.05rem); }
+    .cv-contacts a:hover { text-decoration: underline; }
+    .cv-contacts i { color: #fcd34d; font-size: 9px; }
 
-    .cv-embed-wrap {
-        width: 100%;
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        box-shadow: 0 clamp(10px, 2.5vw, 22px) rgba(0,0,0,0.12);
-        border: 1px solid rgba(139,0,0,0.2);
-        background: #fafafa;
-        margin-top: clamp(0.6rem, 2vw, 1rem);
+    /* Highlight Metrics Ribbon (4-col single row, ultra-compact) */
+    .cv-ribbon {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: #fff7f7;
+        border-bottom: 1.5px solid rgba(178, 34, 34, 0.16);
     }
-    .cv-iframe {
-        width: 100%;
-        height: clamp(560px, 120vw, 100vh);
-        max-height: 90vh;
-        min-height: 480px;
-        border: 0;
-        display: block;
-    }
-    .cv-hint {
+    .ribbon-item {
+        padding: 7px 8px;
         text-align: center;
-        margin-top: clamp(1rem, 3vw, 1.8rem);
-        font-size: clamp(0.75rem, 2.2vw, 0.92rem);
-        color: #666;
+        border-right: 1px solid rgba(178, 34, 34, 0.12);
     }
-    .cv-hint i { color: #B22222; }
+    .ribbon-item:last-child { border-right: none; }
+    .ribbon-val {
+        font-size: 10.6px;
+        font-weight: 700;
+        color: var(--primary-dark);
+        line-height: 1.2;
+    }
+    .ribbon-item.gold .ribbon-val { color: #b45309; }
+    .ribbon-sub {
+        font-size: 8.4px;
+        color: var(--muted);
+        font-weight: 500;
+        line-height: 1.25;
+        margin-top: 1px;
+    }
+
+    /* Main 2-Column Body (63% Main | 37% Sidebar) */
+    .cv-columns {
+        display: grid;
+        grid-template-columns: 1.68fr 1fr;
+        gap: 16px;
+        padding: 14px 20px 12px;
+        flex: 1;
+        align-items: start;
+    }
+
+    .col-right {
+        border-left: 1px solid #f0e2e2;
+        padding-left: 14px;
+    }
+
+    /* Section Headings */
+    .sec { margin-bottom: 10px; }
+    .sec:last-child { margin-bottom: 0; }
+    .sec-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 5.5px;
+        padding-bottom: 2.5px;
+        font-size: 10.4px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.055em;
+        color: var(--primary-dark);
+        border-bottom: 1.5px solid var(--primary);
+    }
+    .sec-title i { color: var(--primary); font-size: 9.5px; }
+
+    /* Summary */
+    .summary-p {
+        margin: 0;
+        font-size: 9.4px;
+        line-height: 1.48;
+        color: #2b323b;
+        text-align: justify;
+    }
+
+    /* Entries */
+    .item { margin-bottom: 7px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+    }
+    .item-title {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.3;
+    }
+    .item-title a { color: inherit; text-decoration: none; }
+    .item-title a:hover { color: var(--primary); text-decoration: underline; }
+    .item-date {
+        font-size: 8.6px;
+        font-weight: 600;
+        color: var(--primary-dark);
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .item-sub {
+        font-size: 9px;
+        font-weight: 600;
+        color: var(--primary);
+        line-height: 1.3;
+        margin-bottom: 2.5px;
+    }
+
+    ul.bullets {
+        margin: 2px 0 0 13px;
+        padding: 0;
+    }
+    ul.bullets li {
+        font-size: 9.1px;
+        line-height: 1.42;
+        color: #333c47;
+        margin-bottom: 2px;
+        text-align: justify;
+    }
+    ul.bullets li:last-child { margin-bottom: 0; }
+
+    /* Compact Project List */
+    .proj-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .proj-list li {
+        font-size: 9px;
+        line-height: 1.42;
+        color: #333c47;
+        margin-bottom: 4.5px;
+        padding-left: 8px;
+        border-left: 2px solid rgba(178, 34, 34, 0.28);
+    }
+    .proj-list li:last-child { margin-bottom: 0; }
+    .proj-list a {
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: none;
+    }
+    .proj-list a:hover { color: var(--primary); text-decoration: underline; }
+    .proj-yr {
+        font-size: 8.2px;
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
+
+    /* Compact Org 2-col or list */
+    .org-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .org-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 9px;
+        line-height: 1.4;
+        margin-bottom: 3.5px;
+        color: #2f3742;
+    }
+    .org-list li:last-child { margin-bottom: 0; }
+    .org-list strong { color: var(--ink); }
+    .org-list .org-yr { font-size: 8.3px; font-weight: 600; color: var(--primary-dark); white-space: nowrap; }
+
+    /* Sidebar Cards & Lists */
+    .edu-item { margin-bottom: 6px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-school { font-size: 9.6px; font-weight: 700; color: var(--ink); line-height: 1.28; }
+    .edu-meta { font-size: 8.6px; font-weight: 600; color: var(--primary); line-height: 1.3; }
+    .edu-desc { font-size: 8.5px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+
+    .hki-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .hki-list li {
+        background: #fff9f9;
+        border: 1px solid #f0dede;
+        border-left: 2.5px solid var(--primary);
+        border-radius: 5px;
+        padding: 4.5px 6.5px;
+        margin-bottom: 4.5px;
+        font-size: 8.5px;
+        line-height: 1.34;
+    }
+    .hki-list li:last-child { margin-bottom: 0; }
+    .hki-list li.gold-hki {
+        background: #fffdf5;
+        border-color: #f3dfad;
+        border-left-color: #d97706;
+    }
+    .hki-list strong { display: block; color: var(--ink); font-size: 8.7px; }
+    .hki-code {
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 8px;
+        color: var(--primary-dark);
+        font-weight: 700;
+    }
+    .hki-list a { color: inherit; text-decoration: none; }
+    .hki-list a:hover strong { color: var(--primary); text-decoration: underline; }
+
+    .train-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .train-list li {
+        font-size: 8.6px;
+        line-height: 1.38;
+        margin-bottom: 3.5px;
+        padding-left: 7px;
+        border-left: 2px solid rgba(178, 34, 34, 0.3);
+        color: #2f3742;
+    }
+    .train-list li:last-child { margin-bottom: 0; }
+    .train-list strong { color: var(--ink); }
+
+    .skill-cat { margin-bottom: 6px; }
+    .skill-cat:last-child { margin-bottom: 0; }
+    .skill-cat-lbl {
+        font-size: 8.4px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--primary-dark);
+        margin-bottom: 2px;
+        letter-spacing: 0.03em;
+    }
+    .skill-cat-val {
+        font-size: 8.6px;
+        line-height: 1.42;
+        color: #333c47;
+    }
+
+    /* Compact Page Footer */
+    .cv-page-foot {
+        padding: 6px 20px;
+        background: #fdf6f6;
+        border-top: 1px solid rgba(178, 34, 34, 0.14);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.3px;
+        color: var(--muted);
+    }
+    .cv-page-foot a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    .cv-page-foot a:hover { text-decoration: underline; }
+
+    /* Bottom Tip Bar outside the A4 paper (hidden in print) */
+    .cv-note-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 0.85rem;
+        padding: 0.65rem 1rem;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(178, 34, 34, 0.14);
+        border-radius: 12px;
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+    .cv-note-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .cv-note-links a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    .cv-note-links a:hover { text-decoration: underline; }
+
+    /* =====================================================================
+       ATS PLAIN MODE (Pure Monochrome, No Photo, Strictly 1 Page A4)
+       ===================================================================== */
+    body.ats-mode .cv-header {
+        background: #fff;
+        color: #111;
+        border-bottom: 2px solid #111;
+        padding: 13px 20px 10px;
+    }
+    body.ats-mode .cv-photo,
+    body.ats-mode .cv-ribbon { display: none; }
+    body.ats-mode .cv-name { color: #111; }
+    body.ats-mode .cv-role { color: #333; }
+    body.ats-mode .cv-contacts a,
+    body.ats-mode .cv-contacts span,
+    body.ats-mode .cv-contacts i { color: #222; }
+    body.ats-mode .sec-title { color: #111; border-bottom-color: #111; }
+    body.ats-mode .sec-title i { display: none; }
+    body.ats-mode .item-sub,
+    body.ats-mode .item-date,
+    body.ats-mode .edu-meta,
+    body.ats-mode .proj-yr,
+    body.ats-mode .org-yr,
+    body.ats-mode .hki-code,
+    body.ats-mode .skill-cat-lbl { color: #111; }
+    body.ats-mode .hki-list li,
+    body.ats-mode .hki-list li.gold-hki {
+        background: #fff;
+        border-color: #d1d5db;
+        border-left-color: #374151;
+    }
+    body.ats-mode .proj-list li,
+    body.ats-mode .train-list li { border-left-color: #9ca3af; }
+    body.ats-mode .col-right { border-left-color: #d1d5db; }
+    body.ats-mode .cv-page-foot { background: #fff; border-top-color: #d1d5db; }
+
+    /* Toast */
+    .cv-toast {
+        position: fixed;
+        bottom: 1.4rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(18px);
+        background: #1e242c;
+        color: #fff;
+        padding: 0.6rem 1.2rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10001;
+    }
+    .cv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Preloader */
     #preloader {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background-color: #FDF2F2;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
-        transition: opacity 0.6s ease, visibility 0.6s ease;
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background-color: #FDF2F2; display: flex; justify-content: center; align-items: center;
+        z-index: 9999; transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #preloader.fade-out { opacity: 0; visibility: hidden; }
-    .preloader-content {
-        text-align: center;
-        position: relative;
-        width: clamp(110px, 32vw, 150px);
-        height: clamp(110px, 32vw, 150px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+    .preloader-content { text-align: center; position: relative; width: clamp(110px, 32vw, 150px); height: clamp(110px, 32vw, 150px); display: flex; justify-content: center; align-items: center; }
     .preloader-logo-container { position: relative; width: clamp(90px, 26vw, 120px); height: clamp(90px, 26vw, 120px); }
     .preloader-piece {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background-image: url('img/br.png');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        opacity: 0;
-        filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.1));
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url('img/br.png'); background-size: contain; background-repeat: no-repeat; background-position: center;
+        opacity: 0; filter: drop-shadow(0 0 10px rgba(178, 34, 34, 0.1));
     }
     .piece-tl { clip-path: inset(0 50% 50% 0); transform: translate(-50px, -50px); animation: assemble 1s forwards ease-out 0.1s; }
     .piece-tr { clip-path: inset(0 0 50% 50%); transform: translate(50px, -50px); animation: assemble 1s forwards ease-out 0.2s; }
     .piece-bl { clip-path: inset(50% 50% 0 0); transform: translate(-50px, 50px); animation: assemble 1s forwards ease-out 0.3s; }
     .piece-br { clip-path: inset(50% 0 0 50%); transform: translate(50px, 50px); animation: assemble 1s forwards ease-out 0.4s; }
     @keyframes assemble { to { transform: translate(0, 0); opacity: 1; } }
-    .preloader-text {
-        position: absolute;
-        bottom: clamp(-28px, -8vw, -40px);
-        width: 100%;
-        font-weight: 700;
-        color: #B22222;
-        letter-spacing: clamp(2px, 0.6vw, 4px);
-        text-transform: uppercase;
-        font-size: clamp(0.65rem, 2vw, 0.8rem);
-        font-family: 'Poppins', sans-serif;
-        opacity: 0;
-        animation: preloader-fade-in 0.8s forwards ease-out 1.2s;
-    }
-    @keyframes preloader-fade-in { to { opacity: 1; transform: translateY(-5px); } }
+    .preloader-text { position: absolute; bottom: clamp(-28px, -8vw, -40px); width: 100%; font-weight: 700; color: #B22222; letter-spacing: clamp(2px, 0.6vw, 4px); text-transform: uppercase; font-size: clamp(0.65rem, 2vw, 0.8rem); }
 
-    @media (max-width: 480px) {
-        .container {
-            width: calc(100% - clamp(0.5rem, 3vw, 0.8rem));
-            padding: clamp(0.85rem, 4vw, 1.3rem);
-        }
-        .cv-iframe { min-height: 420px; }
+    /* =====================================================================
+       MOBILE SCREEN ONLY (@media screen prevents print from EVER stacking!)
+       ===================================================================== */
+    @media screen and (max-width: 720px) {
+        .cv-toolbar { justify-content: center; }
+        .toolbar-left, .toolbar-right { justify-content: center; }
+        .cv-page { min-height: auto; }
+        .cv-header { flex-direction: column; text-align: center; padding: 16px 14px; }
+        .cv-contacts { justify-content: center; }
+        .cv-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ribbon-item { border-bottom: 1px solid rgba(178, 34, 34, 0.1); }
+        .cv-columns { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+        .col-right { border-left: none; border-top: 1px solid #f0e2e2; padding-left: 0; padding-top: 12px; }
+        .summary-p, ul.bullets li, .proj-list li, .org-list li { font-size: 12.5px; }
+        .item-title { font-size: 13.5px; }
+        .sec-title { font-size: 13px; }
+        .hki-list li, .train-list li, .skill-cat-val, .edu-desc { font-size: 12px; }
+        .edu-school { font-size: 13px; }
+        .cv-page-foot { flex-direction: column; gap: 4px; text-align: center; }
     }
-    @media (max-width: 380px) {
-        h1 { font-size: clamp(1.3rem, 6.2vw, 1.6rem); }
+
+    /* =====================================================================
+       STRICT 1-SHEET A4 PRINT / SAVE AS PDF (GUARANTEED 1 SHEET OF PAPER)
+       ===================================================================== */
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+    @media print {
+        html, body {
+            width: 210mm !important;
+            height: 295mm !important;
+            max-height: 295mm !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff !important;
+            overflow: hidden !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        #bg3d-cv, #preloader, .no-print, .cv-toast { display: none !important; }
+        .cv-stage {
+            width: 210mm !important;
+            height: 295mm !important;
+            max-height: 295mm !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+        .cv-page {
+            width: 210mm !important;
+            height: 295mm !important;
+            min-height: 0 !important;
+            max-height: 295mm !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: hidden !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+        }
+        .cv-columns {
+            grid-template-columns: 1.68fr 1fr !important;
+            padding: 13px 18px 10px !important;
+        }
+        .cv-ribbon {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+        .col-right {
+            border-left: 1px solid #ead8d8 !important;
+            padding-left: 13px !important;
+        }
+        a { text-decoration: none !important; }
     }
 </style>
-<link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body id="top">
+
+<!-- Preloader -->
 <div id="preloader">
     <div class="preloader-content">
         <div class="preloader-logo-container">
@@ -242,62 +631,401 @@
             <div class="preloader-piece piece-bl"></div>
             <div class="preloader-piece piece-br"></div>
         </div>
-        <div class="preloader-text">Blackrose.</div>
+        <div class="preloader-text">By Blackrose.</div>
     </div>
 </div>
 
-<div class="bg3d"></div>
-<div class="container">
+<div id="bg3d-cv"></div>
 
-<a href="index.html" class="back-btn"><i class="fa-solid fa-house"></i> Kembali ke Beranda</a>
+<div class="cv-stage">
+    <!-- Toolbar -->
+    <div class="cv-toolbar no-print">
+        <div class="toolbar-left">
+            <a href="index.html" class="back-btn js-exit-home">
+                <i class="fa-solid fa-house"></i> Beranda
+            </a>
+        </div>
+        <div class="toolbar-right">
+            <button type="button" class="btn-action btn-outline" id="btn-ats-toggle" aria-pressed="false">
+                <i class="fa-solid fa-file-lines"></i> <span id="ats-label">Mode ATS Murni</span>
+            </button>
+            <button type="button" class="btn-action btn-outline" id="btn-copy-cv">
+                <i class="fa-regular fa-copy"></i> Salin Teks
+            </button>
+            <button type="button" class="btn-action btn-primary" id="btn-print-cv">
+                <i class="fa-solid fa-file-pdf"></i> Cetak / Simpan PDF (1 Lembar A4)
+            </button>
+        </div>
+    </div>
 
-<h1>Curriculum Vitae</h1>
-<p class="cv-subtitle"><i class="fa-solid fa-user-tie" style="color:#8B0000"></i> Bagus Dwi Cahya Putra &nbsp;•&nbsp; Portofolio Profesional</p>
+    <!-- EXACT 1-PAGE A4 SHEET -->
+    <main class="cv-page" id="cv-document">
+        <!-- Header -->
+        <header class="cv-header">
+            <div class="cv-photo">
+                <img src="img/24050974004.webp" alt="Bagus Dwi Cahya Putra" fetchpriority="high" decoding="async">
+            </div>
+            <div class="cv-head-text">
+                <h1 class="cv-name">Bagus Dwi Cahya Putra</h1>
+                <p class="cv-role">Full-Stack Software Developer &amp; EdTech Innovator &nbsp;|&nbsp; S1 Pendidikan Teknologi Informasi – Universitas Negeri Surabaya (NIM 24050974004)</p>
+                <div class="cv-contacts">
+                    <span><i class="fa-solid fa-location-dot"></i> Tuban &amp; Surabaya, Jawa Timur</span>
+                    <a href="mailto:bagusdwijunior@gmail.com"><i class="fa-solid fa-envelope"></i> bagusdwijunior@gmail.com</a>
+                    <a href="https://wa.me/6283149045901" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> +62 831-4904-5901</a>
+                    <a href="https://www.linkedin.com/in/bagus-dwi-cahya-putra-304114377" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/bagus-dwi-cahya-putra</a>
+                    <a href="https://github.com/bagusputra122334" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/bagusputra122334</a>
+                </div>
+            </div>
+        </header>
 
-<div class="cv-actions">
-    <a class="btn-cv btn-download" href="https://drive.google.com/uc?export=download&id=1S9n00EIHwBYHh5x3LoFRUCt_lGQv94wD" download target="_blank" rel="noopener noreferrer">
-        <i class="fa-solid fa-file-arrow-down"></i>
-        Unduh CV (PDF)
-    </a>
-    <a class="btn-cv btn-open" href="https://drive.google.com/file/d/1S9n00EIHwBYHh5x3LoFRUCt_lGQv94wD/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-        <i class="fa-solid fa-up-right-from-square"></i>
-        Buka di Google Drive
-    </a>
+        <!-- 4-Column Highlights Ribbon -->
+        <div class="cv-ribbon">
+            <div class="ribbon-item gold">
+                <div class="ribbon-val">Juara 1 Nasional</div>
+                <div class="ribbon-sub">LIDM VII 2026 – Divisi MDP</div>
+            </div>
+            <div class="ribbon-item">
+                <div class="ribbon-val">4 HKI + 1 Buku QRCBN</div>
+                <div class="ribbon-sub">Resmi Kemenkum RI &amp; LPPM UNESA</div>
+            </div>
+            <div class="ribbon-item">
+                <div class="ribbon-val">GovTech Live Production</div>
+                <div class="ribbon-sub">SIMAGANG Tuban · 260/260 Test</div>
+            </div>
+            <div class="ribbon-item">
+                <div class="ribbon-val">Sekretaris Umum</div>
+                <div class="ribbon-sub">DPM FT UNESA 2026 · LKMM-TL UB</div>
+            </div>
+        </div>
+
+        <!-- 2-Column Compact Body -->
+        <div class="cv-columns">
+            <!-- LEFT COLUMN (63%): Summary, Internship, National Award, Key Projects, Leadership -->
+            <div class="col-left">
+                <!-- 1. Ringkasan -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-user-tie"></i> Ringkasan Profesional</h2>
+                    <p class="summary-p">
+                        Mahasiswa <strong>S1 Pendidikan Teknologi Informasi UNESA</strong> (Angkatan 2024) yang berfokus pada pengembangan perangkat lunak <em>Full-Stack Web</em>, <em>Android</em>, <em>Desktop</em>, dan inovasi <em>EdTech</em>. Peraih <strong>Juara 1 Nasional LIDM VII 2026 (MDP)</strong>, pengembang sistem layanan publik produksi di <strong>Diskominfo SP Kabupaten Tuban</strong> berstandar keamanan BSSN, pemegang <strong>4 Sertifikat HKI Kemenkum RI</strong> &amp; <strong>1 Buku Bahan Ajar ber-QRCBN</strong>, serta aktif memimpin kelembagaan sebagai <strong>Sekretaris Umum DPM FT UNESA 2026</strong>.
+                    </p>
+                </section>
+
+                <!-- 2. Pengalaman Magang -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-briefcase"></i> Pengalaman Magang</h2>
+                    <div class="item">
+                        <div class="item-head">
+                            <h3 class="item-title"><a href="Simagang.html">Full-Stack Web Developer Intern (Mobilitas Akademik Magang Berdampak)</a></h3>
+                            <span class="item-date">Agu – Nov 2026</span>
+                        </div>
+                        <div class="item-sub">Diskominfo SP Kabupaten Tuban (Bidang Aplikasi Informatika) • pemdi.tubankab.go.id/simagang</div>
+                        <ul class="bullets">
+                            <li>Merancang &amp; membangun <strong>SIMAGANG</strong>, portal magang <em>single-door</em> lintas OPD berbasis <strong>5-Tier Laravel 13.8</strong> (51 Controllers, 23 tabel MySQL) dengan otorisasi <strong>Multi-Role RBAC 5 Peran</strong> terisolasi.</li>
+                            <li>Mengembangkan <strong>Modul E-Mentoring Adaptif</strong> (lampiran hingga 25 MB), mencapai <strong>260/260 PHPUnit Test lulus</strong> (1.220 <em>assertions</em>), serta menuntaskan <strong>100% remediasi 4 temuan Pentest standar BSSN &amp; SPBE</strong>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 3. Prestasi Nasional -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-trophy"></i> Prestasi Nasional</h2>
+                    <div class="item">
+                        <div class="item-head">
+                            <h3 class="item-title"><a href="Mechsim.html">Juara 1 Nasional — LIDM VII Tahun 2026 (Divisi Microteaching Digital Pendidikan)</a></h3>
+                            <span class="item-date">2026</span>
+                        </div>
+                        <div class="item-sub">Universitas Negeri Surabaya • Live: mechsim-lab.vercel.app</div>
+                        <ul class="bullets">
+                            <li><strong>Pengembang Utama &amp; Arsitek Virtual MECHSIM Laboratory</strong> — mengatasi terbatasnya unit trainer fisik &amp; <strong>telah diterapkan langsung di SMK Antartika Surabaya</strong> lewat Web 3D <strong>Three.js</strong>, SVG <em>Power Flow</em>, &amp; <strong>Supabase Realtime</strong> (<em>Freeze Layar</em>, <em>SOS</em>, 14/14 <em>Black-Box Test</em> lulus).</li>
+                            <li>Melahirkan <strong>3 Sertifikat HKI Kemenkum RI</strong> (Pencipta Utama HKI Program Komputer) dan <strong>1 Buku Bahan Ajar ber-QRCBN</strong>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 4. Proyek Perangkat Lunak & Riset -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-laptop-code"></i> Proyek Perangkat Lunak &amp; Riset Unggulan</h2>
+                    <ul class="proj-list">
+                        <li><a href="Lidm2026.html">LibMitLes – Perpustakaan Digital SMAN 14 Surabaya</a> <span class="proj-yr">(2026 · LIDM ITDP)</span> — Menjawab kebutuhan sekolah mitra (antrean, kartu fisik &amp; catat manual) lewat Face Recognition, BibhoBot Gemini AI, Analytics, Midtrans &amp; Neon DB.</li>
+                        <li><a href="Smartpest.html">SMARTPEST-LANGKAP – Smart Farming Energi Surya</a> <span class="proj-yr">(2026 · SDGs 2)</span> — Menekan rugi hama ±20% pada 268 Ha sawah (684 petani &amp; 10 SPPG) lewat 4 unit Panel Surya 20Wp (HC-SR04, PIR, AMG8833, UV 3W) + Web Desa.</li>
+                        <li><a href="Mobile.html">Obatin – Aplikasi Android Pengingat Obat</a> <span class="proj-yr">(2025 · Kotlin &amp; Firebase)</span> — Mengatasi pasien lupa jadwal terapi lewat Firebase Auth &amp; RTDB NoSQL (UID), MPAndroidChart Dual-Bar &amp; 8/8 Black-Box Test lulus.</li>
+                        <li><a href="Bam.html">BAM Teknik – Marketplace Desktop Alat Teknik</a> <span class="proj-yr">(2025 · Java OOP &amp; MySQL)</span> — Mengganti kasir &amp; stok manual toko teknik lewat katalog multi-user Customer/Admin, keranjang otomatis, Cash/QRIS &amp; cetak struk.</li>
+                        <li><a href="ClassManagement.html">Class Management System</a> <span class="proj-yr">(2025 · VB.NET &amp; MySQL)</span> — Mengatasi arsip kertas kelas lewat 8 modul administrasi offline-ready (absensi, jadwal, piket, nilai, inventaris, ReportViewer) &amp; 3 peran.</li>
+                        <li><a href="VisualisasiRektorat.html">Visualisasi 2D Gedung Rektorat UNESA</a> <span class="proj-yr">(2025 · C++ &amp; OpenGL/GLUT)</span> — Media pembelajaran visual grafika komputer berbasis primitif 2D <code>GL_QUADS</code>, transformasi geometri &amp; kontrol kamera keyboard.</li>
+                    </ul>
+                </section>
+
+                <!-- 5. Organisasi & Kepemimpinan -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-people-group"></i> Pengalaman Organisasi &amp; Kepanitiaan</h2>
+                    <ul class="org-list">
+                        <li><span><strong>Sekretaris Umum</strong> — Dewan Perwakilan Mahasiswa (DPM) FT UNESA</span><span class="org-yr">2026</span></li>
+                        <li><span><strong>Departemen Dalam Negeri</strong> — Badan Eksekutif Mahasiswa (BEM) FT UNESA</span><span class="org-yr">2025</span></li>
+                        <li><span><strong>Bendahara Umum</strong> (2025–2026) &amp; Dept. Jaringan (2023–2024) — PAC IPNU Rengel</span><span class="org-yr">2023–2026</span></li>
+                        <li><span><strong>Dept. Agama &amp; Ketua Pelaksana Semarak Ramadhan</strong> — Format R Tuban</span><span class="org-yr">2025–2026</span></li>
+                        <li><span><strong>Ketua Pelaksana</strong> — LKMM-TM FT UNESA &amp; PKKMB FT UNESA</span><span class="org-yr">2025</span></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN (37%): Education, HKI/Book Legal, Training, Skills -->
+            <aside class="col-right">
+                <!-- 1. Pendidikan -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h2>
+                    <div class="edu-item">
+                        <div class="edu-school">Universitas Negeri Surabaya</div>
+                        <div class="edu-meta">S1 Pendidikan Teknologi Informasi · 2024 – Skrg</div>
+                        <div class="edu-desc">Fakultas Teknik · Fokus Rekayasa Perangkat Lunak, UI/UX, AI Terapan &amp; EdTech.</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-school">SMAN 1 Rengel, Kab. Tuban</div>
+                        <div class="edu-meta">Sekolah Menengah Atas · 2021 – 2024</div>
+                        <div class="edu-desc">Fondasi akademik, kepemimpinan kelas &amp; organisasi pelajar.</div>
+                    </div>
+                </section>
+
+                <!-- 2. HKI & Publikasi -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-certificate"></i> HKI &amp; Publikasi Resmi</h2>
+                    <ul class="hki-list">
+                        <li class="gold-hki">
+                            <a href="Hki.html#hki-program">
+                                <strong>HKI Program Komputer (Pencipta Utama)</strong>
+                                Virtual MECHSIM Power Flow Simulator<br>
+                                <span class="hki-code">EC002026201024 · No. 001545413 (2026)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Hki.html#hki-modul">
+                                <strong>HKI Modul Bahan Ajar</strong>
+                                Power Flow Sistem Transmisi Manual<br>
+                                <span class="hki-code">EC002026201840 · No. 001546999 (2026)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Hki.html#hki-video">
+                                <strong>HKI Karya Siaran Video</strong>
+                                Microteaching Digital Virtual MECHSIM<br>
+                                <span class="hki-code">EC002026180724 · No. 001503491 (2026)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Hki.html#hki-statistika">
+                                <strong>HKI Poster Riset Statistika</strong>
+                                Lingkungan Belajar &amp; Motivasi Mahasiswa<br>
+                                <span class="hki-code">EC002025219928 · No. 001060188 (2025)</span>
+                            </a>
+                        </li>
+                        <li class="gold-hki">
+                            <a href="Hki.html#bahan-ajar">
+                                <strong>Buku Bahan Ajar Resmi (Terbit 2026)</strong>
+                                Sistem Transmisi Manual Virtual MechSim<br>
+                                <span class="hki-code">QRCBN 62-11090-5390-587</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 3. Pelatihan -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-award"></i> Pelatihan Kepemimpinan</h2>
+                    <ul class="train-list">
+                        <li><strong>LKMM-TL (Tingkat Lanjut)</strong> — Univ. Brawijaya (2026)</li>
+                        <li><strong>LKMM-TM (Tingkat Menengah)</strong> — BEM Fisipol UNESA (2025)</li>
+                        <li><strong>Pelatihan Legislatif</strong> — MPM UNESA (2025)</li>
+                        <li><strong>LKMM-TD</strong> — HMP Ekonomi × Ekis UNESA (2025)</li>
+                        <li><strong>LKMM Pra-TD</strong> — HMP Informatika UNESA (2024)</li>
+                    </ul>
+                </section>
+
+                <!-- 4. Keahlian -->
+                <section class="sec">
+                    <h2 class="sec-title"><i class="fa-solid fa-screwdriver-wrench"></i> Keahlian Teknis &amp; Soft Skills</h2>
+                    <div class="skill-cat">
+                        <div class="skill-cat-lbl">Bahasa Pemrograman</div>
+                        <div class="skill-cat-val">PHP, JavaScript (ES6+), Kotlin, Java (OOP), C++ (OpenGL), Python, VB.NET, HTML5/CSS3, SQL</div>
+                    </div>
+                    <div class="skill-cat">
+                        <div class="skill-cat-lbl">Framework, AI &amp; Cloud</div>
+                        <div class="skill-cat-val">Laravel 13.8, Tailwind CSS, Three.js 3D, TensorFlow.js, Gemini API, Supabase Realtime, Firebase, Midtrans, Chart.js</div>
+                    </div>
+                    <div class="skill-cat">
+                        <div class="skill-cat-lbl">Database, QA &amp; Keamanan</div>
+                        <div class="skill-cat-val">MySQL, PostgreSQL (Neon DB), Firebase NoSQL, PHPUnit, Black-Box Testing, Standar BSSN/SPBE, Git</div>
+                    </div>
+                    <div class="skill-cat">
+                        <div class="skill-cat-lbl">Desain &amp; Kompetensi</div>
+                        <div class="skill-cat-val">UI/UX Design, Photography, Problem Solving, Kepemimpinan Organisasi, Manajemen Proyek, Microteaching Digital</div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Compact Sheet Footer -->
+        <div class="cv-page-foot">
+            <span><strong>Bagus Dwi Cahya Putra</strong> — Curriculum Vitae (1 Halaman A4 · Diperbarui 2026)</span>
+            <span>Portofolio Interaktif: <strong>By Blackrose.</strong> · UNESA</span>
+        </div>
+    </main>
+
+    <!-- Bottom Helper Strip (hidden in print) -->
+    <div class="cv-note-bar no-print">
+        <span><i class="fa-solid fa-check-circle" style="color:#166534;"></i> Dirancang presisi <strong>1 lembar A4 penuh</strong> (baik Mode Modern maupun Mode ATS). Klik proyek/HKI untuk melihat bukti lengkap.</span>
+        <div class="cv-note-links">
+            <a href="datadiri.html">Data Diri</a>
+            <a href="index.html#projects" class="js-exit-home">Proyek Unggulan</a>
+            <a href="Hki.html">4 Sertifikat HKI</a>
+        </div>
+    </div>
 </div>
 
-<div class="cv-embed-wrap">
-    <iframe
-        class="cv-iframe"
-        src="https://drive.google.com/file/d/1S9n00EIHwBYHh5x3LoFRUCt_lGQv94wD/preview?usp=sharing"
-        title="Curriculum Vitae Bagus Dwi Cahya Putra"
-        allow="autoplay"
-        loading="lazy">
-    </iframe>
-</div>
+<div class="cv-toast" id="cv-toast" role="status" aria-live="polite"></div>
 
-<p class="cv-hint">
-    <i class="fa-solid fa-lightbulb"></i>
-    Unduh CV dengan menekan tombol
-    <strong>"Unduh CV (PDF)"</strong> di atas atau menggunakan tombol unduh
-    pada preview Google Drive.
-</p>
-
-</div>
-
+<script defer src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
 <script>
-(function() {
-    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+// 1. Lightweight Deferred Three.js Wave Background
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('bg3d-cv');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!container || !window.THREE || reducedMotion) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 2000);
+    camera.position.z = 520;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    const dir1 = new THREE.DirectionalLight(0xb22222, 0.9);
+    dir1.position.set(-400, 300, 500);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xff1744, 0.55);
+    dir2.position.set(500, -300, 600);
+    scene.add(dir2);
+
+    const geometry = new THREE.PlaneGeometry(1800, 1100, 50, 34);
+    const material = new THREE.MeshPhongMaterial({
+        color: 0x3a0000, emissive: 0x1a0000, shininess: 40,
+        transparent: true, opacity: 0.4, side: THREE.DoubleSide
+    });
+    const wave = new THREE.Mesh(geometry, material);
+    wave.rotation.x = -0.25;
+    scene.add(wave);
+
+    const pos = geometry.attributes.position.array;
+    const base = pos.slice();
+    let t = 0, rafId = null;
+    function animate() {
+        if (document.hidden) { rafId = null; return; }
+        rafId = requestAnimationFrame(animate);
+        t += 0.005;
+        for (let i = 0; i < pos.length; i += 3) {
+            pos[i + 2] = Math.sin(base[i] * 0.003 + t) * 16 + Math.cos(base[i + 1] * 0.004 + t * 1.2) * 12;
+        }
+        geometry.attributes.position.needsUpdate = true;
+        scene.rotation.y += 0.0005;
+        renderer.render(scene, camera);
+    }
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rafId === null) animate();
+    });
+    window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+    animate();
+});
+
+// 2. Preloader + Failsafe
+(function () {
     let hidden = false;
     function hidePreloader() {
         if (hidden) return;
-        const preloader = document.getElementById('preloader');
-        if (!preloader) return;
+        const p = document.getElementById('preloader');
+        if (!p) return;
         hidden = true;
-        preloader.classList.add('fade-out');
-        setTimeout(() => { try { preloader.remove(); } catch (e) {} }, 600);
+        p.classList.add('fade-out');
+        setTimeout(function () { try { p.remove(); } catch (e) {} }, 600);
     }
-    window.addEventListener('load', () => setTimeout(hidePreloader, 500));
+    window.addEventListener('load', function () { setTimeout(hidePreloader, 500); });
     setTimeout(hidePreloader, 3000);
+})();
+
+// 3. Smooth Exit to Home
+(function () {
+    try { sessionStorage.setItem('hasVisited', 'true'); } catch (e) {}
+    document.querySelectorAll('.js-exit-home').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            const href = link.getAttribute('href');
+            if (!href) return;
+            e.preventDefault();
+            try { sessionStorage.setItem('hasVisited', 'true'); } catch (err) {}
+            document.body.classList.add('page-exit');
+            setTimeout(function () { window.location.href = href; }, 220);
+        });
+    });
+    window.addEventListener('pageshow', function () { document.body.classList.remove('page-exit'); });
+})();
+
+// 4. Print (Strict 1-Sheet A4), ATS Toggle & Copy Plain Text
+(function () {
+    const btnPrint = document.getElementById('btn-print-cv');
+    const btnAts = document.getElementById('btn-ats-toggle');
+    const atsLabel = document.getElementById('ats-label');
+    const btnCopy = document.getElementById('btn-copy-cv');
+    const toast = document.getElementById('cv-toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
+    }
+
+    if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+
+    if (btnAts) {
+        btnAts.addEventListener('click', function () {
+            const isAts = document.body.classList.toggle('ats-mode');
+            btnAts.classList.toggle('active-mode', isAts);
+            btnAts.setAttribute('aria-pressed', isAts ? 'true' : 'false');
+            if (atsLabel) atsLabel.textContent = isAts ? 'Mode Modern' : 'Mode ATS Murni';
+            showToast(isAts ? 'Mode ATS Murni aktif — siap cetak 1 lembar A4!' : 'Mode Modern aktif');
+        });
+    }
+
+    if (btnCopy) {
+        btnCopy.addEventListener('click', function () {
+            const plainCv = [
+                'BAGUS DWI CAHYA PUTRA',
+                'Full-Stack Software Developer & EdTech Innovator | S1 Pendidikan Teknologi Informasi – UNESA (NIM 24050974004)',
+                'Tuban & Surabaya, Jawa Timur | bagusdwijunior@gmail.com | +62 831-4904-5901 | linkedin.com/in/bagus-dwi-cahya-putra-304114377 | github.com/bagusputra122334',
+                '',
+                'PENGALAMAN MAGANG',
+                '- Full-Stack Web Developer Intern, Diskominfo SP Kabupaten Tuban (Agu–Nov 2026): SIMAGANG (pemdi.tubankab.go.id/simagang), 5-Tier Laravel 13.8 (51 Controllers, 23 tabel), RBAC 5 peran, E-Mentoring 25 MB, 260/260 PHPUnit lulus, 100% remediasi Pentest BSSN.',
+                '',
+                'PRESTASI & HKI RESMI',
+                '- Juara 1 Nasional LIDM VII 2026 Divisi MDP (UNESA): Pengembang Utama Virtual MECHSIM Laboratory (mechsim-lab.vercel.app; Three.js 3D, SVG Power Flow, Supabase Realtime).',
+                '- 4 HKI Kemenkum RI (LPPM UNESA): Program Komputer EC002026201024 (Pencipta Utama), Modul EC002026201840, Video EC002026180724, Poster EC002025219928 + Buku Bahan Ajar QRCBN 62-11090-5390-587.',
+                '',
+                'PROYEK UNGGULAN: LibMitLes SMAN 14 Surabaya (AI/Face Recognition/Midtrans/Neon DB), SMARTPEST-LANGKAP (Smart Farming Surya 20Wp), Obatin Android (Kotlin/Firebase/MPAndroidChart), BAM Teknik (Java/MySQL), Class Management (VB.NET/MySQL), Visualisasi 2D Rektorat UNESA (C++/OpenGL).',
+                'ORGANISASI & PELATIHAN: Sekretaris Umum DPM FT UNESA (2026), BEM FT UNESA (2025), Bendahara Umum PAC IPNU Rengel (2025–2026), Ketua Pelaksana Semarak Ramadhan Format R (2026), LKMM-TM FT & PKKMB FT (2025), LKMM-TL Universitas Brawijaya (2026).'
+            ].join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(plainCv).then(function () {
+                    showToast('Teks CV berhasil disalin!');
+                }).catch(function () { showToast('Gagal menyalin otomatis.'); });
+            }
+        });
+    }
 })();
 </script>
 </body>
