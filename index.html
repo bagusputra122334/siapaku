@@ -553,23 +553,53 @@
             .hero-wrapper {
                 text-align: center;
                 justify-content: center;
+                align-items: center;
                 flex-direction: column;
+                gap: 0;
             }
-            .hero-content { width: 100%; }
-            #hero p {
-                max-width: 100%;
-                margin-left: auto;
-                margin-right: auto;
+            .hero-content {
+                display: contents;
+            }
+            .hero-subtitle {
+                order: 1;
+                width: 100%;
+            }
+            #hero h1 {
+                order: 2;
+                width: 100%;
+                margin-bottom: 1.15rem;
+            }
+            .hero-image {
+                order: 3;
+                width: 100%;
+                margin: 0.25rem 0 1.45rem;
+                transform: none !important;
             }
             .hero-image img {
                 width: clamp(180px, 52vw, 260px);
                 height: clamp(220px, 62vw, 320px);
                 box-shadow: clamp(8px, 2.2vw, 10px) clamp(8px, 2.2vw, 10px) 0 var(--primary);
+                animation: none;
             }
             .btn-group {
+                order: 4;
+                width: 100%;
                 justify-content: center;
                 flex-wrap: wrap;
                 gap: clamp(0.5rem, 1.8vw, 0.9rem);
+                margin-bottom: 1.35rem;
+            }
+            .hero-desc {
+                order: 5;
+                width: 100%;
+            }
+            #hero p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            #hero .hero-desc p:last-child {
+                margin-bottom: 0;
             }
             .menu-toggle { display: inline-flex; align-items: center; }
             nav ul { display: none; }
@@ -655,17 +685,10 @@
                 <div class="hero-content">
                     <span class="hero-subtitle">IT Education • UNESA 2024</span>
                     <h1>Bagus Dwi Cahya Putra</h1>
-                    <p>
-<strong>Mahasiswa Pendidikan Teknologi Informasi Universitas Negeri Surabaya</strong> yang berfokus pada 
-pengembangan <strong>solusi digital inovatif</strong> dan berorientasi pada kebermanfaatan.
-</p>
-
-<p>
-Aktif dalam <strong>organisasi kemahasiswaan dan penelitian</strong>, dengan pengalaman dalam 
-<strong>kepemimpinan, manajemen kelembagaan</strong>, serta pengembangan sistem berbasis teknologi. 
-Berkomitmen mengintegrasikan <strong>kompetensi teknis dan integritas kepemimpinan</strong> 
-untuk menciptakan dampak yang berkelanjutan.
-</p>
+                    <div class="hero-desc">
+                        <p><strong>Mahasiswa Pendidikan Teknologi Informasi Universitas Negeri Surabaya</strong> yang berfokus pada pengembangan <strong>solusi digital inovatif</strong> dan berorientasi pada kebermanfaatan.</p>
+                        <p>Aktif dalam <strong>organisasi kemahasiswaan dan penelitian</strong>, dengan pengalaman dalam <strong>kepemimpinan, manajemen kelembagaan</strong>, serta pengembangan sistem berbasis teknologi. Berkomitmen mengintegrasikan <strong>kompetensi teknis dan integritas kepemimpinan</strong> untuk menciptakan dampak yang berkelanjutan.</p>
+                    </div>
                     <div class="btn-group">
                         <a href="#projects" class="btn btn-primary">Lihat Karya</a>
                         <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
@@ -1043,6 +1066,10 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
     let scrollTicking = false;
     window.addEventListener('scroll', function () {
         if (!heroImageWrap || scrollTicking) return;
+        if (window.innerWidth <= 768) {
+            if (heroImageWrap.style.transform) heroImageWrap.style.transform = '';
+            return;
+        }
         scrollTicking = true;
         requestAnimationFrame(function () {
             heroImageWrap.style.transform = 'translateY(' + (window.scrollY * 0.05) + 'px)';
@@ -1064,28 +1091,7 @@ menjadi prinsip saya dalam mengembangkan ilmu sekaligus berkontribusi secara nya
         });
     });
 
-    (function () {
-        const heroWrapper = document.querySelector('.hero-wrapper');
-        const heroContent = document.querySelector('.hero-content');
-        const heroImage = document.querySelector('.hero-image');
-        const btnGroup = heroContent ? heroContent.querySelector('.btn-group') : null;
-        const heroTitle = heroContent ? heroContent.querySelector('h1') : null;
-        function layoutHero() {
-            const mobile = window.innerWidth <= 768;
-            if (!heroWrapper || !heroContent || !heroImage || !btnGroup || !heroTitle) return;
-            if (mobile) {
-                if (heroImage.parentElement !== heroContent) heroTitle.insertAdjacentElement('afterend', heroImage);
-                heroImage.insertAdjacentElement('afterend', btnGroup);
-                heroContent.querySelectorAll('p').forEach(function (p) { btnGroup.insertAdjacentElement('afterend', p); });
-            } else {
-                if (heroImage.parentElement !== heroWrapper) heroWrapper.appendChild(heroImage);
-                const ps = heroContent.querySelectorAll('p');
-                if (ps.length) ps[ps.length - 1].insertAdjacentElement('afterend', btnGroup);
-            }
-        }
-        layoutHero();
-        window.addEventListener('resize', layoutHero, { passive: true });
-    })();
+
 
     document.addEventListener('DOMContentLoaded', function () {
         const preloader = document.getElementById('preloader');
